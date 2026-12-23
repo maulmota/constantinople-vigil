@@ -70,19 +70,29 @@ $Credits=[IO.File]::ReadAllText((Join-Path $Package 'CREDITS.md')) -replace "`r"
 if (!$Credits.Contains('trademark of Epic Games')) {
     $Credits+="`nConstantinople: Vigil uses Unreal(R) Engine. Unreal(R) is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal(R) Engine, Copyright 1998 - $((Get-Date).Year), Epic Games, Inc. All rights reserved.`n"
 }
-$Encoding=[Text.UTF8Encoding]::new($true)
-[IO.File]::WriteAllText((Join-Path $Pages 'How to play.txt'),($Guide -replace "`n","`r`n"),$Encoding)
-[IO.File]::WriteAllText((Join-Path $Pages 'Credits.txt'),($Credits -replace "`n","`r`n"),$Encoding)
+function Write-Page([string]$Name,[string]$Body) {
+    $Path=Join-Path $Pages $Name; $Body=$Body -replace "`n","`r`n"
+    if (!(Test-Path -LiteralPath $Path) -or [IO.File]::ReadAllText($Path) -cne $Body) {[IO.File]::WriteAllText($Path,$Body,[Text.UTF8Encoding]::new($true))}
+}
+Write-Page 'How to play.txt' $Guide
+Write-Page 'Credits.txt' $Credits
 
+# Reuse an installer that is newer than everything it was made from, so the file you tested is the file you publish.
+$Setup=Join-Path $Output "Vigil-$Label-Setup.exe"
+$Sum="$Setup.sha256"
+$Newest=(@(Get-Item -LiteralPath $Index,(Join-Path $PSScriptRoot 'Vigil.iss'))+@(Get-ChildItem -LiteralPath $Pages,(Join-Path $PSScriptRoot 'Art') -File) | Sort-Object LastWriteTimeUtc | Select-Object -Last 1).LastWriteTimeUtc
+$Ready=(Test-Path -LiteralPath $Setup) -and (Test-Path -LiteralPath $Sum) -and (Get-Item -LiteralPath $Setup).LastWriteTimeUtc -gt $Newest -and
+    [IO.File]::ReadAllText($Sum).StartsWith((Get-FileHash -LiteralPath $Setup -Algorithm SHA256).Hash)
+if ($Ready) {Write-Host "$Setup is up to date."} else {
 (Get-Process -Id $PID).PriorityClass='BelowNormal'
 $Log=Join-Path $Output "$Label.log"
 Write-Host "Building the $Label installer. This takes a few minutes."
 & $Compiler /Qp "/DLabel=$Label" "/DNumeric=$Numeric" "/DPackage=$Package" "/DRuntime=$($Runtime.FullName)" "/DPages=$Pages" "/DOutput=$Output" (Join-Path $PSScriptRoot 'Vigil.iss') | Out-File -LiteralPath $Log -Encoding utf8
 if ($LASTEXITCODE) {Get-Content -LiteralPath $Log -Tail 12; throw "The installer did not build. See $Log"}
-$Setup=Join-Path $Output "Vigil-$Label-Setup.exe"
-$Digest=(Get-FileHash -LiteralPath $Setup -Algorithm SHA256).Hash
-[IO.File]::WriteAllText("$Setup.sha256","$Digest  Vigil-$Label-Setup.exe`n")
+[IO.File]::WriteAllText($Sum,"$((Get-FileHash -LiteralPath $Setup -Algorithm SHA256).Hash)  Vigil-$Label-Setup.exe`n")
 Write-Host ('Built {0} ({1:N0} MB)' -f $Setup,((Get-Item -LiteralPath $Setup).Length/1MB))
+}
+$Digest=([IO.File]::ReadAllText($Sum) -split ' ')[0]
 
 if ($Publish) {
     if ((Get-Item -LiteralPath $Setup).Length -ge 2GB) {throw 'GitHub releases take files under 2 GiB.'}

@@ -18,6 +18,10 @@ The host can change all four boss encounters independently. The Bellfounder, Sou
 
 On a LAN, have a Windows host open a company and give the displayed address to its guests. Everyone must have matching builds. For five-letter invitations, see [Optional rooms](Tools/Rooms/README.md). No public endpoint is configured. Direct sessions rely on a reachable host and do not migrate a running simulation between machines.
 
+## Share
+
+`.\Release\Installer.ps1` turns the installed game into one file that friends can run. `.\Release\Save.ps1` saves this folder to the private GitHub repository. [Release](Release/README.md) explains both.
+
 ## Source and assets
 
 - [Vigil.uproject](Vigil.uproject) opens the Unreal project. The engine Entry level is the starting world. Play the game to see the nave and fighters. The controller creates them when a local viewport is ready.

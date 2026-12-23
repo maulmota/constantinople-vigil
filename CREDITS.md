@@ -21,3 +21,5 @@ The original digital instruments, room responses, effects and music were made fo
 ## Software
 
 The Windows game runs on Unreal Engine 5.9. The optional room service and art preparation tools are separate from the Windows game. They reuse the first version’s local installations of three.js, meshoptimizer and ws, distributed under their respective MIT licences.
+
+Constantinople: Vigil uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
