@@ -82,6 +82,40 @@ bool FVigilNave::Check(FString& Error)
         if (!Count) return Fail(TEXT("Missing clerestory shafts"));
     }
     {
+        // Only a played Watch earns the night sky. The scene clock is
+        // supplied locally and only XII gets the wave of extinguished lamps.
+        FVigilFrame Hour;
+        Hour.Phase=TEXT("wave");
+        Hour.NightId=TEXT("glass");
+        Hour.Bodies.AddDefaulted();
+        for (const TCHAR* NaveState : {TEXT("gilded"),TEXT("drowned"),TEXT("burning")})
+        {
+            Hour.State=NaveState;
+            float PreviousNight=0.f;
+            for (int32 WatchNo=1;WatchNo<=12;++WatchNo)
+            {
+                Hour.Watch=WatchNo;
+                Hour.DawnSeconds=-1.f;
+                const float Darkness=NightGlass(Hour);
+                if (Darkness<PreviousNight || Darkness>1.f ||
+                    (WatchNo==12 && Darkness!=1.f) || FDawn::Scene(Hour,false,5.f).Time>=0.f)
+                    return Fail(TEXT("Watch glass is out of order"));
+                PreviousNight=Darkness;
+                Hour.DawnSeconds=5.f;
+                const auto EndLight=FDawn::Scene(Hour,false,5.f);
+                if ((EndLight.Time>=0.f)!=(WatchNo>=9) || EndLight.Lamp(0.f)!=(WatchNo==12 ? 0.f : 1.f) ||
+                    FDawn::Scene(Hour,true,5.f).Time>=0.f)
+                    return Fail(TEXT("Wrong sunrise or lamp ending for this Watch"));
+            }
+        }
+        Hour.Practice=TEXT("rehearsal");
+        if (NightGlass(Hour)!=0.f || FDawn::Scene(Hour,false,5.f).Time>=0.f)
+            return Fail(TEXT("Practice inherited the night sky"));
+        Hour.Practice=NAME_None;
+        Hour.Bodies.Reset();
+        if (NightGlass(Hour)!=0.f) return Fail(TEXT("The empty hall reference received a Watch sky"));
+    }
+    {
         // A skip and a normal finish must use the same eastern light.
         const auto First=FDawn::At(0.f), Last=FDawn::At(5.f), Held=FDawn::At(900.f);
         const auto Hold=FDawn::At(3.5f);

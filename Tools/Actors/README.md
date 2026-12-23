@@ -171,6 +171,12 @@ An impulse on a hero or ordinary creature bends different joints according to im
 
 The actor commandlet compares matched clean and struck versions of each rig using the same animation time. VIGIL_POSE_CHECK reports hand, ankle and release deviations. VIGIL_DYNAMICS_CHECK samples the first twelve ticks after an Oarsman is struck sixteen ticks into the overhead attack. It checks spine and head motion, light and heavy contacts, blocks, perfect guards and a pause midway through the response.
 
+## Rest after the last watch
+
+The display crew keeps its own idle motion and weapon attachments. From 0.5 to 1.5 seconds of Dawn the hips rise over the planted feet, the arms settle and the eyes lead a turn toward the apse. Each kit has its own carry. A shared hand transform preserves the reach of a two-handed weapon. Eudokia turns the bow in her palm so the string clears her cuff, and Thekla sets the staff ferrule down.
+
+The scene coordinator may also supply TimeAtRest on a stationary, noncombat render copy. Its default of −1 disables the pose. The ordinary fighter preview, host simulation, damage timing and action clips are unchanged. The runtime pose requires no asset imports. Run CheckActors after rebuilding and check the ten VIGIL_REST_CHECK records for wrist range, foot movement, weapon height, two-handed grip and gaze.
+
 ## Intermediate storage
 
 Decoded and Import can be regenerated from the inputs above. Keep them until dependent authoring work, commandlet imports and fixture tests have completed. Content\Actors is the editable asset library and is required for cooking. A packaged game needs only its own staged files.

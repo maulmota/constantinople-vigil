@@ -53,12 +53,18 @@ namespace VigilFX
         const V P = B.World(), F = Direction(B.Yaw);
         // The projected gold image lies on the water. Keep it outside the
         // planar capture. The real queen's body still appears in that view.
-        if (B.Kind == TEXT("porphyry_empress") && B.Live() && !B.Variant && Frame.Phase != TEXT("hub"))
+        if (B.Kind == TEXT("porphyry_empress") && B.Live() && !B.Variant && Frame.Phase != TEXT("hub") &&
+            Frame.VictorySeconds < 0.f)
             QueenReflection(B, P, Ground(P), F);
+        const bool Alive = B.Live() || B.DownUntil;
+        const float Age = Frame.Tick - B.DeathTick + Frame.PoseFraction;
+        const float Fade = Alive ? 1 : B.IsHero() ? Sat(1 - Age / 64.f) : 1 - Ease(Sat((Age - 51) / 30.f));
+        if (Fade <= .005f) return;
+        if (!Alive && !B.IsHero() && Frame.VictorySeconds >= 0.f) FallContacts(B, Age, Fade);
         if (B.Kind == TEXT("sounder"))
         {
             const V Keel = Flat(Socket(B.Id, TEXT("keel"), P), Surface + .41f);
-            Panel(Glass(0x121018, .67f, .39f, Shadow), Keel, Side(F) * 109, F * 168);
+            Panel(Glass(0x121018, .67f * Fade, .39f, Shadow), Keel, Side(F) * 109, F * 168);
             return;
         }
         if (B.Kind == TEXT("practice_post"))
@@ -70,11 +76,9 @@ namespace VigilFX
             Sheet(Glass(0x150b07, .91f, .48f, Shadow), Plinth, 45);
             return;
         }
-        if (!Actors && Frame.DawnSeconds < 0.f) return;
+        if (!Actors && Frame.DawnSeconds < 0.f && Frame.VictorySeconds < 0.f) return;
         const bool Horse = B.Kind == TEXT("quadriga"), Hound = B.Kind == TEXT("gilt_hound");
         const bool Boss = B.IsBoss() && B.Kind != TEXT("echo");
-        const bool Alive = B.Live() || B.DownUntil;
-        const float Fade = Alive ? 1 : Sat(1 - (Frame.Tick - B.DeathTick) / 64.f);
         const float Shade = Fade * (1 - .45f * Sat(Surface * .1f));
         if (Shade <= .005f) return;
         const auto Mark = [&](const V& At, const V& Axis, float Wide, float Long, float Alpha)
@@ -89,7 +93,7 @@ namespace VigilFX
         const int32 Last = T.Grounded;
         const V Motion = Flat(P - T.LastPos, 0);
         const bool Near = Time - T.Last < .119f && Motion.SizeSquared() < 90 * 90;
-        const bool CanSplash = Frame.DawnSeconds < 0.f && Near && Surface > 1 && B.Live() &&
+        const bool CanSplash = Frame.DawnSeconds < 0.f && Frame.VictorySeconds < 0.f && Near && Surface > 1 && B.Live() &&
                                B.Action != TEXT("spawn") && Time - T.WakeAt > .091f;
         const int32 Count = Horse ? 6 : Hound ? 4 : 2;
         static const FName Feet[] = {TEXT("footL"), TEXT("footR"), TEXT("hindL"), TEXT("hindR"), TEXT("wheelL"), TEXT("wheelR")};
@@ -139,9 +143,11 @@ namespace VigilFX
             for (int32 I = 0; I < N; ++I)
             {
                 const V D = Rotate(F, Side(F), I * Turn + Phase);
-                const V Q = Along(P, Chest, .47f + .44f * Sq(Sin(I * 32))) + D * R * (B.IsHero() ? .43 : .68);
+                V Q = Along(P, Chest, .47f + .44f * Sq(Sin(I * 32))) + D * R * (B.IsHero() ? .43 : .68);
                 const float Scale = FMath::Min(1.65f, .0071f * H) * (1.f + .26f * Sin(I + Time * 8));
-                Flame(Q, 38 * Scale, 56 * Scale * HeightScale, Phase + I, B.IsHero() ? .51f : .8f, 2.36f,
+                float Width = 38 * Scale, Height = 56 * Scale * HeightScale, Opacity = B.IsHero() ? .51f : .8f;
+                SleeveFire(P, Q, Height, Width, Opacity);
+                Flame(Q, Width, Height, Phase + I, Opacity, 2.36f,
                       D * 16 - V(B.Vz, -B.Vx, 0) * 3.7, .26f);
                 if (!(I & 1)) Shine(Q + D * 5, 26 * Scale, Fire, .39f);
             }
@@ -248,6 +254,83 @@ namespace VigilFX
         }
     }
 
+    // The twelve irons lying between the Warden's feet and the anchor
+    // take damage. The chain rising inside the red disc is a separate hit.
+    // Trace the upper edge of each posed link, including pitch and roll.
+    static void TautChain(FShow& View, const FVigilBody& B, float Age)
+    {
+        struct FLinkNames { FName Middle, End, Face; };
+        static const FLinkNames Pins[] =
+        {
+            {TEXT("tipLink0"), TEXT("tipEnd0"), TEXT("tipFace0")},
+            {TEXT("tipLink1"), TEXT("tipEnd1"), TEXT("tipFace1")},
+            {TEXT("tipLink2"), TEXT("tipEnd2"), TEXT("tipFace2")},
+            {TEXT("tipLink3"), TEXT("tipEnd3"), TEXT("tipFace3")},
+            {TEXT("tipLink4"), TEXT("tipEnd4"), TEXT("tipFace4")},
+            {TEXT("tipLink5"), TEXT("tipEnd5"), TEXT("tipFace5")},
+            {TEXT("tipLink6"), TEXT("tipEnd6"), TEXT("tipFace6")},
+            {TEXT("tipLink7"), TEXT("tipEnd7"), TEXT("tipFace7")},
+            {TEXT("tipLink8"), TEXT("tipEnd8"), TEXT("tipFace8")},
+            {TEXT("tipLink9"), TEXT("tipEnd9"), TEXT("tipFace9")},
+            {TEXT("tipLink10"), TEXT("tipEnd10"), TEXT("tipFace10")},
+            {TEXT("tipLink11"), TEXT("tipEnd11"), TEXT("tipFace11")}
+        };
+        constexpr Tint Frost = 0x83dfff;
+        const V Ground = B.World(), F = Direction(B.Yaw);
+        const float Beat = Sq(Sq(.5f + .5f * Cos(Age * 5.36f)));
+        V Pulse = V::ZeroVector;
+        float Best = -1;
+        for (int32 I = 0; I < 12; ++I)
+        {
+            const auto& Pin = Pins[I];
+            const V P = View.Socket(B.Id, Pin.Middle, Ground);
+            const V Long = View.Socket(B.Id, Pin.End, P) - P;
+            const V Wide = View.Socket(B.Id, Pin.Face, P) - P;
+            // Skip hidden or not-yet-streamed links. The end socket is
+            // 29.5 cm from the pivot before the longitudinal stretch.
+            if (Long.SizeSquared() < 100 || Wide.SizeSquared() < 4) continue;
+            const V Axis = Unit(Long, F), Across = Unit(Wide, Side(F));
+            const V Normal = Unit(V::CrossProduct(Axis, Across), Up);
+            const V Eye = Unit(View.Camera - P, Up);
+            const float Wave = Sq(Sat(Cos(I * .77f + Age * 5.36f)));
+            const float Gain = 1.15f + .78f * Wave;
+            const int32 Count = View.Frame.Quality ? 32 : 16;
+            V Previous = V::ZeroVector;
+            float Before = 0;
+            for (int32 J = 0; J <= Count; ++J)
+            {
+                // The same centreline and tube diameter as the authored
+                // 32-row Warden mesh. The seam closes on row zero.
+                const int32 Row = (J * (32 / Count)) & 31;
+                const auto* Ring = HarbourIron::Fine + Row * 10;
+                const V Pivot = P + Long * ((Ring[0].X + Ring[5].X) / 59000.)
+                                  + Across * ((Ring[0].Y + Ring[5].Y) / 2000.);
+                const V Radius = Unit(Axis * Ring->NX + Across * Ring->NY, Across);
+                const V Toward = Eye + Up * .78;
+                const V Top = Unit(Radius * V::DotProduct(Toward, Radius)
+                                 + Normal * V::DotProduct(Toward, Normal), Up);
+                V Spot = Pivot + Top * 6.83;
+                const float Above = Sat(float(Spot.Z - View.Floor + 4.7) * .19f);
+                Spot.Z = FMath::Max(Spot.Z, double(View.Floor) + .64);
+                const float Shine = Above * (.58f + .42f * Sat(float(Top.Z)));
+                if (J && (Before > .01f || Shine > .01f))
+                    View.Beam(Hot(Frost, Gain, Stroke), Previous, Spot, 4.92f, -1, Before, Shine);
+                if (I == 1 || I == 2)
+                {
+                    const float Score = float(Spot.Z + V::DotProduct(Eye, Spot - P) * .34) + (I == 1 ? 17 : 0);
+                    if (Above > .72f && Score > Best) { Pulse = Spot; Best = Score; }
+                }
+                Previous = Spot;
+                Before = Shine;
+            }
+        }
+        if (Best < 0) return;
+        const V Point = Pulse + Up * 1.1;
+        View.Shine(Point, 14 + Beat * 19, Frost, .88f + 1.49f * Beat);
+        View.Billboard(Hot(Pearl, 1.9f + 2.05f * Beat, Star), Point, 8 + 11 * Beat, 12 + 12 * Beat, .23f);
+        View.Lamp(Point + Up * 15, Frost, 1.44f + .76f * Beat, 139);
+    }
+
     void FShow::Creature(const FVigilBody& B, const V& P, const V& Chest, const V& Head, int32 Age)
     {
         const FName Kind = B.Kind, A = B.Action;
@@ -299,9 +382,7 @@ namespace VigilFX
                 const V End = G + F * 400;
                 if (Active)
                 {
-                    Circle(Hot(Gold, 1.2f, Stroke), End, 53, 8);
-                    Shine(End + Up * 38, 89, Honey, 1.37f + .32f * Sin(Time * 9));
-                    Lamp(End + Up * 54, Honey, 3.3f, 231);
+                    TautChain(*this, B, Clock);
                     for (int32 I = 0; I < 13; ++I)
                     {
                         const V D = TurnXY(I * Turn + B.Id);

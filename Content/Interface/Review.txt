@@ -173,6 +173,7 @@ no|title/quit|
 #rewards oath all_at_once|choice/yes|107_vote
 #rewards no|choice/oath all_at_once|
 #rewards sample full|pause/resume|108_complete
+#rewards sample premium|choice/oath heavy_hands|155_boss_premium
 #rewards sample done|title|
 
 #dawn sample solo|result/skipdawn|109_dawn_enter
@@ -186,6 +187,13 @@ no|title/quit|
 #dawn skip click|result/return|
 #dawn sample settled|result/return|117_empty
 #dawn sample ring|result/return|118_watch_nine
+#dawn sample continue|result/watch|148_party_continues
+#dawn sample ten|result/return|149_watch_ten
+#dawn sample eleven|result/return|150_watch_eleven
+#dawn sample fell|result/return|151_purse_kept
+#dawn next|result/next|152_purse_repeat
+#dawn next|result/prev|153_last_loss
+#dawn sample bank|result/return|154_ring_gear
 #dawn sample done|title|
 # Refit only. Requires a fresh isolated UI_Refit_<guid> slot and roster.
 #refit visit narthex|narthex/visit night|
@@ -251,6 +259,7 @@ no|title/quit|
 #access sample flank|fight|127_muted_red
 #access sample help|fight|128_muted_help
 #access sample flight|fight|132_flight
+#access sample jam|fight|156_clock_jam
 #access sample resume|settings/setting sensitivity|
 #access section gamepad|settings/section gamepad|
 #access choosepad Gamepad_FaceButton_Left|settings/padbind Gamepad_FaceButton_Top|

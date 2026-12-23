@@ -40,7 +40,8 @@ struct FVigilBody
     float Charge=0;
     struct { int OilCharges=2, OilRecharge=0; bool bBrine=false; } Combat;
     bool RungOut=false, Out=false;
-    bool Live() const { return Hp>0 && !RungOut && !Out; }
+    int DownUntil=0, RungWatch=0;
+    bool Live() const { return Hp>0 && !DownUntil && !RungOut && !Out; }
 };
 struct FVigilField
 {
@@ -85,8 +86,7 @@ struct FVigilFrame
     struct { double Yaw=180; } View;
     FName Result;
     float DawnSeconds=-1;
-    bool Keeper=false;
-    bool Original=false;
+    bool Keeper=false, Original=false;
 
     const FVigilBody* Find(int Id) const
     {
@@ -96,6 +96,23 @@ struct FVigilFrame
     const FVigilBody* Local() const { return Find(LocalId); }
     bool Fighting() const { return Phase=="wave" || Phase=="breath"; }
 };
+
+// The game uses VigilDawn.h. Mirror the presentation contract in the
+// standalone frame without linking the renderer or engine.
+namespace VigilDawn
+{
+bool Survivor(const FVigilFrame& F,const FVigilBody& B)
+{
+    const bool Hero=B.Kind=="martim" || B.Kind=="toxotes" || B.Kind=="kandelaptes" ||
+        B.Kind=="varangian" || B.Kind=="spatharios" || B.Kind=="melodos" || B.Kind=="alchemist";
+    return Hero && !B.Out && B.Hp>0 && !B.DownUntil && (!B.RungOut || B.RungWatch==F.Watch);
+}
+bool Eligible(const FVigilFrame& F)
+{
+    return F.Phase=="over" && F.Result=="dawn" && F.Watch>=9 && F.Watch<=(F.Original ? 9 : 12) &&
+           F.Practice.empty() && F.Local() && Survivor(F,*F.Local());
+}
+}
 
 #define VIGIL_AUDIO_STANDALONE 1
 #include "Deck/catalogue.inl"
@@ -512,7 +529,7 @@ void Ring(FScene& S, int T)
     if (T==170) S.Director.UI("confirm");
     if (T==180)
     {
-        F.Phase="over"; F.Bodies[0].RungOut=true;
+        F.Phase="over"; F.Result="rang_out"; F.Bodies[0].RungOut=true;
         S.Emit("ringOut",1);
         S.Emit("over").Result="rang_out";
     }

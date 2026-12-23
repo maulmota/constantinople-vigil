@@ -383,6 +383,82 @@ namespace
         return ClearSight();
     }
 
+    bool CheckVictory()
+    {
+        for (const bool Long:{false,true})
+        for (const bool Room:{false,true})
+        for (const int32 Rate:{20,60,144})
+        {
+            FVigilVictory V;
+            FVigilFrame F;
+            F.NightId=TEXT("proof"); F.LocalId=1;
+            F.Watch=Long?9:2; F.Online=Room; F.Boss=Long; F.Tick=999;
+            F.Phase=TEXT("wave");
+            F.Bodies.SetNum(2);
+            auto& P=F.Bodies[0]; auto& B=F.Bodies[1];
+            P.Id=1; P.Kind=TEXT("martim");
+            P.Act(981,TEXT("heavy"),15,12,25);
+            B.Id=8; B.Kind=Long?TEXT("chain_warden"):TEXT("gilt_hound");
+            const float Dt=1.f/Rate;
+            V.Step(F,Dt,true);
+            if (V.Showing()) return false;
+            F.Phase=Long?TEXT("over"):TEXT("boon");
+            if (Long) F.Result=TEXT("dawn");
+            F.Tick=B.DeathTick=1000; B.Hp=0;
+            P.Act(F.Tick,TEXT("locomotion")); P.Banked=Long?670:0;
+            F.Fields.AddDefaulted(); F.Shots.AddDefaulted(); F.Warnings.AddDefaulted();
+            for (const TCHAR* Action:{TEXT("hit"),TEXT("death"),TEXT("watchClear"),TEXT("loot")})
+            {
+                auto& E=F.Events.AddDefaulted_GetRef(); E.Type=Action; E.Tick=F.Tick;
+            }
+            V.Step(F,Dt,true);
+            if (!V.Showing() || F.VictorySeconds!=0.f || V.Shot.Tick!=1000 ||
+                V.Shot.Phase!=TEXT("wave") || V.Shot.Fields.Num() || V.Shot.Shots.Num() ||
+                V.Shot.Warnings.Num() || V.Shot.Events.Num()!=4 || V.Shot.Bodies[1].DeathTick!=1000 ||
+                V.Shot.Bodies[0].Action!=TEXT("heavy") || V.ForSound(F).Events.Num()!=2) return false;
+            if (P.Action!=TEXT("locomotion") || F.Events.Num()!=4 ||
+                F.Fields.Num()!=1 || F.Shots.Num()!=1 || F.Warnings.Num()!=1) return false;
+            F.Events.Reset();
+            int32 Steps=0;
+            while (V.Showing() && Steps<2*Rate)
+            {
+                ++Steps;
+                if (!Long) F.Tick=1000+Steps*60/Rate;
+                V.Step(F,Dt,true);
+                if (V.Showing())
+                {
+                    if (V.Shot.Tick!=1000+FMath::FloorToInt(V.Seconds*60.f) || V.Shot.PoseFraction<0.f ||
+                        V.Shot.PoseFraction>=1.f || V.Shot.Events.Num() || V.ForSound(F).Tick!=1000) return false;
+                }
+            }
+            if (V.Showing() || FMath::Abs(Steps*Dt-(Long?1.4f:.6f))>Dt+.001f ||
+                F.Events.Num() || B.DeathTick!=1000 || P.Banked!=(Long?670:0)) return false;
+            const auto& Paid=V.ForSound(F);
+            if (Paid.Events.Num()!=2 || Paid.Events[0].Type!=TEXT("watchClear") ||
+                Paid.Events[1].Type!=TEXT("loot") || Paid.Events[1].Tick!=F.Tick || !F.Events.IsEmpty()) return false;
+            V.Step(F,Dt,true);
+            if (V.Showing() || V.ForSound(F).Events.Num()!=0) return false;
+
+            // No cut on joining the summary, a lost trial, an absent
+            // fighter, a new night or the reduce-motion path.
+            for (int32 I=0;I<6;++I)
+            {
+                F.Tick=1200; F.Phase=TEXT("wave"); F.Result=NAME_None; P.RungOut=false;
+                B.Hp=100; B.DeathTick=0; V.Step(F,Dt,I!=0);
+                F.Phase=TEXT("over"); F.Tick=B.DeathTick=1201; B.Hp=0;
+                F.Practice=B.Kind; F.Result=I==1?TEXT("fell"):TEXT("won");
+                if (I==2) F.NightId=TEXT("fresh");
+                if (I==3) P.RungOut=true;
+                V.Step(F,Dt,I!=4);
+                if (V.Showing()!=(I==5)) return false;
+            }
+            F.Phase=TEXT("hub");
+            V.Step(F,Dt,false);
+            if (V.Showing() || !V.Ending.IsEmpty() || V.bCut) return false;
+        }
+        return true;
+    }
+
     bool CheckDawn()
     {
         using namespace VigilDawn;
@@ -413,9 +489,26 @@ namespace
             Real.LocalId=Id;
             if (Eligible(Real) || CanSkip(Real,1.f)) return false;
         }
-        Real.LocalId=2; Real.Watch=9;
+        Real.LocalId=2; Real.Watch=8;
         if (Eligible(Real)) return false;
-        Real.Original=true;
+        for (int32 Late=9;Late<=12;++Late)
+        {
+            Real.Watch=Late;
+            auto& Self=Real.Bodies[1];
+            if (!Eligible(Real)) return false;
+            Self.RungOut=Self.RungDawn=true;
+            Self.RungWatch=Late-1;
+            if (Eligible(Real)) return false;
+            Self.RungWatch=Late;
+            if (!Eligible(Real)) return false;
+            auto Copy=Real;
+            Copy.DawnSeconds=0;
+            PlaceCrew(Copy);
+            if (Copy.Bodies.Num()!=2 || !Copy.Local() || !Copy.Local()->Live() ||
+                !Self.RungOut || Self.RungWatch!=Late || !Self.RungDawn || Self.Banked!=489) return false;
+            Self.RungOut=Self.RungDawn=false; Self.RungWatch=0;
+        }
+        Real.Watch=9; Real.Original=true;
         if (!Eligible(Real) || !CanSkip(Real,2.f)) return false;
         Real.Watch=12;
         if (Eligible(Real)) return false;
@@ -497,6 +590,8 @@ void AVigilController::RunChecks()
     Report.Appendf(TEXT("%s  Ranged reticle convergence, empty range and exact lock bearing\n"),Sight?TEXT("PASS"):TEXT("FAIL"));
     const bool Framing=CheckBossFraming();
     Report.Appendf(TEXT("%s  Lifted boss weapons, floor framing and equal camera fade paths through the split\n"),Framing?TEXT("PASS"):TEXT("FAIL"));
+    const bool Fall=CheckVictory();
+    Report.Appendf(TEXT("%s  Final contact, camera clock, one-time rewards, practice, co-op and reduced motion\n"),Fall?TEXT("PASS"):TEXT("FAIL"));
     const bool Dawn=CheckDawn();
     Report.Appendf(TEXT("%s  Dawn survivors, skip, reduced motion, settled camera and untouched rewards\n"),Dawn?TEXT("PASS"):TEXT("FAIL"));
     const bool ShoulderCheck=CheckShoulder();
@@ -514,7 +609,7 @@ void AVigilController::RunChecks()
     Error.Reset();
     const bool Practice=VigilPractice::Check(Error);
     Report.Appendf(TEXT("%s  Practice target, solo boss trials and reward isolation %s\n"),Practice?TEXT("PASS"):TEXT("FAIL"),*Error);
-    const bool Passed=Rules && OriginalRules && Practice && Transport && Economy && Effects && Impact && RenderTime && Sight && Framing && Dawn && ShoulderCheck && TargetSteps && Lock && Skills && Nave;
+    const bool Passed=Rules && OriginalRules && Practice && Transport && Economy && Effects && Impact && RenderTime && Sight && Framing && Fall && Dawn && ShoulderCheck && TargetSteps && Lock && Skills && Nave;
     Report+=Passed?TEXT("VIGIL_TESTS_PASS\n"):TEXT("VIGIL_TESTS_FAIL\n");
     WriteProof(Client->Label,TEXT("Tests.txt"),Report);
     TArray<FString> Lines;
@@ -564,23 +659,34 @@ void AVigilController::Proof(float Dt)
     static const bool ExitAtResult=FParse::Param(FCommandLine::Get(),TEXT("VigilExitAtResult"));
     if (ExitAtResult && C.IsTest && C.Auto && !F.Online && F.Phase==TEXT("over") &&
         F.Phase!=C.LastPhase && C.AutoExit>0.f)
-        C.AutoExit=FMath::Min(C.AutoExit,C.Seconds+8.f);
+        C.AutoExit=FMath::Min(C.AutoExit,C.Seconds+9.25f);
     const float CaptureTime=(!C.Drill.IsNone() || C.Crowd) ? float(F.Tick)*Vigil::Dt : C.Seconds;
     // Slow frames during asynchronous loading can advance several simulation
     // ticks. Use the actual tick for contact sheets without pinning auto-exit
     // to a clock that stops when a drill is interrupted or an encounter ends.
     static const bool TickShots=FParse::Param(FCommandLine::Get(),TEXT("VigilTickShots"));
     const float ShotClock=TickShots ? float(F.Tick)*Vigil::Dt : CaptureTime;
+    // A result can be settled while the last weapon is still falling.
+    // Start Dawn captures when its camera opens, even on a later frame.
+    if (C.IsTest && !TickShots && F.VictorySeconds==0.f &&
+        FParse::Param(FCommandLine::Get(),TEXT("VigilVictoryShots")))
+    {
+        const bool Long=C.Victory.Shot.Boss;
+        for (const float Delay:{.015f,.18f,.38f,.57f,.76f,1.10f,1.36f,1.51f})
+            if (Long || Delay<=.76f) C.ShotTimes.Add(ShotClock+Delay);
+        C.ShotTimes.Sort();
+    }
     if (C.LastPhase!=F.Phase && C.Drill.IsNone() && !C.Crowd &&
         FParse::Param(FCommandLine::Get(),TEXT("VigilPhaseShots")) &&
         (F.Phase==TEXT("boon") || F.Phase==TEXT("choice") || F.Phase==TEXT("over") || F.Phase==TEXT("waiting")))
     {
-        C.ShotTimes.Add(ShotClock+.78f);
+        C.ShotTimes.Add(ShotClock+.78f+(C.Victory.Showing() && C.Victory.Shot.Boss?.84f:0.f));
         C.ShotTimes.Sort();
     }
-    if (C.IsTest && !TickShots && F.DawnSeconds>=0 && C.LastPhase!=F.Phase &&
+    if (C.IsTest && !TickShots && F.DawnSeconds>=0 && !C.DawnCaptured &&
         FParse::Param(FCommandLine::Get(),TEXT("VigilDawnShots")))
     {
+        C.DawnCaptured=true;
         for (const float Delay:{.10f,1.70f,2.6f,3.55f,4.9f,5.25f,6.55f})
             C.ShotTimes.Add(ShotClock+Delay);
         C.ShotTimes.Sort();
@@ -608,6 +714,8 @@ void AVigilController::Proof(float Dt)
             C.Seconds,C.Frames,F.Tick,*F.Phase.ToString(),HUD?*HUD->Page.ToString():TEXT("none"),F.Watch,F.Wave,
             *F.State.ToString(),Party,F.EnemiesLeft,F.LocalId,P?*P->Kind.ToString():TEXT("none"),P?P->Hp:0.f,
             P?*P->Action.ToString():TEXT("none"),P?P->X:0.f,P?P->Z:0.f,C.Contacts,C.Kills,C.SnapshotCount,F.Warnings.Num(),F.Shots.Num(),P?P->LastSeq:0);
+        if (C.Victory.Showing()) Summary+=FString::Printf(TEXT(" fall=%.3f fallTick=%d bossFall=%d paid=%d"),
+            C.Victory.Seconds,C.Victory.StartTick+FMath::FloorToInt(C.Victory.Seconds*Vigil::Rate),int32(C.Victory.Shot.Boss),int32(C.Paid));
         if (F.DawnSeconds>=0) Summary+=FString::Printf(TEXT(" dawnSeconds=%.3f paid=%d"),F.DawnSeconds,int32(C.Paid));
         if (F.Online) Summary+=FString::Printf(TEXT(" eventseq=%d missed=%d xp=%d coins=%d watch3=%s watch6=%s watch9=%s watch12=%s"),
             F.EventSequence,C.MissedEvents,P?P->Experience:0,P?P->Tesserae:0,F.Bellfounder?TEXT("bellfounder"):TEXT("chain_warden"),

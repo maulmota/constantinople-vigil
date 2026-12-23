@@ -297,6 +297,9 @@ void AVigilController::ResetControl(bool InMenu)
 bool AVigilController::InputKey(const FInputKeyEventArgs& Args)
 {
     if (!Client || !Client->Loaded) return Super::InputKey(Args);
+    // Neutral releases must still reach the controller. A press carried
+    // through the cut must never spend a card or exit a rehearsal.
+    if (Client->Victory.Showing() && Args.Event!=IE_Released) return true;
     auto& C=*Client;
     const FKey Key=Args.Key;
     if (Args.Event==IE_Pressed || (Args.Event==IE_Axis && FMath::Abs(Args.AmountDepressed)>.18f))
@@ -352,7 +355,7 @@ void AVigilController::LocalInput(float Dt)
 {
     auto& C=*Client;
     auto* UI=Cast<AVigilHUD>(GetHUD());
-    const bool MenuWanted=!Visible.Fighting() || Visible.Paused || (UI && UI->InMenu() && !C.Auto);
+    const bool MenuWanted=(!Visible.Fighting() && !C.Victory.Showing()) || Visible.Paused || (UI && UI->InMenu() && !C.Auto);
     if (MenuWanted!=C.Menu || !C.SetInput) ResetControl(MenuWanted);
     auto* Room=JoinedRoom(*this,C);
     if (AwaitingHost(Room))

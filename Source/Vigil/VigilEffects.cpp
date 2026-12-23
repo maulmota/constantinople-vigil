@@ -178,6 +178,7 @@ FBoxSphereBounds UVigilEffectSurface::CalcBounds(const FTransform&) const
 #include "VigilEffects.KeeperStudy.h"
 #include "VigilEffects.Dial.inl"
 #include "VigilEffects.State.inl"
+#include "VigilEffects.Clarity.inl"
 #include "VigilEffects.Keeper.inl"
 #include "VigilEffects.Boons.inl"
 #include "VigilEffects.Threats.inl"
@@ -196,6 +197,7 @@ FBoxSphereBounds UVigilEffectSurface::CalcBounds(const FTransform&) const
 #include "VigilEffects.Heroes.inl"
 #include "VigilEffects.Matter.inl"
 #include "VigilEffects.Bodies.inl"
+#include "VigilEffects.Afterglow.inl"
 #include "VigilEffects.Checks.inl"
 
 void VigilFX::FShow::Draw()
@@ -213,6 +215,12 @@ void VigilFX::FShow::Draw()
         SubmitLights();
         return;
     }
+    if (Frame.VictorySeconds >= 0.f)
+    {
+        Victory();
+        return;
+    }
+    if (State.VictoryTime >= 0.f) State.Clear();
     // The intermission camera hides the fighters but keeps their poses warm.
     // Publish an empty packet and extinguish lamps before showing that view.
     if (Frame.Phase == TEXT("choice"))
@@ -221,6 +229,13 @@ void VigilFX::FShow::Draw()
         SubmitLights();
         return;
     }
+#if UE_BUILD_SHIPPING
+    PrepareMelee(true);
+#else
+    static const bool LegacyMelee = FParse::Param(FCommandLine::Get(), TEXT("VigilLegacyMelee"));
+    static const bool NoCoolRim = FParse::Param(FCommandLine::Get(), TEXT("VigilNoCoolRim"));
+    if (!LegacyMelee) PrepareMelee(!NoCoolRim);
+#endif
     // End each translucent pass with the threats, so the mosaic and smoke
     // layers cannot paint over them. Reserve space before decorative work.
     const int32 Count = FMath::Min(Warnings.Num(), 18);
@@ -300,20 +315,24 @@ void FVigilEffects::Update(const FVigilFrame& Frame, float DeltaSeconds, const F
     const auto* Player = Frame.Local();
     const int32 Spawn = Player ? Player->SpawnTick : -1;
     const bool Dawn = Frame.DawnSeconds >= 0.f;
-    if (MenuChanged || Dawn != Impl->WasDawn || Impl->Night != Frame.NightId ||
+    const bool LeftVictory = Frame.VictorySeconds < 0.f && Impl->VictoryTime >= 0.f;
+    if (MenuChanged || LeftVictory || Dawn != Impl->WasDawn || Impl->Night != Frame.NightId ||
         Frame.Tick + 6 < Impl->LastTick || Spawn != Impl->LastSpawn)
     {
         Impl->Clear();
         Impl->Night = Frame.NightId;
     }
-    else if (!Dawn && Frame.Paused && !Frame.Online && Frame.Tick == Impl->LastTick && Frame.Events.IsEmpty() &&
+    else if (!Dawn && Frame.VictorySeconds < 0.f && Impl->VictoryTime < 0.f &&
+             Frame.Paused && !Frame.Online && Frame.Tick == Impl->LastTick && Frame.Events.IsEmpty() &&
              Frame.Phase == Impl->LastPhase)
         return;
     Impl->LastTick = Frame.Tick;
     Impl->LastSpawn = Spawn;
     Impl->LastPhase = Frame.Phase;
     Impl->WasDawn = Dawn;
-    const float Step = FMath::Clamp(DeltaSeconds, 0.f, .075f);
+    const float Step = Frame.VictorySeconds >= 0.f ?
+        FMath::Max(0.f, Frame.VictorySeconds - FMath::Max(0.f, Impl->VictoryTime)) :
+        FMath::Clamp(DeltaSeconds, 0.f, .075f);
     Impl->Clock += Step;
     const auto Packet = Impl->BeginPacket();
     VigilFX::FShow Show(*Packet, *Impl, Frame, &Actors, Step, RenderedSurfaceCm);

@@ -18,7 +18,7 @@ if (NvKind.x < .5) {
     float lateral = 2*NvUv.x-1;
     float veil = pow(saturate(1-NvUv.y),.85)*saturate(1-lateral*lateral);
     float3 tint = lerp(float3(1,.565,.225),float3(.286,.664,1),NvMoon);
-    radiance = tint * NvPair.y * veil*veil * (1-NvFire) * smoothstep(.75,4,range) * (NvDawn<0 ? 1 : 0);
+    radiance = tint * NvPair.y * veil*veil * (1-NvFire) * smoothstep(.75,4,range) * (NvDawn<0 ? 1-.85*NvNight : 0);
 } else if (NvKind.x < 2.5) {
     float x = -NvWorld.y*.01, y = NvUv.y;
     float gust = .019*sin(2.7*x+sceneTime*4.5+y*3.1)+.011*sin(4.3*x-sceneTime*6.4+y*7.1);
@@ -61,7 +61,7 @@ if (NvKind.x < .5) {
     uint bit = (uint)clamp(round(NvPair.x),0,11);
     float lit = NvPair.x>11.5 ? 1 : (float)(((uint)round(NvLampMask)>>bit)&1);
     float snuffRow = saturate((NvWorld.x*.01+15)/30);
-    lit *= 1-smoothstep(2.48+.47*snuffRow,3.02+.48*snuffRow,NvDawn);
+    lit *= 1-NvSnuff*smoothstep(2.48+.47*snuffRow,3.02+.48*snuffRow,NvDawn);
     float r = 2*length(NvUv-.5);
     float flicker = .95+.11*sin(sceneTime*13+NvPair.y*11)+.067*sin(sceneTime*7+NvPair.y*3);
     float haze = NvKind.x>4.5 ? .074*exp(-2.65*r*r) :

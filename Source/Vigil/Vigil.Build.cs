@@ -5,6 +5,9 @@ public class Vigil : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         bUseUnity = false;
+        // The editor already compiles with IEEE floats. Match it in packaged builds so
+        // the fixed-step simulation plays the same night in both.
+        if (Target.Type != TargetType.Editor) FPSemantics = FPSemanticsMode.Precise;
         PublicDependencyModuleNames.AddRange(new[] {
             "Core", "CoreUObject", "Engine", "InputCore", "Json", "JsonUtilities",
             "Slate", "SlateCore", "ApplicationCore", "ImageWrapper", "AudioMixer",

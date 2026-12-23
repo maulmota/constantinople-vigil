@@ -253,6 +253,8 @@ struct FVigilNaveScene
     bool bInHall=false, bReveal=false, bRite=false;
     float LastHeight=-1.f, LastHot=-1001.f, LastDawn=-1.f;
     float MoteIntensity=1.f;
+    float LastNight=0.f;
+    bool LastSnuff=false;
 
     template<class T>
     T* Part(FVector At=FVector::ZeroVector)
@@ -541,7 +543,12 @@ struct FVigilNaveScene
             Surface->SetScalarParameterValue(TEXT("Moon"),bMoon ? 1.f : 0.f);
             Surface->SetScalarParameterValue(TEXT("Fire"),bFire ? 1.f : 0.f);
             Surface->SetScalarParameterValue(TEXT("DawnSeconds"),-1.f);
+            Surface->SetScalarParameterValue(TEXT("SnuffLamps"),0.f);
         }
+        LastNight=0.f;
+        LastSnuff=false;
+        Stone->SetScalarParameterValue(TEXT("NightGlass"),0.f);
+        Weather->SetScalarParameterValue(TEXT("NightGlass"),0.f);
         Morning->SetVisibility(false);
         LastDawn=-1.f;
         Sun->SetRelativeRotation(FVector(17,40,-30).Rotation());
@@ -603,7 +610,7 @@ struct FVigilNaveScene
 
     void Sunrise(const VigilNavePrivate::FDawn& D,int32 State)
     {
-        if (LastDawn==D.Time) return;
+        if (LastDawn==D.Time && LastSnuff==D.Snuff) return;
         if (LastDawn<0.f)
         {
             Morning->SetVisibility(true);
@@ -618,7 +625,9 @@ struct FVigilNaveScene
         {
             Surface->SetScalarParameterValue(TEXT("DawnSeconds"),D.Time);
             Surface->SetScalarParameterValue(TEXT("DawnSlope"),D.Slope);
+            if (LastSnuff!=D.Snuff) Surface->SetScalarParameterValue(TEXT("SnuffLamps"),D.Snuff ? 1.f : 0.f);
         }
+        LastSnuff=D.Snuff;
         Sun->SetRelativeRotation(FVector(1.,VigilNavePrivate::MorningAzimuth,-D.Slope).Rotation());
         Sun->SetLightColor({1.f,.355f+.353f*D.Gold,.102f+.284f*D.Gold});
         Sun->SetIntensity(.12f+4.3f*D.Light+2.05f*D.Gold);
@@ -639,7 +648,7 @@ struct FVigilNaveScene
     {
         const int32 State=Frame.State==TEXT("drowned") ? 1 : Frame.State==TEXT("burning") ? 2 : 0;
         const bool bHub=VigilNavePrivate::InNarthex(Frame);
-        const auto D=VigilNavePrivate::FDawn::At(bHub ? -1.f : DawnSeconds);
+        const auto D=VigilNavePrivate::FDawn::Scene(Frame,bHub,DawnSeconds);
         const bool bMorning=D.Time>=0.f;
         const float Study=VigilNavePrivate::PortraitShade(Frame);
         if (Study!=LastStudy)
@@ -670,7 +679,21 @@ struct FVigilNaveScene
             bReveal=bSplit;
             Configure(Frame,State,bHub);
         }
-        const bool bLightChanged=bMorning && D.Time!=LastDawn;
+        const float Night=bHub || bMorning ? 0.f : VigilNavePrivate::NightGlass(Frame);
+        if (Night!=LastNight)
+        {
+            LastNight=Night;
+            Stone->SetScalarParameterValue(TEXT("NightGlass"),Night);
+            Weather->SetScalarParameterValue(TEXT("NightGlass"),Night);
+            // The gilded sun moves from 35 to 21 degrees above the floor.
+            // Leave the ambient return and both fighter lights in place.
+            if (!State && !bMorning)
+            {
+                Sun->SetRelativeRotation(FVector(17,40,-30+13*Night).Rotation());
+                Sun->SetIntensity(8.95f*(1.f-.48f*Night));
+            }
+        }
+        const bool bLightChanged=bMorning && (D.Time!=LastDawn || D.Snuff!=LastSnuff);
         if (bLightChanged) Sunrise(D,State);
         // The dimmer is wired only to the dust branch of M_Atmosphere.
         // Never hide a lamp, warning, burning lane or combat particle.

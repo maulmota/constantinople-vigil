@@ -149,23 +149,29 @@ def shaders():
         raise RuntimeError('Install a Windows SDK with dxc.exe to test HLSL')
     compile((HERE/'import_nave.py').read_text(encoding='utf8'), 'import_nave.py', 'exec')
     scalar = ['NvMoon', 'NvFire', 'NvLampMask', 'NvLevel', 'NvHotLine', 'NvTime', 'NvReveal', 'NvWakes',
-              'NvDawn', 'NvSunSlope', 'NvMotes', 'NvStudy']
+              'NvDawn', 'NvSunSlope', 'NvMotes', 'NvStudy', 'NvSnuff', 'NvNight', 'NvLiving']
     pair = ['NvPair','NvKind','NvUv']
     vector = ['NvEye','NvWorld','NvColour','NvCamera']
-    maps = ['NvQuarry','NvGrain','NvGlass','NvScroll','NvPeacocks','NvFlow']
+    maps = ['NvQuarry','NvGrain','NvGlass','NvScroll','NvPeacocks','NvFlow','NvWriting','NvGlassView']
     declaration = '#define Texture2DSample(tex,sampler,uv) tex.Sample(sampler,uv)\n'
+    declaration += '#define Texture2DSampleLevel(tex,sampler,uv,mip) tex.SampleLevel(sampler,uv,mip)\n'
+    declaration += '#define Texture2DSampleGrad(tex,sampler,uv,x,y) tex.SampleGrad(sampler,uv,x,y)\n'
+    declaration += 'struct FView { float4 GlobalClippingPlane; }; FView ResolvedView;\n'
     declaration += ''.join(f'Texture2D {name}; SamplerState {name}Sampler;\n' for name in maps)
     declaration += f'float {",".join(scalar)}; float2 {",".join(pair)}; float3 {",".join(vector)};\n'
     outputs = 'out float3 NvLight,out float NvRoughness,out float NvMetal,out float3 NvSlope,out float NvAO,out float NvSpec'
     with tempfile.TemporaryDirectory(dir=HERE) as scratch:
         for file in sorted(HERE.glob('*.ush')):
             vertex = file.stem == 'AtmospherePosition'
-            shaded = file.stem in ('Masonry', 'Paving')
-            hlsl = declaration + 'float3 layer('+(outputs if shaded else '')+') {\n'
+            fitting = file.stem in ('BurnishedBronze','FirstVictors')
+            shaded = fitting or file.stem in ('Masonry', 'Paving')
+            args = outputs.replace('out float NvAO,','') if fitting else outputs
+            hlsl = declaration + 'float3 layer('+(args if shaded else '')+') {\n'
             hlsl += file.read_text(encoding='utf8') + '\n}\n'
             hlsl += 'float4 main() : ' + ('SV_Position' if vertex else 'SV_Target') + '{\n'
             if shaded:
-                hlsl += 'float3 light,n; float a,b,c,d; float3 albedo=layer(light,a,b,n,c,d); return float4(albedo+n+light,a+b+c+d); }'
+                pins = 'light,a,b,n,d' if fitting else 'light,a,b,n,c,d'
+                hlsl += 'float3 light,n; float a,b,c=0,d; float3 albedo=layer('+pins+'); return float4(albedo+n+light,a+b+c+d); }'
             else:
                 hlsl += 'return float4(layer(),1); }'
             source = Path(scratch)/'check.hlsl'
@@ -178,17 +184,17 @@ def shaders():
             print('DXC OK:', file.name)
 
 
-def assets():
+def assets(surfaces=False):
     # The import stamps its SHA-256 signature in the editor package metadata.
     # Check the exact source version of each saved asset before starting a cook.
     folder = HERE.parents[1] / 'Content' / 'Nave'
     original = HERE.parents[2] / 'Threejs'
 
-    def verify(name, signature, required):
+    def verify(name, signature, required, tag=b'VigilNaveSource'):
         file = folder / (name+'.uasset')
         data = file.read_bytes()
         digest = hashlib.sha256(signature).hexdigest().encode()
-        assert b'VigilNaveSource' in data and digest in data, f'Stale editor import: {file}'
+        assert tag in data and digest in data, f'Stale editor import: {file}'
         for field in required:
             assert field in data, f'Missing {field!r} in {file}'
 
@@ -204,15 +210,26 @@ def assets():
         code = (HERE/'import_nave.py').read_bytes() + (HERE/(label+'.ush')).read_text(encoding='utf8').encode()
         if label=='Atmosphere':
             code += (HERE/'AtmospherePosition.ush').read_text(encoding='utf8').encode()
-        verify('M_'+label, code, pins + (b'WorldPosition',b'NvMoon',b'NvTime',b'NvDawn',b'NvSunSlope'))
+        if label!='Paving':
+            pins += (b'NvNight',b'NightGlass')
+        verify('M_'+label, code, pins + (b'WorldPosition',b'NvMoon',b'NvTime',b'NvDawn',b'NvSunSlope',
+                                        b'NvSnuff',b'SnuffLamps'))
     print('UE editor assets OK: 5 masks, 3 cubemaps, 3 matching material graphs')
+    if surfaces:
+        importer = HERE/'import_narthex_surfaces.py'
+        compile(importer.read_text(encoding='utf8'), importer.name, 'exec')
+        for label, pins in [('BurnishedBronze',(b'GlassView', b'Living')), ('FirstVictors',(b'Inscription',))]:
+            code = importer.read_bytes() + (HERE/(label+'.ush')).read_text(encoding='utf8').encode()
+            verify('M_'+label, code, pins, b'VigilNarthexSurface')
+        print('UE editor assets OK: bronze and victors match the two fitted surfaces')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--assets', action='store_true', help='Also verify the imported editor packages')
+    parser.add_argument('--surfaces', action='store_true', help='Verify all assets including the two Narthex fittings')
     options = parser.parse_args()
     geometry()
     shaders()
-    if options.assets:
-        assets()
+    if options.assets or options.surfaces:
+        assets(options.surfaces)

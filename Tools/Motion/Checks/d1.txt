@@ -1,0 +1,4 @@
+death_front | flex_r -83@917, side_r 53@900, flex_l -99@917, side_l 45@800 |  | hip 0.08..0.89 floor 0.020
+death_left | flex_r -99@917, side_r 41@883, flex_l -113@883, side_l 37@583, MISS_l 2.5cm@633 |  | hip 0.02..0.89 floor 0.001
+down | flex_r -74@3800, side_r 33@3450, flex_l -152@750, MISS_l 8.0cm@750 |  | hip 0.07..0.89 floor 0.002
+Checks\d1.jpg (2640, 1800)

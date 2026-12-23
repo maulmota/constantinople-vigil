@@ -3,7 +3,7 @@ float sceneTime = NvDawn<0 ? NvTime : min(3.5,NvDawn);
 // on the same metric lines as the traversal, spawn and damage rules.
 float2 p = float2(-NvWorld.y,NvWorld.x)*.01;
 float hub = step(23.55,p.y)*(1-step(6.83,abs(p.x)));
-float fire = NvFire*(1-hub)*(1-.88*smoothstep(.38,3.5,NvDawn));
+float fire = NvFire*(1-hub)*(1-smoothstep(.38,3.5,NvDawn));
 float moon = NvMoon*(1-hub);
 float side = length(float2(p.x,max(0,abs(p.y)-6)))-16;
 float edge = smoothstep(-.02,.02,side)*(1-hub);
@@ -13,28 +13,44 @@ float2 slab = p/float2(3.8,1.66);
 float book = 2*abs(frac(slab.x*.5)-.5);
 float stock = frac(sin(dot(floor(slab*float2(.5,1)),float2(53.37,81.735)))*1874.33);
 float2 chart = (float2(book,frac(slab.y))*float2(.68,.26)+stock)*float2(1,-1);
-float3 stone = Texture2DSample(NvQuarry,NvQuarrySampler,chart).rgb;
+// Each cut is a chart of one face of a slab. Follow its own grain even
+// where a pixel quad crosses the jump to a completely different block.
+float2 stepX = ddx(p), stepY = ddy(p);
+float2 bookScale = float2(frac(slab.x*.5)<.5 ? -.68 : .68,-.26)/float2(3.8,1.66);
+float3 stone = Texture2DSampleGrad(NvQuarry,NvQuarrySampler,chart,stepX*bookScale,stepY*bookScale).rgb;
 float3 grit = Texture2DSample(NvGrain,NvGrainSampler,p*float2(.32,-.32)).rgb;
 float worn = Texture2DSample(NvGrain,NvGrainSampler,p*float2(.055,-.055)).b;
 float river = min(abs(abs(p.y)-15),abs(abs(p.y)-5))-.7;
 float2 border = (.5-abs(frac(slab)-.5))*float2(3.8,1.66);
-float joint = min(min(border.x,border.y),abs(river));
-float footprint = max(.0005,length(fwidth(p)));
+float2 joint = float2(border.x,min(border.y,abs(river)));
+float footprint = max(.0005,length(abs(stepX)+abs(stepY)));
 float width = max(.011,footprint);
-float seam = (1-smoothstep(.001,width,joint))*.011/width;
+// Project each cut on its own axis. Preserve its 12 mm integrated width
+// at grazing angles. The smoothstep edge variance is w*w/5, and one
+// projected square pixel contributes (stepX^2+stepY^2)/12 per axis.
+float2 feather = sqrt(.005*.005+(5./12.)*(stepX*stepX+stepY*stepY));
+float2 grout = smoothstep(-feather,feather,joint+.006)-smoothstep(-feather,feather,joint-.006);
+float seam = max(grout.x,grout.y);
+if (NvReveal>.5) seam = (1-smoothstep(.001,width,min(joint.x,joint.y)))*.011/width;
 float band = 1-smoothstep(-width*.55,width*.55,river);
 float3 white = float3(.515,.594,.707)*pow(stone.r,1.42)*(.87+stock*.26);
 float3 green = float3(.106,.249,.189)*pow(stone.g,1.55);
 float3 marble = lerp(white,green,band)*(1-.82*seam);
 float r = length(p-float2(0,30.5));
-float angle = atan2(p.x,p.y-30.5);
-float disk = 1-smoothstep(1.597,1.607,r);
-float dots = (1-smoothstep(.019,.031,abs(r-1.38)))*(1-smoothstep(.02,.085,abs(sin(angle*16))));
-float coin = 1-smoothstep(.008,.018,min(abs(r-1.201),abs(r-1.56)));
-float laurel = 1-smoothstep(.009,.017,abs(r-1.381-.105*sin(angle*16)));
-float gold = hub*saturate(coin+dots+laurel);
-marble = lerp(marble,green*1.18,disk*smoothstep(1.156,1.18,r));
-marble = lerp(marble,float3(.75,.39,.092)*(.5+.5*stone.b),gold);
+float gold = 0;
+[branch] if (hub>.5 && abs(r-1.38)<.30) {
+    // Preserve the width of the gold wire as a visitor approaches.
+    // Only the annulus needs polar coordinates or metal shading.
+    float weave = sin(16*atan2(p.x,p.y-30.5));
+    float4 dist = float4(min(abs(r-1.201),abs(r-1.56)),abs(r-1.381-.105*weave),abs(r-1.38),abs(weave));
+    float4 fillet = float4(.013,.013,.025,.0525);
+    float4 fade = max(float4(.005,.004,.006,.0325),min(.13,footprint)*float4(.55,.79,.55,6.3));
+    float4 inlay = smoothstep(-fade,fade,dist+fillet)-smoothstep(-fade,fade,dist-fillet);
+    gold = saturate(inlay.x+inlay.y+inlay.z*inlay.w);
+    float disk = 1-smoothstep(1.597,1.607,r);
+    marble = lerp(marble,green*1.18,disk*smoothstep(1.156,1.18,r));
+    marble = lerp(marble,float3(.75,.39,.092)*(.5+.5*stone.b),gold);
+}
 float3 absorption = exp(-float3(9.3,5.7,4.1)*(NvLevel+.056)/max(.12,abs(NvEye.z)));
 float3 bottom = marble*.19*absorption*(1-edge);
 float2 alt = abs(p);
@@ -85,7 +101,7 @@ uint4 rings = uint4(farSide*10u+rightSide,2u+farSide*5u+rightSide*2u,
                     3u+farSide*5u,5u+rightSide);
 uint bits = (uint)round(NvLampMask);
 float4 litRings = (uint4(bits,bits,bits,bits)>>rings)&1u;
-[branch] if (NvDawn>=0) {
+[branch] if (NvDawn>=0 && NvSnuff>.5) {
     float4 snuffRow = (float4(15,5,9,0)*sign(p.y)+15)/30;
     litRings *= 1-smoothstep(2.48+.47*snuffRow,3.02+.48*snuffRow,NvDawn);
 }

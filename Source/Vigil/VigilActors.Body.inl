@@ -283,6 +283,37 @@ namespace VigilActorArt
                 Out=Mesh->GetComponentTransform().TransformPosition(Core);
                 return !Out.ContainsNaN();
             }
+            if (Equipment.Chain && Rig->Chain>=0)
+            {
+                // Read the animated iron itself. The spline feeds links in
+                // from the hand, so the breakable end is indexed in reverse.
+                struct FTipSockets
+                {
+                    FName Centre[12], End[12], Face[12];
+                    FTipSockets()
+                    {
+                        for (int32 I=0;I<12;++I)
+                        {
+                            Centre[I]=FName(*FString::Printf(TEXT("tipLink%d"),I));
+                            End[I]=FName(*FString::Printf(TEXT("tipEnd%d"),I));
+                            Face[I]=FName(*FString::Printf(TEXT("tipFace%d"),I));
+                        }
+                    }
+                };
+                static const FTipSockets Links;
+                const int32 Used=Equipment.Chain->Used;
+                for (int32 I=0;I<12 && I<Used;++I)
+                {
+                    const bool End=Name==Links.End[I], Face=Name==Links.Face[I];
+                    if (!End && !Face && Name!=Links.Centre[I]) continue;
+                    const auto& Joints=Mesh->GetComponentSpaceTransforms();
+                    const int32 Bone=Rig->Chain+Used-1-I;
+                    if (!Joints.IsValidIndex(Bone)) return false;
+                    const FVector Point=Joints[Bone].TransformPosition(FVector(0.,End?29.5:0.,Face?10.:0.));
+                    Out=Mesh->GetComponentTransform().TransformPosition(Point);
+                    return !Out.ContainsNaN();
+                }
+            }
             if (Name==TEXT("portraitEyes"))
             {
                 const auto& Joints=Mesh->GetComponentSpaceTransforms();
@@ -509,6 +540,40 @@ namespace VigilActorArt
 
         // Test the finite camera-to-player segment in posed mesh space. The
         // cart, shafts and four necks extend well beyond the combat capsule.
+        // A fixed cutoff near the end of the view ray misses a tall ally
+        // immediately in front of the player. Test the animated silhouette
+        // against the player's face and torso, with clearance in centimetres.
+        float AllyCover(UPoseableMeshComponent* Mesh,const FVector& Eye,const FVigilBody& Hero) const
+        {
+            const auto& Joints=Mesh->GetComponentSpaceTransforms();
+            const FTransform& World=Mesh->GetComponentTransform();
+            const double Height=FMath::Max(1.f,Hero.Height);
+            float Cover=0.f;
+            for (const double Fraction:{.51,.72,.90})
+            {
+                const FVector Ray=Hero.World(float(Height*Fraction))-Eye;
+                const double Distance=Ray.Size();
+                if (Distance<20.) continue;
+                const FVector Direction=Ray/Distance;
+                auto Test=[&](int32 Bone,double Radius)
+                {
+                    if (!Joints.IsValidIndex(Bone)) return;
+                    const FVector To=World.TransformPosition(Joints[Bone].GetLocation())-Eye;
+                    const double Depth=To|Direction;
+                    if (Depth<0. || Depth>=Distance-6.) return;
+                    const double Edge=Radius+21.*Depth/Distance-(To-Direction*Depth).Size();
+                    const float Weight=Smooth(float(Edge/14.))*Smooth(float((Distance-Depth-6.)/20.));
+                    Cover=FMath::Max(Cover,Weight);
+                };
+                Test(Rig->Pelvis,25.);
+                Test(Rig->Spine,29.);
+                Test(Rig->Head,17.);
+                Test(Rig->Bone(TEXT("upperarm_l")),15.);
+                Test(Rig->Bone(TEXT("upperarm_r")),15.);
+            }
+            return .96f*Cover;
+        }
+
         float QuadrigaCover(UPoseableMeshComponent* Mesh,const FVigilBody& B,const FVector& Eye,const FVector& Aim) const
         {
             const FTransform& World=Mesh->GetComponentTransform();
@@ -605,6 +670,11 @@ namespace VigilActorArt
                 Obscuring=QuadrigaCover(Mesh,B,Frame.Camera,Hero->World(1.12f));
                 OcclusionRate=Obscuring>Hidden?39.f:19.f;
             }
+            else if (Sight && B.IsHero())
+            {
+                Obscuring=AllyCover(Mesh,Frame.Camera,*Hero);
+                OcclusionRate=Obscuring>Hidden?54.f:23.f;
+            }
             else if (Sight)
             {
                 // The camera passes through all three statues after the split. Use the
@@ -650,6 +720,7 @@ namespace VigilActorArt
             SelectDetail(Mesh,Frame,B,Full);
             const bool First=Last.IsEmpty();
             if (!First && Frame.Paused && !Frame.Online) return;
+            const float ViewStep=Delta; // The camera can keep moving through hitstop.
             const bool Frozen=Frame.Tick<B.FrozenUntil;
             static const bool Whole=FParse::Param(FCommandLine::Get(),TEXT("VigilWholePoses"));
             const float Fraction=Whole || Frozen || Frame.Tick<B.ActionTick?0.f:Frame.PoseFraction;
@@ -777,7 +848,7 @@ namespace VigilActorArt
                 (Frame.Camera-Actor.GetLocation()).SizeSquared()>1200.*1200.;
             if (Far && Locomotion && !Changed && !WasHeld && !Frozen && RiseAge<0 && PoseBudget<.0332f)
             {
-                Light(Mesh,Frame,B,Delta);
+                Light(Mesh,Frame,B,B.IsHero()?ViewStep:Delta);
                 return;
             }
             Delta=FMath::Min(.08f,PoseBudget);
@@ -857,14 +928,20 @@ namespace VigilActorArt
                 const float Open=Smooth(Beat/12.f)*Smooth((47.f-Beat)/13.f);
                 FBodyDynamics::Rotate(R,Pose,R.Parents[R.HandR],FVector::UpVector*FMath::DegreesToRadians(17.f*Open));
             }
-            if (R.Kind==TEXT("keeper")) KeeperArt::Apply(R,Pose,Frame,B,Actor);
+            const bool Dawn=Frame.DawnSeconds>=0.f;
+            const bool Resting=(Dawn || (Frame.TimeAtRest>=0.f && !Frame.HeroPreview)) && Locomotion &&
+                B.IsHero() && B.Live() && B.Vx*B.Vx+B.Vz*B.Vz<.0025f;
+            if (Resting)
+                FRestPose::Apply(R,Pose,Dawn?Actor.InverseTransformPosition(Vigil::World(4,-14,6)):FVector(1300,0,265),
+                    Dawn?Frame.DawnSeconds:Frame.TimeAtRest,float(B.Id%13)*1.13f);
+            else if (R.Kind==TEXT("keeper")) KeeperArt::Apply(R,Pose,Frame,B,Actor);
             else Gaze(Frame,B,Actor,Delta);
             Eyelids(Frame,B);
             Equipment.Apply(R,Pose,B,Frame.Tick,Actor,Cue,Time,Surface,Delta,Fraction);
             if (!R.Fragments.IsEmpty() && B.Action!=TEXT("spawn")) Debris.Update(R,Pose,Delta);
             Mesh->BoneSpaceTransforms=Pose;
             Mesh->RefreshBoneTransforms();
-            Light(Mesh,Frame,B,Delta);
+            Light(Mesh,Frame,B,B.IsHero()?ViewStep:Delta);
         }
     };
 }

@@ -239,10 +239,16 @@ async function main(){
     ['padbind Gamepad_RightShoulder','padbind Gamepad_FaceButton_Top','padbind Gamepad_FaceButton_Left','padbind Gamepad_LeftTrigger']);
   assert(access.some(x=>x.startsWith('sample flank|fight|')) && access.some(x=>x.startsWith('sample help|fight|')));
   assert(access.includes('sample flight|fight|132_flight'),'Missing airborne and ally cue fixture');
+  assert(access.includes('sample jam|fight|156_clock_jam'),'Missing stale-dial clock check');
+  assert(rewards.includes('sample premium|choice/oath heavy_hands|155_boss_premium'),'Missing signed boss-bonus comparison');
   assert(!access.some(x=>x.startsWith('yes|')),'Settings review must not save');
   assert.deepEqual(dawn.filter(line=>line.startsWith('skip ')).map(line=>line.split('|')[0]),['skip enter','skip pad','skip click']);
   assert(dawn.some(line=>line.startsWith('sample settled|result/return|')) &&
     dawn.some(line=>line.startsWith('sample ring|result/return|')),'Missing immediate and earlier result checks');
+  assert(dawn.includes('sample continue|result/watch|148_party_continues') &&
+    dawn.includes('sample ten|result/return|149_watch_ten') && dawn.includes('sample eleven|result/return|150_watch_eleven') &&
+    dawn.includes('next|result/next|152_purse_repeat') && dawn.includes('next|result/prev|153_last_loss') &&
+    dawn.includes('sample bank|result/return|154_ring_gear'),'Missing receipt or ring-out examples');
   assert.equal(refit.filter(row=>row.startsWith('refit|')).length,6,'Refit and restore every bound weapon');
   assert.deepEqual(refit.filter(row=>row.startsWith('sample fighter ')).map(x=>x.split('|')[0]),
     ['sample fighter 1','sample fighter 2','sample fighter 0']);

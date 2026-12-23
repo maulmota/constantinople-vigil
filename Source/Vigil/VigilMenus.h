@@ -241,6 +241,7 @@ private:
         bool bAccess=false, bCaptionDrawn=false;
         bool bOrigin=false;
         int32 ArrowMarks=0, AllyNeedles=0;
+        int32 JamReadout=0;
         int32 Swaps=0;
         TArray<FString> Steps;
         TSet<FString> Missing;
@@ -294,7 +295,7 @@ private:
     void PracticeOverlay();
     void DefenceOverlay(const FVigilBody& Me);
     void ReserveBossHeads(const VigilNoon::FLayout& Noon);
-    void NoonHint(const FVigilBody& Me,const VigilNoon::FLayout& Noon);
+    void NoonHint(const FVigilBody& Me,const VigilNoon::FLayout& Noon,int32 JamRemaining);
     void NameHint(const FVigilBody& Me,const FVigilBody& Keeper);
     void NameMarker(const FVector& Point,bool Lamp,FVector2D& Marked);
     void Company();
@@ -339,9 +340,11 @@ private:
     void Subtitle();
     TArray<VigilUI::FNumber> Numbers;
     TArray<Box> Occupied;
+    TArray<Box,TInlineAllocator<8>> RescuePanels;
     TMap<int32,VigilUI::FBar> Bars;
     int32 HitAt=-200, PerfectAt=-200, DodgeAt=-200, HealAt=-200, CastAt=-200, WatchParty=0;
     int32 CastDuration=156;
+    int32 JamAt=INDEX_NONE;
     int32 FirstToll=INDEX_NONE;
     int32 RescueSlot=INDEX_NONE;
     TMap<FString,uint8> Lessons;

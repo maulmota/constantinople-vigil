@@ -2,6 +2,7 @@
 #include "VigilAudio.Bank.inl"
 #ifndef VIGIL_AUDIO_STANDALONE
 #include "VigilDeck.h"
+#include "VigilDawn.h"
 #endif
 
 namespace VigilSound
@@ -1164,14 +1165,11 @@ class FDirector
             if (Mine) Ring();
             else if (!WasRung) Play("semantron", {}, .47f);
         }
-        else if (Type==TEXT("over") && !WasRung)
+        else if (Type==TEXT("over") && !WasRung && F.Phase==TEXT("over") && E.Result==F.Result)
         {
-            if (E.Result==TEXT("dawn") && !Packet.Ear.Dawn)
-            {
-                Play("sting_dawn", {}, 1, 1, 0, 1, EAccent::Dawn);
-                if (Packet.Ear.Music<.18f) Play("dawn", {}, 1-.5f*Packet.Ear.Music, 1, .07f);
-            }
-            else if (E.Result==TEXT("fell"))
+            // Dawn belongs to the surviving local participant. An over
+            // event alone can also reach the fallen and former spectators.
+            if (E.Result==TEXT("fell"))
             {
                 Play("sting_fell", {}, 1, 1, 0, 1, EAccent::Fell);
                 if (Packet.Ear.Music<.18f) Play("bell", {}, .86f, .76f);
@@ -1900,8 +1898,8 @@ public:
         Ear.Watch=F.Watch; Ear.Lamps=F.Lamps&4095;
         Ear.Paused=F.Paused && !F.Online;
         Ear.Safe=!F.Fighting();
-        Ear.Dawn=!WasRung && InApse(F,Player);
-        Ear.KeeperDawn=Ear.Dawn && F.Keeper;
+        Ear.Dawn=F.DawnSeconds>=0 && VigilDawn::Eligible(F);
+        Ear.KeeperDawn=Ear.Dawn && F.Watch==12 && F.Keeper;
         QuietLamps=Keeper.Locked;
         Keeper.Locked=0;
         int Hostiles=0;
@@ -1958,8 +1956,10 @@ public:
             TellBudget=std::min(3.f, TellBudget+Seconds*3.7f);
             // Reserve the opening before a full last frame of impacts.
             if (Ear.Dawn && !PlayedDawn) FirstLight();
+            const bool HoldRing=Hub || ReserveEnding(F,Player);
             for (const FVigilEvent& E : F.Events)
             {
+                if (HoldRing && E.Type==TEXT("ringOut")) continue;
                 if (Tick-E.Tick<=60 || E.Type==TEXT("over") || E.Type==TEXT("ringOut")) Event(F,E);
             }
             // A short queue stall at the winning tick must not turn a
@@ -1968,7 +1968,7 @@ public:
             if (JamTick>=0 && Tick-JamTick<=12 && Ear.Effects>0 && F.Phase==TEXT("wave"))
                 Play("hour_broken",JamAt,1.13f,1,0,2.85f,EAccent::Axis);
             else JamTick=-1;
-            if (Player && Player->RungOut) Ring();
+            if (!HoldRing && Player && Player->RungOut) Ring();
             if (!WasRung || (F.Online && F.Fighting() && Focus!=Player))
             {
                 const int Due=F.Phase==TEXT("breath") ? F.Until : F.NextWave;

@@ -5,11 +5,23 @@ namespace VigilNavePrivate
     constexpr float MorningAzimuth=.072f;
     constexpr float LastSlope=.1945f;
 
+    // Only a live Watch takes the light out of the clerestory. A lens
+    // study, the empty reference cameras and practice keep their old light.
+    float NightGlass(const FVigilFrame& Frame)
+    {
+        if (!Frame.Fighting() || !Frame.Practice.IsNone() || Frame.HeroPreview ||
+            Frame.Bodies.IsEmpty() || Frame.NightId.IsEmpty() || Frame.Watch<1 || Frame.Watch>12) return 0.f;
+        static constexpr float Hours[]={0.f,0.f,0.f,.44f,.51f,.59f,.72f,.81f,.89f,.93f,.97f,1.f};
+        const float First=Frame.State==TEXT("drowned") ? .40f : Frame.State==TEXT("burning") ? .70f : 0.f;
+        return FMath::Lerp(First,1.f,Hours[Frame.Watch-1]);
+    }
+
     struct FDawn
     {
         float Time, Slope, Light, Gold, Petals;
+        bool Snuff;
 
-        static FDawn At(float Seconds)
+        static FDawn At(float Seconds,bool LastWatch=true)
         {
             const float T=FMath::IsFinite(Seconds) && Seconds>=0.f ? FMath::Min(5.f,Seconds) : -1.f;
             const auto Rise=[T](float From,float To)
@@ -20,11 +32,19 @@ namespace VigilNavePrivate
             // The real east window occupies z=560..1150 cm. Seen from
             // (-3.2,9.85,1.43) the final sun is in the middle of pane 15.
             return {T,FMath::Lerp(.057f,LastSlope,Rise(.25f,3.2f)),
-                    Rise(.26f,2.48f),Rise(.94f,3.42f),Rise(1.55f,3.5f)};
+                    Rise(.26f,2.48f),Rise(.94f,3.42f),Rise(1.55f,3.5f),T>=0.f && LastWatch};
+        }
+
+        static FDawn Scene(const FVigilFrame& Frame,bool InHall,float Seconds)
+        {
+            const bool Show=!InHall && Frame.Practice.IsNone() && Frame.DawnSeconds>=0.f &&
+                Frame.Watch>=9 && Frame.Watch<=12;
+            return At(Show ? Seconds : -1.f,Frame.Watch==12);
         }
 
         float Lamp(float ZMetres) const
         {
+            if (!Snuff) return 1.f;
             const float Row=FMath::Clamp((ZMetres+15.f)/30.f,0.f,1.f);
             const float U=FMath::Clamp((Time-2.48f-.47f*Row)/(.54f+.01f*Row),0.f,1.f);
             return 1.f-U*U*(3.f-2.f*U);

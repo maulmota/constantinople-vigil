@@ -1,0 +1,4 @@
+shield_rush | flex_r -75@233, side_r 37@75, flex_l 75@50, side_l -41@33 | slide 0.02..0.10 | hip 0.70..0.91 floor 0.019
+harvest | arms ok | slide 0.10..0.55 | hip 0.80..0.89 floor 0.020
+taunt | twist_r -109@900 | slide -0.02..0.12 | hip 0.89..0.90 floor 0.020
+Checks\c2.jpg (2880, 2700)

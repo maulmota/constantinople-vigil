@@ -53,12 +53,14 @@ namespace VigilFX
         const bool VeinAttack = W.Move == TEXT("vein");
         const bool Twin = W.Move == TEXT("reflection");
         const bool River = W.Move == TEXT("burning_river");
+        const bool WideChain = !Red && !W.Line &&
+            (W.Move == TEXT("sweep_high") || W.Move == TEXT("sweep_low"));
         const float P = W.Progress;
         const V Pos = W.P;
         const Tint Edge = Red ? Danger : Twin ? Moon : Milk;
         const Tint LineColour = Red ? 0xcb1114 : Twin ? 0x4978a1 : 0xb49569;
         const float Bright = (Red ? 1.2f : .72f) + Sq(P) * (Red ? 1.47f : 1.f);
-        const float Thickness = !Red && W.Line ? 2.25f + P * .39f :
+        const float Thickness = WideChain ? 5.62f + P * 1.31f : !Red && W.Line ? 2.25f + P * .39f :
                                 (River ? 6.5f : Red ? 4.1f : 2.6f) + P * 1.45f;
         // Pale silk spreads from the attacker to the strike distance.
         // A continuous wash remains visible between the incised chevrons,
@@ -70,11 +72,13 @@ namespace VigilFX
         // Leave the guardable ivory carvings intact on both floors.
         // A pale wash on pale marble disappears against window reflections,
         // while the same opaque ochre on water suggests a solid walkway.
-        const auto Inlay = WaterLane ? Glass(0x1d7694, .29f + .13f * P, .86f) :
+        const auto Inlay = WideChain ? Glass(0xac9263, .034f + .025f * P, .87f) :
+            WaterLane ? Glass(0x1d7694, .29f + .13f * P, .86f) :
             DarkGround ? Glass(0x18162c, .44f + .22f * P, .68f) :
             Glass(LineColour, W.ActiveRiver ? .43f : Red ? .37f + .19f * P : .16f + .09f * P,
                                  Red ? .78f : .93f, Red ? Stress : Plain);
-        const auto Fill = WaterLane ? Glass(0x55bcce, .13f + .17f * Ease(P), .95f) :
+        const auto Fill = WideChain ? Glass(Milk, .021f + .076f * Ease(P), .93f) :
+            WaterLane ? Glass(0x55bcce, .13f + .17f * Ease(P), .95f) :
             DarkGround ? Glass(Twin ? 0x1e385e : 0x2b233b, .19f + .25f * Ease(P), .63f) :
             Red ? Glass(Edge, .25f * P, .85f + .25f * P, Stress) :
             Glass(Edge, .10f + .26f * Ease(P), .94f + .17f * P);
@@ -91,8 +95,9 @@ namespace VigilFX
                 Beam(Outline, A, Apex, 8.1f, 10.2f, 1, 1, true);
                 Beam(Outline, B, Apex, 8.1f, 10.2f, 1, 1, true);
             }
-            Beam(Mark, A, Apex, 3.4f, 4.8f, 1, 1, true);
-            Beam(Mark, B, Apex, 3.4f, 4.8f, 1, 1, true);
+            const float Weight = WideChain ? 5.04f : 3.4f;
+            Beam(Mark, A, Apex, Weight, Weight + 1.4f, 1, 1, true);
+            Beam(Mark, B, Apex, Weight, Weight + 1.4f, 1, 1, true);
         };
         const auto Frieze = [&](const V& Base, const V& Axis, const V& In, float Span, float Inside)
         {
@@ -259,7 +264,21 @@ namespace VigilFX
                 const float L = FMath::Min(Before, P * W.Length);
                 const float M = FMath::Min(After, P * W.Length);
                 Tri(Fill, Pos, Pos + A * L, Pos + B * M);
-                StrokeLine(Q, R);
+                if (WideChain && FMath::Abs(After - Before) < 36)
+                {
+                    // Meet the two strips on exactly the same radius at
+                    // each vertex. A run of independent beams can leave
+                    // subpixel holes against the mirrored windows.
+                    const auto Band = [&](const FBrush& Inked, float Width)
+                    {
+                        const V X = A * (.5f * Width), Y = B * (.5f * Width);
+                        Patch(Inked, Q - X, R - Y, R + Y, Q + X);
+                    };
+                    Band(Outline, Thickness + 7.5f);
+                    Band(Ink, Thickness);
+                    Band(Luminous, Thickness * 1.82f);
+                }
+                else StrokeLine(Q, R);
                 if (Red && FMath::Min(Before, After) > DoubleCm)
                     Beam(Mark, Q - A * DoubleCm, R - B * DoubleCm, 3.2f, -1, 1, 1, true);
                 if (P > .08f && P * W.Length < FMath::Min(Before, After))

@@ -161,7 +161,29 @@ namespace VigilFX
             }
             const float L = E.Age / E.Life, Tail = Sat((1 - L) * 4);
             const float Spin = E.Twist * 17 + (E.LandedAt >= 0 ? E.LandedAt : E.Age) * (4 + E.Twist * 12);
-            if (E.Kind == K::Loot)
+            const bool Deliver = E.Kind == K::Loot && Frame.VictorySeconds >= 0.f;
+            if (Deliver)
+            {
+                // Hermite continuation from the current position and tangent
+                // to the moving bracer, ending at rest. Re-evaluating only
+                // the remaining interval keeps the deadline across frame
+                // skips, locked poses and a moving off-hand.
+                const FVigilBody* To = Frame.Find(E.Body);
+                if (!To || !To->Live())
+                {
+                    State.Fragments.RemoveAtSwap(I, 1, EAllowShrinking::No);
+                    continue;
+                }
+                const V Hand = Socket(E.Body, TEXT("handL"), To->World(1));
+                const float Remain = FMath::Max(.00001f, E.Life - E.Age);
+                const float U = E.Age + Dt >= E.Life ? 1.f : Sat(Dt / Remain), Left = 1 - U;
+                const V From = E.P - Hand;
+                E.P = Hand + (From * (1 + 2 * U) + E.Velocity * Dt) * (Left * Left);
+                E.Velocity = (From * (-6 * U / Remain) + E.Velocity * (1 - 3 * U)) * Left;
+                // Tile() keeps the visible corners above the mirror even
+                // if the wrist briefly submerges during a finishing roll.
+            }
+            else if (E.Kind == K::Loot)
             {
                 if (const auto* To = Frame.Find(E.Body))
                 {
@@ -175,8 +197,8 @@ namespace VigilFX
                     if (Attract > .6f) E.P = Along(E.P, Hand, Sat((Attract - .6f) * Dt * 48));
                 }
             }
-            if (E.LandedAt >= 0) E.P.Z = Floor;
-            else
+            if (!Deliver && E.LandedAt >= 0) E.P.Z = Floor;
+            else if (!Deliver)
             {
                 // Ballistic motion in centimetres. A low restitution and
                 // tangential drag stop skittering after the third contact.
@@ -310,15 +332,9 @@ namespace VigilFX
         }
         Candidates.Sort([](const FLux& A, const FLux& B) { return A.Score > B.Score; });
         const int32 Budget = FMath::Clamp(2 + Frame.Quality * 2, 2, 6);
-        int32 N = 0;
-        V Used[6];
-        for (const FLux& Choice : Candidates)
+        const auto ApplyLight = [&](const FLux& Choice, int32 Slot, bool Edge)
         {
-            if (N == Budget) break;
-            bool Close = false;
-            for (int32 J = 0; J < N; ++J) Close |= V::DistSquared(Choice.P, Used[J]) < 69 * 69;
-            if (Close) continue;
-            if (UPointLightComponent* Light = State.Lights[N].Get())
+            if (UPointLightComponent* Light = State.Lights[Slot].Get())
             {
                 Light->SetWorldLocation(Choice.P);
                 // Channel 1 lights the fighting rigs without brightening
@@ -332,10 +348,29 @@ namespace VigilFX
                 const float Rise = float(Choice.P.Z) - Floor;
                 const float Reflection = Frame.State == TEXT("drowned")
                     ? .075f + .925f * Ease(Sat((Rise - 32.f) / 48.f)) : 1.f;
-                Light->SetSpecularScale(Choice.FighterOnly ? .36f : Reflection);
+                Light->SetSpecularScale(Edge ? .21f : Choice.FighterOnly ? .36f : Reflection);
                 Light->SetIntensity(Choice.Bright);
             }
+        };
+        // Never sacrifice the strongest action lights. Medium and higher
+        // may use one existing slot for the player's shoulder. On Low, and
+        // for an ally's softer fill, use only an otherwise vacant slot.
+        const int32 Limit = Budget - (ReserveShoulder ? 1 : 0);
+        int32 N = 0;
+        V Used[6];
+        for (const FLux& Choice : Candidates)
+        {
+            if (N == Limit) break;
+            bool Close = false;
+            for (int32 J = 0; J < N; ++J) Close |= V::DistSquared(Choice.P, Used[J]) < 69 * 69;
+            if (Close) continue;
+            ApplyLight(Choice, N, false);
             Used[N++] = Choice.P;
+        }
+        for (const FLux& Edge : ShoulderLights)
+        {
+            if (N == Budget) break;
+            ApplyLight(Edge, N++, true);
         }
         for (; N < 6; ++N)
             if (auto* Light = State.Lights[N].Get()) Light->SetIntensity(0);

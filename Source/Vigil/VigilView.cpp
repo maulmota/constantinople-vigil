@@ -184,7 +184,19 @@ void AVigilController::Presentation(float Dt)
     if (LockReplay && C.IsTest && C.Auto && C.Camera.Started && !C.Camera.Lock && Visible.Fighting() && !Visible.Paused)
         C.Camera.ToggleLock(Visible);
     C.Camera.Inspect=HUD && HUD->InspectFace();
-    C.Camera.Update(Visible,Dt,Aspect,S.bReducedMotion,Page);
+    // Never pause the host, move a vote deadline or mutate the paid roster.
+    C.Victory.Step(Visible,Dt,C.Active && !C.Closing && C.Scene.IsValid() &&
+        !S.bReducedMotion && C.Drill.IsNone() && !C.Crowd && C.TestCamera.IsNone());
+    const bool Finishing=C.Victory.Showing();
+    if (Finishing)
+    {
+        auto& Fall=C.Victory.Shot;
+        C.Camera.Update(Fall,Dt,Aspect,false,Page);
+        Visible.Camera=Fall.Camera;
+        Visible.View=Fall.View;
+        Visible.LockId=0;
+    }
+    else C.Camera.Update(Visible,Dt,Aspect,S.bReducedMotion,Page);
     Visible.FaceStudy=Visible.Phase==TEXT("hub") &&
         (Page==TEXT("fighters") || Page==TEXT("mirror") || Page==TEXT("customise")) ? C.Camera.Face : 0.f;
     if (LampPair)
@@ -256,7 +268,7 @@ void AVigilController::Presentation(float Dt)
     // Keep the clock private to this client. Network snapshots can continue to
     // arrive, including while a returning guest's last event is playing out.
     C.DawnSeconds=VigilDawn::Time(C.DawnSeconds,Dt,(C.Active || StudyDawn) &&
-        !C.Closing && VigilDawn::Eligible(Visible),S.bReducedMotion);
+        !Finishing && !C.Closing && VigilDawn::Eligible(Visible),S.bReducedMotion);
     Visible.DawnSeconds=C.DawnSeconds;
     if (C.DawnSeconds>=0)
     {
@@ -281,7 +293,8 @@ void AVigilController::Presentation(float Dt)
             C.RenderSample=Visible;
             VigilRenderTime::Advance(C.RenderSample);
         }
-        const FVigilFrame& Display=Tableau.IsSet() ? Tableau.GetValue() : (UseSample ? C.RenderSample : Visible);
+        const FVigilFrame& Display=Finishing ? C.Victory.Shot :
+            Tableau.IsSet() ? Tableau.GetValue() : (UseSample ? C.RenderSample : Visible);
         C.Nave.Update(Display,Elapsed,C.DawnSeconds);
         C.Actors.Update(Display,Elapsed);
         if (Visible.Phase==TEXT("hub") && C.Camera.Face>.001f && C.Camera.ProjectionShift==0.f)
@@ -291,8 +304,10 @@ void AVigilController::Presentation(float Dt)
                 C.Camera.FramePortrait(Visible,Eyes,Aspect,Dt);
         }
         C.FX.Update(Display,Elapsed,C.Actors,C.Nave.RenderedSurfaceCm());
-        // Preserve the original over event and the actual party for the score.
-        if (C.bRemote)
+        // The final hit and the reward cue each play once, on their own cuts.
+        if (Finishing || C.Victory.bCut)
+            C.Audio.Update(C.Victory.ForSound(Visible),Dt);
+        else if (C.bRemote)
         {
             // Local hands can anticipate a press. Only an answered action may sound.
             FVigilGuest::FAuthority Authority(C.Guest,Visible);

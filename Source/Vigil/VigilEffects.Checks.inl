@@ -33,6 +33,8 @@ bool FVigilEffects::Check(FString& Error)
     #include "VigilEffects.KeeperCheck.inl"
     #include "VigilEffects.GearCheck.inl"
     #include "VigilEffects.FidelityCheck.inl"
+    #include "VigilEffects.AfterglowCheck.inl"
+    #include "VigilEffects.ClarityCheck.inl"
 
     {
         // Camera movement is visual only. Preserve every collision test and

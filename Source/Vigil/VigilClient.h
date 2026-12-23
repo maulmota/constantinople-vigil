@@ -4,6 +4,7 @@
 #include "VigilAudio.h"
 #include "VigilCamera.h"
 #include "VigilGuest.h"
+#include "VigilVictory.h"
 #include "VigilEffects.h"
 #include "VigilNave.h"
 #include "VigilTypes.h"
@@ -24,6 +25,7 @@ struct FVigilClient
     TWeakObjectPtr<AActor> Scene;
     FVigilFrame B;
     FVigilGuest Guest;
+    FVigilVictory Victory;
     TArray<FVigilEvent> Pending;
     int32 MissedEvents=0;
     float InputClock=0, IntentAge=0;
@@ -50,6 +52,7 @@ struct FVigilClient
     void ResetAccess();
     float LastMoveAxis=0.f;
     float DawnSeconds=-1.f;
+    bool DawnCaptured=false;
     bool CreatingFighter=false, Guard=false, Sprint=false, Menu=true, SetInput=false, Active=false, Loaded=false;
     bool Auto=false, BossOnly=false, Checking=false, IsTest=false, Paid=false, bFreezeControls=false;
     float Seconds=0, AutoExit=0, AutoStart=0, NextLog=0, TimingStart=0;

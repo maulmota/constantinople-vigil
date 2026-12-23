@@ -352,6 +352,14 @@ namespace VigilFX
             if (Delta.SizeSquared() > R * R) Track.HeatSource = P + Unit(Delta) * R;
             if (Ignition < .14f) Sparks(Track.HeatSource + Up * 11, Up * .39, 21, .72f, Fire);
         }
+        const FVigilBody* Tether = Frame.Bodies.FindByPredicate([&](const FVigilBody& B)
+        {
+            const int32 Elapsed = Frame.Tick - B.ActionTick - B.Windup;
+            return B.Kind == TEXT("chain_warden") && B.Live() && B.Action == TEXT("anchor") &&
+                   Elapsed >= 0 && Elapsed < B.Active;
+        });
+        const V Root = Tether ? Tether->World() : V::ZeroVector;
+        const V Shaft = Tether ? Direction(Tether->Yaw) : East;
         const int32 N = FMath::RoundToInt(FMath::Clamp(R * R * .0011f, 12.f, 106.f) * Density);
         for (int32 I = 0; I < N; ++I)
         {
@@ -363,9 +371,17 @@ namespace VigilFX
             if (Front <= 0) continue;
             float See = .105f + .895f * ClearView(C, 33, true);
             if (WarningAt(C, 29)) See *= .085f;
+            if (Tether)
+            {
+                // Preserve the pool perimeter. Only part the tall flames
+                // immediately above the strikeable length of iron.
+                const double At = FMath::Clamp(V::DotProduct(C - Root, Shaft), 0., 400.);
+                const float Gap = float(V::Dist2D(C, Root + Shaft * At));
+                See *= .075f + .925f * Ease(Sat((Gap - 32.f) / 52.f));
+            }
             const float Seed = Sq(Sin(I * 6.41f + Zone.Id));
             const float Base = 39.f + Sq(Seed) * 88 + 13 * Sin(8 * Time + I);
-            const float H = Base * Front * Fade * (.56f + .44f * See) * ForegroundFire(C);
+            const float H = FireHeight(C, Base * Front * Fade * (.56f + .44f * See), Seed);
             Flame(C, 61 + 29 * Seed, H, A, .86f * See, 2.18f, East * (13 + 8 * Sin(Time + I)), .81f, true);
             if (H > 19 && See > .35f)
                 Sheet(Hot(Fire, .21f * See * Front * Fade, Halo), C + Up, 53 + 18 * Seed);

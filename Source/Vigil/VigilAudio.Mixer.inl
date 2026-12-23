@@ -217,6 +217,10 @@ struct FVoice
 
 struct FMixer
 {
+    // Enter just before the A-B-A pickup. The original performance
+    // resolves to D at 5.58 s. Its final ten kanun notes ring in full.
+    static constexpr float SunrisePickup=3.56f;
+
     FBank Bank;
     FRoom Chamber, AirRoom;
     FScore Score;
@@ -292,10 +296,7 @@ struct FMixer
         case EAccent::Oath: MusicDuck.Set(.42f, 2.15f+After, .9f); break;
         case EAccent::Boss: MusicDuck.Set(.28f, 2.38f+After, .53f); break;
         case EAccent::Fell: MusicDuck.Set(.08f, 5.2f, 1.6f); break;
-        case EAccent::Dawn:
-            if (Ear.Dawn) MusicDuck.Set(0,8.68f,1.24f);
-            else MusicDuck.Set(.06f, 8.9f, 1.9f);
-            break;
+        case EAccent::Dawn: MusicDuck.Set(0,8.68f-(Ear.Watch<12 ? SunrisePickup : 0.f),1.24f); break;
         default: break;
         }
     }
@@ -424,6 +425,15 @@ struct FMixer
         V.Trim = V.Take->Row.Gain*(1.f + Policy.Spread*(2*Random()-1));
         V.Refreshed = true;
         V.EndingMusic = EndingMusic;
+        if (Cue.Accent==EAccent::Dawn && Ear.Watch<12)
+        {
+            // Fade into the held strings once, on the device clock. The
+            // camera's skip and reduced-motion clocks never move a voice.
+            const auto Intro=static_cast<uint32_t>(SunrisePickup*V.Take->Row.SampleRate+.5f);
+            if (Intro<V.Take->Row.Length) V.Cursor=Intro;
+            V.Fade=0;
+            V.FadeStep=1.f/Frames(.225f);
+        }
         if (Cue.Accent==EAccent::Petal)
         {
             // Bring up the bowl and air without the flint at the front.

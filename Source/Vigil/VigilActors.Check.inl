@@ -2,6 +2,7 @@
 #include "VigilSkills.h"
 #include "VigilHour.h"
 #include "VigilActors.Rehearsal.inl"
+#include "VigilActors.RestCheck.inl"
 
 namespace VigilActorArt
 {
@@ -50,6 +51,7 @@ namespace VigilActorArt
             return Fail(TEXT("idle/head/chest required"));
         if (!CheckReactions(R)) return Fail(TEXT("grounding, grip or mark changed on impact"));
         if (!CheckLongSpear(R)) return Fail(TEXT("spear reach, close grip or sweep timing"));
+        if (!CheckRest(R)) return Fail(TEXT("settled posture, hand alignment, footing or gaze"));
         TSet<FName> WeaponMoves;
         if (Vigil::Hero(R.Kind))
         {

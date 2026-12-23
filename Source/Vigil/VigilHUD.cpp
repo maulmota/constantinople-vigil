@@ -71,6 +71,8 @@ void AVigilHUD::BeginPlay()
 void AVigilHUD::DrawHUD()
 {
     if (!Canvas || !Canvas->SizeX || !Canvas->SizeY) return;
+    if (const auto* FrameOwner=Cast<AVigilController>(PlayerOwner.Get()))
+        if (FrameOwner->Frame().VictorySeconds>=0.f) return;
     static const bool bClean=FParse::Param(FCommandLine::Get(),TEXT("VigilClean"));
     if (bClean) return;
     if (!UI)
@@ -965,8 +967,8 @@ void FVigilMenus::Observe(const FVigilFrame& D)
         }
         else if (E.Type==TEXT("hourBroken"))
         {
-            CastAt=E.Tick; CastDuration=90;
-            Callout=TEXT("The clock has stopped");
+            JamAt=E.Tick;
+            Callout.Reset();
         }
         else if (D.Keeper && E.Type==TEXT("impact") &&
             (E.Move==TEXT("name_lost") || E.Move==TEXT("name_home")))
@@ -1212,7 +1214,7 @@ void FVigilMenus::FirstNight(const FVigilBody& Me)
 void FVigilMenus::Fight()
 {
     const FVigilFrame& D=Frame();
-    if (Review && Review->bAccess) Review->ArrowMarks=Review->AllyNeedles=0;
+    if (Review && Review->bAccess) Review->ArrowMarks=Review->AllyNeedles=Review->JamReadout=0;
     const FVigilBody* Me=Spectatee(D);
     if (!Me) return;
     const bool Accessible=Profile.Settings.bColourBlind;
@@ -1248,17 +1250,25 @@ void FVigilMenus::Fight()
         if (Project(Locked->World(FMath::Min(1.4f,Locked->Height*.58f)),Pos)) Reticle=Pos;
     }
     Occupied.Reset();
+    RescuePanels.Reset();
     Occupied.Add({float(Reticle.X)-52,float(Reticle.Y)-52,104,104});
     Occupied.Add({Screen.X,Base-234,533,237});
     const float SkillsHeight=Me->Boons.Num()>18?305.f:Me->Boons.Num()>9?268.f:232.f;
     Occupied.Add({Screen.R()-420,Base-SkillsHeight,420,SkillsHeight});
+    RescuePanels.Add({Screen.X+31,Base-199,466,178});
+    RescuePanels.Add({Screen.R()-410,Base-179,363,154});
     // Claim the header before placing the archer's eye, prompts, names and
     // damage. Never cover the gaps between lanes or the Empress's reflection.
     const bool HasPlate=BossPlate();
     if (!HasPlate) Occupied.Add({711,Screen.Y,498,116});
+    // The last reservation is the actual header. Keep its extent and
+    // the solid panels apart from allies' transparent label margins.
+    RescuePanels.Add(Occupied.Last());
+    RescuePanels.Add({Screen.R()-298,Screen.Y+26,253,58});
     const bool Gentle=D.GentleTiming && !D.Online;
     const float PurseBottom=91.f+37.f*FMath::DivideAndRoundUp(FMath::Min(17,D.Oaths.Num()),7);
     Occupied.Add({Screen.R()-321,Screen.Y,321,PurseBottom+(Gentle?51.f:10.f)});
+    if (Gentle) RescuePanels.Add({Screen.R()-267,Screen.Y+PurseBottom+3,222,38});
     const bool Post=D.Practice==TEXT("practice_post");
     if (Post)
     {
@@ -1313,7 +1323,14 @@ void FVigilMenus::Fight()
     const bool Returning=Keeper && Keeper->Kind==TEXT("keeper") && VigilKeeper::LockedLamps(D)!=0;
     if (!Returning) RescueSlot=INDEX_NONE;
     if (!Watching && Returning && Me->Live()) NameHint(*Me,*Keeper);
-    if (!Watching && Noon.Count && Me->Live()) NoonHint(*Me,Noon);
+    int32 JamRemaining=0;
+    if (D.Hour && D.Watch==9 && JamAt!=INDEX_NONE && D.Tick>=JamAt && D.Tick-JamAt<VigilHour::JamTicks)
+    {
+        const auto* Clock=MainBoss(D);
+        if (Clock && Clock->Kind==TEXT("horologist") && Clock->Action==TEXT("staggered") && Clock->ActionTick==JamAt)
+            JamRemaining=JamAt+VigilHour::JamTicks-D.Tick;
+    }
+    if (!Watching && (Noon.Count || JamRemaining) && Me->Live()) NoonHint(*Me,Noon,JamRemaining);
     else if (!Watching) FirstNight(*Me);
     const auto* Caster=(D.Bellfounder || D.Sounding)?MainBoss(D):nullptr;
     const bool Winding=Caster && Caster->Live() && D.Tick<Caster->ActionTick+Caster->Windup;
@@ -1540,7 +1557,7 @@ void FVigilMenus::DefenceOverlay(const FVigilBody& Me)
         Line(R.X+12,R.B(),R.X+12+(R.W-24)*Ratio(Post->Windup-Age,Post->Windup),R.B(),Accent,4);
 }
 
-void FVigilMenus::NoonHint(const FVigilBody& Me,const VigilNoon::FLayout& Noon)
+void FVigilMenus::NoonHint(const FVigilBody& Me,const VigilNoon::FLayout& Noon,int32 JamRemaining)
 {
     // Anyone may use any crescent. The teeth report the best progress
     // across the party, while the instruction follows this fighter's feet.
@@ -1552,14 +1569,17 @@ void FVigilMenus::NoonHint(const FVigilBody& Me,const VigilNoon::FLayout& Noon)
         const float X=float((Dial.D.Y-Feet.Y)*.01), Z=float((Feet.X-Dial.D.X)*.01);
         if (VigilHour::Shadow(X,Z,Dial.Angle)) Shaded=true;
     }
-    const auto& Leader=Noon.Dials[Noon.BestIndex];
+    // The dials disappear on success. Reuse the same corner for the entire
+    // three-second opening, ending early if someone executes the boss.
+    const bool Stopped=JamRemaining>0;
+    const auto* Leader=Stopped?nullptr:&Noon.Dials[Noon.BestIndex];
     const bool Held=Noon.Best==15;
     // Each tooth covers two ticks. Allow a hidden odd tick before
     // advising a late fighter to seek cover instead of a perfect stop.
-    const bool Late=VigilHour::Release-Leader.Age+Noon.Best*2<VigilHour::Hold-1;
-    const TCHAR* Title=Held?TEXT("Clock held"):Late?TEXT("Avoid the flash"):
+    const bool Late=Leader && VigilHour::Release-Leader->Age+Noon.Best*2<VigilHour::Hold-1;
+    const TCHAR* Title=Stopped?TEXT("Clock stopped"):Held?TEXT("Clock held"):Late?TEXT("Avoid the flash"):
         Shaded?TEXT("Stand still"):TEXT("Find the crescent");
-    const TCHAR* Advice=Late?TEXT("Stay in the shade or leave the dial."):
+    const TCHAR* Advice=Stopped?TEXT("Strike before the clock restarts."):Late?TEXT("Stay in the shade or leave the dial."):
         Held && !Shaded?TEXT("One fighter must stay still until the last star."):
         Shaded?TEXT("Hold until the last star goes out."):
         TEXT("Stand still in the shade until the last star.");
@@ -1582,13 +1602,16 @@ void FVigilMenus::NoonHint(const FVigilBody& Me,const VigilNoon::FLayout& Noon)
     Line(R.X,R.Y,R.R(),R.Y,Alpha(Bronze,.86f),1);
     Badge(TEXT("i_trial_hour"),R.X+45,R.Y+43,30);
     Label(Title,R.X+89,R.Y+27,27,Lit,Name,Left,W-209);
-    Label(Num(Leader.Stars)+(Leader.Stars==1?TEXT(" star"):TEXT(" stars")),
-        R.R()-19,R.Y+28,21,Leaf,Strong,Right,90);
+    const FString Count=Stopped?FString::Printf(TEXT("%.1f s"),FMath::DivideAndRoundUp(JamRemaining,6)*.1):
+        Num(Leader->Stars)+(Leader->Stars==1?TEXT(" star"):TEXT(" stars"));
+    Label(Count,R.R()-19,R.Y+28,21,Leaf,Strong,Right,90);
     Label(Advice,R.X+89,R.Y+62,21,Paper,Read,Left,W-105);
     const float Gap=4,Step=(W-34+Gap)/15.f;
+    const int32 Teeth=Stopped?FMath::DivideAndRoundUp(JamRemaining*15,VigilHour::JamTicks):Noon.Best;
+    if (Review && Review->bAccess && Stopped) Review->JamReadout=Teeth;
     for (int32 I=0;I<15;++I)
         Fill({R.X+17+I*Step,R.B()-14,Step-Gap,5},
-             I<Noon.Best?(Held?Lit:Gold):Ink(0x665144,.78f));
+             I<Teeth?(Stopped || Held?Lit:Gold):Ink(0x665144,.78f));
 }
 
 void FVigilMenus::NameMarker(const FVector& Point,bool Lamp,FVector2D& Marked)
@@ -1596,12 +1619,13 @@ void FVigilMenus::NameMarker(const FVector& Point,bool Lamp,FVector2D& Marked)
     // Match the object named in the instruction. A destination keeps a
     // round seal to distinguish it from incoming blows.
     const auto& D=Frame();
-    FVector2D HitPoint;
-    const bool Visible=Project(Point,HitPoint) && Screen.Pad(-22).Contains(float(HitPoint.X),float(HitPoint.Y));
-    // Occupied includes transparent margins around the roster, reticle
-    // and portraits. Those reserve text space, not line of sight. A
-    // visible, unobstructed flame should never also point off screen.
-    if (Visible && !VigilArena::Blocked(D,float(-.01*D.Camera.Y),float(.01*D.Camera.X),
+    FVector2D HitPoint=FVector2D::ZeroVector;
+    const bool Projected=Project(Point,HitPoint);
+    const bool Visible=Projected && Screen.Pad(-22).Contains(float(HitPoint.X),float(HitPoint.Y));
+    const float RX=Lamp?19.f:32.f,RY=Lamp?24.f:43.f;
+    const Box Glow{float(HitPoint.X)-RX,float(HitPoint.Y)-RY,2*RX,2*RY};
+    const bool Covered=Projected && RescuePanels.ContainsByPredicate([Glow](Box PanelBox){return Glow.Intersects(PanelBox);});
+    if (Visible && !Covered && !VigilArena::Blocked(D,float(-.01*D.Camera.Y),float(.01*D.Camera.X),
         float(-.01*Point.Y),float(.01*Point.X))) return;
     // The runner can pass a lamp that is still in front of their trailing
     // camera. Aim from the fighter, so "behind you" points down in that case.
@@ -1613,7 +1637,7 @@ void FVigilMenus::NameMarker(const FVector& Point,bool Lamp,FVector2D& Marked)
     // arrows for a pair of lamps less than fifteen degrees apart.
     const bool Second=!Marked.IsNearlyZero();
     if (Second && (Direction-Marked).SizeSquared()<.06814835) return;
-    const FVector2D Side(-Direction.Y,Direction.X);
+    FVector2D Side(-Direction.Y,Direction.X);
     const double Den=FMath::Max(FMath::Abs(Direction.X)/(Screen.W*.5-58.),FMath::Abs(Direction.Y)/(Screen.H*.5-58.));
     const FVector2D Anchor=FVector2D(960,540)+Direction/Den;
     const Box Safe=Screen.Pad(-48.f);
@@ -1626,6 +1650,19 @@ void FVigilMenus::NameMarker(const FVector& Point,bool Lamp,FVector2D& Marked)
         return !Occupied.ContainsByPredicate([&](Box Other){return Bounds.Intersects(Other);});
     };
     bool Found=false;
+    if (Covered)
+    {
+        // Stay by the covered flame. Search outward from its projection,
+        // preferring the same column directly below the boss strip.
+        const FVector2D Offsets[]={{0,1},{0,-1},{1,0},{-1,0},
+            {.707,.707},{-.707,.707},{.707,-.707},{-.707,-.707}};
+        for (int32 RadiusPx=72;RadiusPx<=504 && !Found;RadiusPx+=18)
+            for (const FVector2D& Offset:Offsets)
+            {
+                const FVector2D Candidate=HitPoint+Offset*RadiusPx;
+                if (Free(Candidate)) { Mark=Candidate; Found=true; break; }
+            }
+    }
     for (int32 Step=0;Step<=7 && !Found;++Step)
         for (const float Offset:{0.f,-57.f,57.f,-115.f,115.f})
         {
@@ -1652,6 +1689,11 @@ void FVigilMenus::NameMarker(const FVector& Point,bool Lamp,FVector2D& Marked)
     }
     if (!Found) return;
     Marked=Direction;
+    if (Covered)
+    {
+        Direction=(HitPoint-Mark).GetSafeNormal();
+        Side=FVector2D(-Direction.Y,Direction.X);
+    }
     const float X=float(Mark.X),Y=float(Mark.Y);
     Occupied.Add({X-46,Y-46,92,92});
     Image(TEXT("g_halo"),{X-56,Y-56,112,112},Alpha(Shadow,.89f));
@@ -1742,6 +1784,7 @@ void FVigilMenus::NameHint(const FVigilBody& Me,const FVigilBody& Keeper)
     }
     {
         const Box& Card=Placements[RescueSlot];
+        RescuePanels.Add(Card);
         Occupied.Add(Card.Pad(8));
         Fill(Card,Ink(0x0C1517,.93f));
         Line(Card.X,Card.Y,Card.R(),Card.Y,Alpha(Bronze,.91f),1);
@@ -2463,7 +2506,7 @@ void FVigilMenus::CountIn(bool HasPlate)
         return;
     }
     const FString WaveText=D.Boss ? FString(TEXT("Boss Watch")):FString::Printf(TEXT("Wave %d / %d"),D.Wave,D.Waves);
-    const FString StateLine=D.Phase==TEXT("boon")?FString(TEXT("Your party is choosing boons")):
+    const FString StateLine=D.Phase==TEXT("boon")?FString(TEXT("Your party is choosing blessings")):
         D.Phase==TEXT("choice")?FString(TEXT("Your party is deciding whether to stay")):
         (Breath || !D.Practice.IsNone())?Human(D.State)+TEXT("    ·    ")+Human(D.Difficulty):
         WaveText+FString::Printf(TEXT("    ·    %d left"),D.EnemiesLeft);
@@ -2775,7 +2818,12 @@ void FVigilMenus::UpdateReview()
         if (R.bAccess && R.Shot==TEXT("120_assists") &&
             (IDs.Contains(TEXT("setting shake")) || !IDs.Contains(TEXT("setting rumble"))))
             return EndReview(TEXT("Reduced motion must disable camera shake and leave controller vibration adjustable."));
-        if (R.bAccess && R.Shot==TEXT("132_flight"))
+        if (R.bAccess && R.Shot==TEXT("156_clock_jam"))
+        {
+            if (Page!=TEXT("fight") || !IDs.IsEmpty() || R.JamReadout!=5)
+                return EndReview(TEXT("Jam help did not survive the expired dials."));
+        }
+        else if (R.bAccess && R.Shot==TEXT("132_flight"))
         {
             if (Page!=TEXT("fight") || !IDs.IsEmpty() || R.ArrowMarks!=1 || R.AllyNeedles!=3)
                 return EndReview(TEXT("Expected one incoming arrow and three offscreen ally bearings."));
@@ -2821,8 +2869,12 @@ void FVigilMenus::UpdateReview()
                 for (const Control& C:Controls) if (C.Rect.X<1100 || C.Rect.R()>1860 || C.Rect.Y<90 || C.Rect.B()>990)
                     return EndReview(TEXT("Dawn summary left the right-hand panel."));
             }
+            if (R.Shot==TEXT("148_party_continues") && (!IDs.Contains(TEXT("watch")) || !HostingParty() ||
+                Frame().Watch!=10 || Account().Last.Watch!=9 || DawnShot()))
+                return EndReview(TEXT("An early party exit must keep the Watch IX receipt and Watch on."));
             if ((R.Shot==TEXT("113_spoils_two") && Index!=1) || (R.Shot==TEXT("114_spoils_last") && Index!=2) ||
-                (R.Shot==TEXT("115_spoils_back") && Index!=1))
+                (R.Shot==TEXT("115_spoils_back") && Index!=1) || (R.Shot==TEXT("152_purse_repeat") && Index!=1) ||
+                (R.Shot==TEXT("153_last_loss") && Index!=2))
                 return EndReview(TEXT("The dawn gear page did not change."));
         }
         if (R.bRewards && R.RewardFrame && (Page==TEXT("boon") || Page==TEXT("choice")))

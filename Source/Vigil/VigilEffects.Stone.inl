@@ -40,6 +40,14 @@ namespace VigilFX
                 // Exposed edges show a little warm polished metal through the scale.
                 Iron.Colour = FColor(uint8(.337f * Q.R + .046f * Edge.R), uint8(.337f * Q.G + .046f * Edge.G),
                                      uint8(.337f * Q.B + .046f * Edge.B), 255);
+                // A rising chain is part of the red eruption. A thin,
+                // hot rim lets it read against the Warden's black flank
+                // without sharing the glint on the breakable floor links.
+                const float Face = FMath::Abs(float(V::DotProduct(N, Unit(Camera - Pos, Up))));
+                const float Ember = Sq(1.f - Sat(Face));
+                Iron.Colour.R += uint8(118.f * Ember);
+                Iron.Colour.G += uint8(20.f * Ember);
+                Iron.Param.X = .21f + Ember * 1.02f;
                 Add(Mesh, Iron, Pos, float(I) / Rows, float(J) / Sides, 1, FVector3f(T), FVector3f(N));
                 if (I < Rows && J < Sides)
                 {

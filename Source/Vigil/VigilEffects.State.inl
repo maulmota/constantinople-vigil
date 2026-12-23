@@ -45,6 +45,12 @@ namespace VigilFX
         bool FighterOnly = false;
     };
 
+    struct FNearFighter
+    {
+        V Position;
+        float Weight;
+    };
+
     struct FSample
     {
         V Base, Tip;
@@ -65,6 +71,7 @@ namespace VigilFX
         float MuzzleAt = -1, Charge = 0;
         float MutedUntil = -1, TankAt = -1;
         int32 LastPeal = -120;
+        uint8 FallArmed = 0, FallLanded = 0;
         Tint Colour = Milk;
         float Width = 14, Tail = .12f;
     };
@@ -107,7 +114,7 @@ namespace VigilFX
         TMap<int32, FResidue> Fields;
         FRandomStream RNG{1150};
         int32 LastTick = -1, LastSpawn = -1;
-        float Clock = 0, ProfileTime = 0;
+        float Clock = 0, ProfileTime = 0, VictoryTime = -1;
         VigilNoon::FLayout LastNoon;
         float LastPlate = -10, LastChime = -10;
         bool Arrested = false;
@@ -134,6 +141,7 @@ namespace VigilFX
         void Clear()
         {
             Clock = 0;
+            VictoryTime = -1;
             Fragments.Reset();
             Signs.Reset();
             Flashes.Reset();
@@ -169,7 +177,7 @@ namespace VigilFX
         if (Kind == TEXT("gilt_hound")) return TEXT("gold");
         if (Kind == TEXT("echo")) return TEXT("glass");
         if (Kind == TEXT("practice_post")) return TEXT("wood");
-        if (Kind == TEXT("bellfounder") || Kind == TEXT("horologist")) return TEXT("bronze");
+        if (Kind == TEXT("bellfounder") || Kind == TEXT("horologist") || Kind == TEXT("keeper")) return TEXT("bronze");
         return TEXT("flesh");
     }
 
@@ -234,6 +242,9 @@ namespace VigilFX
         float Dt, Flash;
         int32 ParticleCap;
         TArray<FLux, TInlineAllocator<48>> Candidates;
+        TArray<FNearFighter, TInlineAllocator<4>> Melee;
+        TArray<FLux, TInlineAllocator<2>> ShoulderLights;
+        bool ReserveShoulder = false;
         TArray<FThreat, TInlineAllocator<32>> Warnings;
         VigilNoon::FLayout Noon;
 
@@ -242,6 +253,7 @@ namespace VigilFX
             , State(Cache), Frame(Scene), Actors(Rigs), Dt(Step), Flash(Sat(Scene.Flash))
             , ParticleCap(FMath::RoundToInt(1850.f * Density))
         {
+            if (Scene.VictorySeconds >= 0.f || Scene.DawnSeconds >= 0.f) return;
             for (const auto& B : Frame.Bodies)
                 if (B.Kind == TEXT("keeper") && B.Live()) { Keeper = &B; break; }
             if (Keeper) NameField = VigilKeeper::NameField(Frame);
@@ -296,6 +308,10 @@ namespace VigilFX
         }
         float Sight(const V& P, float Length, const V& Dir) const;
         float ClearView(const V& P, float Margin, bool IncludeBosses = false) const;
+        void PrepareMelee(bool Edge);
+        float MeleeAt(const V& Point) const;
+        float FireHeight(const V& Point, float Height, float Variation) const;
+        void SleeveFire(const V& Foot, V& Root, float& Height, float& Width, float& Opacity) const;
         // In the Burning hall the reflection, the rim on the armour and the
         // foreground flames share a narrow range of hot colours. Shorten
         // only nearby tongues around the fighters, keeping their roots and
@@ -385,6 +401,8 @@ namespace VigilFX
         void Launch(const FVigilBody& B, FName Move, const V& P, const V& Tip, const V& F, float RadiusM);
         void Jet(const V& Base, const V& Nozzle, const V& F, float Range, float Spread, float Pressure, float Age);
         void SubmitLights();
+        void Victory();
+        void FallContacts(const FVigilBody& B, float Age, float Shade);
         void Draw();
 
         void Lamp(const V& P, Tint Colour, float Bright, float Radius, bool FighterOnly = false)

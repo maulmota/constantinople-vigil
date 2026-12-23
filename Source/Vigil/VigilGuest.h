@@ -16,7 +16,8 @@
 //   Release()   when the sender's input is put back to neutral
 //   Sample()    once a frame: the buffered hall, its Tick and PoseFraction,
 //               and the local fighter where the host last had it
-//   Present()   once a frame, after local motion: the local fighter's hands
+//   Present()   once a frame, after any motion of the caller's own: the local
+//               fighter's hands, and its place while the rules are replayed
 //   FAuthority  around a listener that must be given the host's hands instead
 struct FVigilGuest
 {
@@ -49,7 +50,9 @@ struct FVigilGuest
         // False replays nothing. The local fighter is then drawn from the
         // newest snapshot, exactly as it was before this adapter.
         bool bHands=true;
-        EMotion Motion=EMotion::Actions;
+        // A caller that replays its own unanswered steps may keep them
+        // between actions: Actions. Or keep the fighter's place: Pose.
+        EMotion Motion=EMotion::All;
         // Draw the placed fighter between two ticks the way a host draws its
         // own. False leaves it on whole ticks, with the tick before it in
         // PrevX, PrevZ and PrevYaw for the caller's own advance.
@@ -79,7 +82,9 @@ struct FVigilGuest
     void Command(const FVigilInput& Intent,int32 Steps);
     // Snapshot is the newest accepted frame. Seconds is any steady clock.
     void Receive(const FVigilFrame& Snapshot,int32 LocalId,double Seconds);
-    // False until the first snapshot. Out is then left untouched.
+    // False while no snapshot is in hand: before the first, and after a
+    // Reset(). Out then stays as it was shown, but for the local fighter's
+    // hands. If this adapter drew them, the host's own are put back.
     bool Sample(float Dt,FVigilFrame& Out);
     void Present(FVigilFrame& Out);
 
@@ -125,7 +130,7 @@ struct FVigilGuest
         int32 Seq=0, Pace=0;
     };
     FSent Sent[64];
-    int32 Newest=0, Mark=0, AckPace=0, Spent=0, Steady=0, Eased=0;
+    int32 Newest=0, Mark=0, AckPace=0, Spent=0;
     float Quiet=0;
     bool bPaced=false;
     // The newest acknowledged intent, and the newest one with heavy released.
@@ -191,11 +196,21 @@ struct FVigilGuest
     bool bNear=false;
     FShown Host;
     bool bHost=false;
+    // The frame last given hands of this adapter's own, and the host's hands
+    // for it. Reset() keeps this: that frame may be drawn once more.
+    struct FOwed
+    {
+        FShown Hands;
+        FString Night;
+        int32 Id=0, Tick=0;
+        bool bOn=false;
+    } Owed;
     // One fighter on its own floor, for the game's render-time advance.
     FVigilFrame Draft;
 
 private:
     void Exchange(FVigilFrame& Frame);
+    void Settle(FVigilFrame& Out);
     void Hands(const FVigilFrame& Snapshot,bool bBreak);
     void Observe(FVigilBody& New,int32 Tick,const FVigilBody* Old);
     void Replay();

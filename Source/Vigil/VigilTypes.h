@@ -190,6 +190,7 @@ struct FVigilFrame
     bool HeroPreview=false;
     // Local camera progress. The host, saves and snapshot stream omit it.
     float DawnSeconds=-1.f, FaceStudy=0.f;
+    float VictorySeconds=-1.f, TimeAtRest=-1.f;
     // Elapsed fraction of this rendered 60 Hz interval. Never used by rules.
     float PoseFraction=0.f;
     FVector Camera=FVector::ZeroVector;

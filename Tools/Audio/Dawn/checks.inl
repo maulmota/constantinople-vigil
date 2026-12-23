@@ -4,14 +4,15 @@ void Gate()
 {
     FScene S;
     auto& F=S.F;
-    for (int I=0; I<13; ++I)
+    for (int I=0; I<20; ++I)
     {
-        F.Tick=111; Victory(S); F.Practice={}; F.LocalId=1;
+        F.Tick=111; Victory(S); F.Practice={}; F.LocalId=1; F.Original=false;
         auto& B=F.Bodies[0]; B.Hp=100; B.Out=B.RungOut=false; B.Kind="martim";
+        B.RungWatch=B.DownUntil=0;
         switch (I)
         {
-        case 0: F.Watch=9; break;
-        case 1: F.Watch=11; break;
+        case 0: F.Watch=8; break;
+        case 1: F.Watch=13; break;
         case 2: F.Phase="wave"; break;
         case 3: F.Result="fell"; break;
         case 4: F.Practice="echo"; break;
@@ -21,24 +22,145 @@ void Gate()
         case 8: B.RungOut=true; break;
         case 9: F.DawnSeconds=-1; break;
         case 10: B.Kind="echo"; break;
-        case 11: break;
-        case 12: F.DawnSeconds=5; break;
+        case 11: F.Original=true; F.Watch=10; break;
+        case 12: F.Original=true; F.Watch=12; break;
+        case 13: F.Result="interrupted"; break;
+        case 14: B.DownUntil=215; break;
+        case 15: B.RungOut=true; B.RungWatch=9; break;
+        case 16: B.RungOut=true; B.RungWatch=12; B.Hp=0; break;
+        case 17: B.RungOut=true; B.RungWatch=12; B.Out=true; break;
+        case 18: break;
+        case 19: F.DawnSeconds=5; break;
         }
+        // Delayed or duplicated network events cannot override the frame.
+        S.Emit("over").Result="dawn";
+        if (F.Phase=="over") S.Emit("ringOut",1);
         S.Director.Update(S.M->Bank,F,1.f/60,true,S.M->Queue);
+        F.Events.clear();
         S.M->Queue.Drain([&](const FPacket& Data)
         {
-            int Count=0;
+            int Count=0, Endings=0;
             for (int J=0; J<Data.Count; ++J)
-                Count+=Data.Requests[J].Key==S.M->Bank.Find("sting_dawn");
-            Require(Data.Ear.Dawn==(I>=11) && Count==(I>=11 ? 1 : 0),"wrong Dawn audience");
+            {
+                const int Key=Data.Requests[J].Key;
+                Count+=Key==S.M->Bank.Find("sting_dawn");
+                Endings+=Key==S.M->Bank.Find("sting_ring") || Key==S.M->Bank.Find("ring_city") ||
+                         Key==S.M->Bank.Find("dawn") || Key==S.M->Bank.Find("lamp_lit");
+            }
+            Require(Data.Ear.Dawn==(I>=18) && Count==(I>=18 ? 1 : 0) && Endings==(I>=18 ? 3 : 0),
+                    "wrong Dawn audience");
         });
     }
-    F.Tick=210; Victory(S);
-    S.Emit("over").Result="dawn"; S.Emit("ringOut",1);
+    F.Tick=210; F.Watch=8; F.Result="rang_out"; F.DawnSeconds=-1;
+    F.Bodies[0].RungOut=true; F.Bodies[0].RungWatch=8;
+    S.Emit("over").Result="rang_out"; S.Emit("ringOut",1);
     S.Advance();
     Require(!S.M->Ear.Dawn && Playing(*S.M,"ring_city") && Playing(*S.M,"sting_ring") &&
             !Playing(*S.M,"sting_dawn"),"Dawn displaced Ring Out");
-    std::cout<<"Dawn: eleven exclusions, ordinary and reduced displays, late state and Ring Out priority passed\n";
+    std::cout<<"Dawn: eighteen exclusions including stale events, ordinary and reduced displays, Ring Out passed\n";
+}
+
+void Results()
+{
+    for (int Watch : {9,10,11,12}) for (bool Original : {false,true}) for (bool Ring : {false,true})
+    {
+        if (Original && Watch!=9) continue;
+        FScene S; auto& F=S.F;
+        F.Tick=720; F.Watch=Watch; F.Original=Original; F.Online=true; F.Keeper=true;
+        F.Phase=Ring ? "choice" : "wave";
+        S.Add("toxotes",2,3);
+        if (Ring)
+        {
+            F.Bodies[0].RungOut=true; F.Bodies[0].RungWatch=Watch;
+            S.Emit("ringOut",1);
+        }
+        S.Advance();
+        Require(!S.M->Ear.Dawn && !Playing(*S.M,"ring_city") && !Playing(*S.M,"sting_dawn"),"premature ending");
+        F.Phase="over"; F.Result="dawn"; F.DawnSeconds=0;
+        S.Emit("over").Result="dawn";
+        if (Ring) { S.Emit("ringOut",1); S.Emit("ringOut",2); }
+        S.Advance();
+        const FVoice* Theme=Playing(*S.M,"sting_dawn");
+        Require(S.M->Ear.Dawn && S.M->Ear.KeeperDawn==(Watch==12) && Theme && !Playing(*S.M,"ring_city") &&
+                !Playing(*S.M,"sting_ring") && !Playing(*S.M,"semantron"),"wrong vote or Keeper cue");
+        int Breaths=0;
+        for (int I=0; I<S.M->Live; ++I)
+        {
+            const auto& V=S.M->Playing[I];
+            if (V.Cue.Accent!=EAccent::Petal) continue;
+            if (!Breaths) Require(std::abs(V.Start-Quantum+Frames(.096f/V.Cue.Pitch)-Frames(1.7f))<=1,
+                                  "first smaller wick moved");
+            ++Breaths;
+        }
+        Require(Breaths==(Watch==12 ? 2 : 1),"wrong number of wick breaths");
+        const double Cursor=Theme->Cursor/Theme->Take->Row.SampleRate;
+        Require(std::abs(Cursor-1./60.-(Watch==12 ? 0. : 3.56))<1./Rate,"wrong pickup");
+    }
+    for (bool Split : {false,true})
+    {
+        FScene S; auto& F=S.F; F.Phase="choice"; F.Watch=9; F.Tick=620; F.Online=true;
+        S.Add("toxotes",1,0);
+        F.Bodies[0].RungOut=true; F.Bodies[0].RungWatch=9;
+        S.Emit("ringOut",1);
+        for (int T=0; T<130; ++T)
+        {
+            S.Advance();
+            Require(!Playing(*S.M,"ring_city") && !Playing(*S.M,"sting_dawn"),"room still voting");
+        }
+        if (Split) { F.Phase="breath"; F.Watch=10; S.Emit("oath",2); }
+        else { F.Phase="over"; F.Result="interrupted"; S.Emit("over").Result="dawn"; }
+        const int64_t Start=S.M->Clock;
+        S.Advance();
+        Require(!Playing(*S.M,"sting_dawn") && bool(Playing(*S.M,"ring_city"))==Split &&
+                bool(Playing(*S.M,"sting_ring"))==Split,"lost split vote or played interrupted ending");
+        if (!Split) continue;
+        for (int T=0; T<770; ++T) S.Advance();
+        F.Phase="over"; F.Result="dawn"; F.DawnSeconds=5;
+        S.Emit("ringOut",1); S.Emit("over").Result="dawn"; S.Advance();
+        Require(!S.M->Ear.Dawn && S.M->RingAt==Start && !Playing(*S.M,"ring_city") &&
+                !Playing(*S.M,"sting_dawn"),"former spectator heard another ending");
+    }
+    std::cout<<"Dawn: Original IX and Expanded IX-XII, standing and final rings, split and interrupted votes passed\n";
+}
+
+void ShortPhrase()
+{
+    FScene A,B,C;
+    const int Strike=42, Win=Strike+84;
+    for (int T=0; T<Win+570; ++T)
+    {
+        for (FScene* S : {&A,&B,&C})
+        {
+            auto& F=S->F;
+            if (!T) { F.Original=true; F.Watch=9; F.Boss=true; S->Add("quadriga",.3f,-2.25f); }
+            if (T==Strike) { F.Bodies[1].Hp=0; S->Hit("heavy","bronze","heavy",1,2,true,true); }
+            if (T>=Strike) F.Tick=Strike;
+            if (T>=Win)
+            {
+                F.Phase="over"; F.Result="dawn";
+                F.DawnSeconds=S==&C || (S==&B && T>=Win+39) ? 5.f : std::min(5.f,(T-Win)/60.f);
+                if (T==Win || (S==&B && (T==Win+39 || T==Win+315))) S->Emit("over").Result="dawn";
+            }
+            S->Advance();
+        }
+        Require(!std::memcmp(A.Stereo,B.Stereo,sizeof(A.Stereo)) &&
+                !std::memcmp(A.Stereo,C.Stereo,sizeof(A.Stereo)),"early skip, repeated result or reduced pickup changed");
+        const FVoice* Theme=Playing(*A.M,"sting_dawn");
+        if (T<Win)
+        {
+            Require(!Theme && !A.M->Ear.Dawn,"scene began during final blow");
+            if (T==Strike) Require(Playing(*A.M,"wreck"),"lost Quadriga fall");
+        }
+        else if (T<Win+446)
+        {
+            Require(Theme && Theme->Start==Win*Quantum && Theme->Jitter==1,"pickup restarted or detuned");
+            const double Time=(T-Win+1)/60.;
+            Require(std::abs(Theme->Cursor/Theme->Take->Row.SampleRate-3.56-Time)<1./Rate,"short melody moved");
+        }
+        else Require(!Theme,"short theme failed to resolve");
+    }
+    Require(A.M->MusicDuck.Value>.95f,"summary accompaniment returned late");
+    std::cout<<"Dawn: 84-tick fall and 7.44 s cadence stable across skips, reduced motion and repeated results\n";
 }
 
 void Continuity()
@@ -154,6 +276,8 @@ void Pressure()
 void VerifyDawn()
 {
     Sunrise::Gate();
+    Sunrise::Results();
+    Sunrise::ShortPhrase();
     Sunrise::Continuity();
     Sunrise::Transfer();
     Sunrise::Pressure();

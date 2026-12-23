@@ -73,6 +73,12 @@ namespace
         if constexpr (requires { Body.PrevYaw; }) return Body.PrevYaw;
         else return Body.Yaw;
     }
+    // A night of the first campaign runs that campaign's rules, where a
+    // build has them. The replay must run the ones the host does.
+    template<class T,class U> void Campaign(T& Rules,const U& Frame)
+    {
+        if constexpr (requires { Frame.Original; }) Rules.Original=Frame.Original;
+    }
 }
 
 void FVigilGuest::Reset()
@@ -80,8 +86,12 @@ void FVigilGuest::Reset()
     const FTuning Kept=Tuning;
     const FVigilBuild Mine=Own;
     const bool bMine=bOwn;
+    // The frame presented last may be drawn again before another stream has
+    // anything to show. What is owed to that frame outlives this.
+    FOwed Still=MoveTemp(Owed);
     *this=FVigilGuest();
     Tuning=Kept; Own=Mine; bOwn=bMine;
+    Owed=MoveTemp(Still);
     Behind=Tuning.Delay;
 }
 
@@ -154,7 +164,11 @@ bool FVigilGuest::Sample(float Dt,FVigilFrame& Out)
     Taken=0;
     Quiet+=Dt;
     Edge+=double(Dt)*Vigil::Rate;
-    if (Frames.IsEmpty()) return false;
+    if (Frames.IsEmpty())
+    {
+        Settle(Out);
+        return false;
+    }
     if (!Frames.Last().Fighting()) Step=0;
     if (bNear && NearLeft>Dt)
     {
@@ -233,14 +247,14 @@ void FVigilGuest::Command(const FVigilInput& Intent,int32 Steps)
         Slot=Tap=FPress(); Pressed.Reset();
         Acked=FVigilInput(); AckedUp=0;
         for (auto& Old:Sent) Old=FSent();
-        Mark=Spent=Steady=Eased=0; bPaced=false;
+        Mark=Spent=0; bPaced=false;
         Replay();
     }
     if (Quiet>.25f)
     {
         // Nothing was sent for a while. How the two clocks stand to each
         // other is measured again from the first answer to this intent.
-        Mark=Intent.Seq-1; Spent=Skip=Steady=Eased=0; bPaced=false;
+        Mark=Intent.Seq-1; Spent=Skip=0; bPaced=false;
     }
     Quiet=0;
     Moves.Add(FMove{Intent,Steps});
@@ -295,7 +309,7 @@ void FVigilGuest::Hands(const FVigilFrame& Snapshot,bool bBreak)
         Moves.Reset();
         Slot=Tap=FPress(); Pressed.Reset();
         Acked=FVigilInput(); AckedUp=0;
-        Mark=Newest; Spent=Steady=Eased=0; bPaced=false;
+        Mark=Newest; Spent=0; bPaced=false;
         bStall=false;
     }
     else
@@ -306,21 +320,15 @@ void FVigilGuest::Hands(const FVigilFrame& Snapshot,bool bBreak)
         // intents arrive together only the newest of them is used. Count
         // them here and leave as many of the oldest unanswered steps out.
         const FSent& Ack=Sent[A->LastSeq&63];
-        if (Ack.Seq!=A->LastSeq || A->LastSeq<=Mark) Spent=Steady=Eased=0;
+        if (Ack.Seq!=A->LastSeq || A->LastSeq<=Mark) Spent=0;
         else
         {
             if (bPaced)
             {
-                const int32 Gap=Snapshot.Tick-BaseTick, Ran=Ack.Pace-AckPace, Idle=Gap-Ran;
-                Spent=FMath::Clamp(Spent+Idle,0,Tuning.Reach);
-                // A line that has grown longer looks the same at first, but
-                // there every unanswered step will still be run. Answers in
-                // step with the ticks for a fifth of a second say so. On an
-                // uneven line the count is given back a tick a second.
-                Steady=Ran>0 && !Idle ? Steady+Gap : 0;
-                Eased=Spent ? Eased+Gap : 0;
-                if (Steady>=12) Spent=0;
-                else if (Eased>=60) { --Spent; Eased=0; }
+                const int32 Ran=Ack.Pace-AckPace, Idle=Snapshot.Tick-BaseTick-Ran;
+                // Answers that keep step with the ticks are a longer line,
+                // not a late packet. Everything unanswered will be run.
+                Spent=Ran>0 && !Idle ? 0 : FMath::Clamp(Spent+Idle,0,Tuning.Reach);
             }
             AckPace=Ack.Pace;
             bPaced=true;
@@ -350,7 +358,8 @@ void FVigilGuest::Hands(const FVigilFrame& Snapshot,bool bBreak)
 
     // The ground and the nearest foes as the host last had them. Strikes turn
     // and step toward them. Nothing in this copy is ever sent or shown.
-    Sim.Tick=Snapshot.Tick; Sim.Original=Snapshot.Original;
+    Sim.Tick=Snapshot.Tick;
+    Campaign(Sim,Snapshot);
     Sim.Phase=Snapshot.Phase; Sim.State=Snapshot.State; Sim.Difficulty=Snapshot.Difficulty;
     Sim.Watch=Snapshot.Watch; Sim.Wave=Snapshot.Wave; Sim.Lamps=Snapshot.Lamps;
     Sim.Boss=Snapshot.Boss; Sim.Online=true; Sim.Paused=false;
@@ -626,9 +635,27 @@ void FVigilGuest::Clock(const FVigilBody& S,int32 At,int32 Tick)
     Shown.bOn=true;
 }
 
+void FVigilGuest::Settle(FVigilFrame& Out)
+{
+    // No snapshot is in hand, so the caller's frame is still the one drawn
+    // last, and its fighter may carry hands that ran ahead of the host.
+    // Nothing drawn ahead outlives the stream it was drawn from: the host's
+    // own hands go back on, for the screen and for every listener.
+    FVigilBody* V=Owed.bOn && Out.Tick==Owed.Tick && Out.NightId==Owed.Night ? Out.Find(Owed.Id) : nullptr;
+    Owed.bOn=false;
+    if (!V) return;
+    const FShown& H=Owed.Hands;
+    V->Action=H.Action; V->ActionTick=H.Start; V->FrozenUntil=H.Frozen;
+    V->Windup=H.Windup; V->Active=H.Active; V->Recovery=H.Recovery;
+    V->Charge=H.Charge; V->Input.Buttons=H.Buttons;
+}
+
 void FVigilGuest::Present(FVigilFrame& Out)
 {
     bHost=false;
+    // Sample() has seen to this already, unless the caller left it out.
+    if (Frames.IsEmpty()) Settle(Out);
+    Owed.bOn=false;
     FVigilBody* V=Out.Find(Local);
     if (!V || Frames.IsEmpty() || !bBase || !Out.Fighting())
     {
@@ -671,6 +698,8 @@ void FVigilGuest::Present(FVigilFrame& Out)
         V->Windup=Shown.Windup; V->Active=Shown.Active; V->Recovery=Shown.Recovery;
         V->Charge=Shown.Charge;
         V->Input.Buttons=(V->Input.Buttons&~Button::Guard)|Shown.Buttons;
+        Owed.Hands=Host; Owed.Night=Out.NightId; Owed.Id=Local; Owed.Tick=Out.Tick;
+        Owed.bOn=true;
     }
     Place(*V);
 }

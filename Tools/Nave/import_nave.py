@@ -138,9 +138,11 @@ def make_nave():
 
         common = dict(NvWorld=expr('WorldPosition'), NvTime=expr('Time'),
                       NvDawn=scalar('DawnSeconds', -1), NvSunSlope=scalar('DawnSlope', .1945),
-                      NvMoon=scalar('Moon'), NvFire=scalar('Fire'), NvLevel=scalar('WaterLevel'))
+                      NvMoon=scalar('Moon'), NvFire=scalar('Fire'), NvLevel=scalar('WaterLevel'),
+                      NvSnuff=scalar('SnuffLamps'))
         if masonry or atmospheric:
-            common.update(NvUv=expr('TextureCoordinate'), NvPair=expr('TextureCoordinate', coordinate_index=1))
+            common.update(NvNight=scalar('NightGlass'), NvUv=expr('TextureCoordinate'),
+                          NvPair=expr('TextureCoordinate', coordinate_index=1))
         if atmospheric:
             common.update(NvKind=expr('TextureCoordinate', coordinate_index=2),
                           NvCamera=expr('CameraPositionWS'))

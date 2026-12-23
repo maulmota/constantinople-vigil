@@ -1,0 +1,7 @@
+guard_hit_f | arms ok |  | hip 0.80..0.85 floor 0.020
+guard_hit_l | arms ok |  | hip 0.81..0.85 floor 0.020
+guard_hit_high | arms ok |  | hip 0.77..0.85 floor 0.020
+perfect_guard | arms ok |  | hip 0.83..0.86 floor 0.020
+guard_break | flex_l 68@133, side_l 38@433 |  | hip 0.79..0.88 floor 0.020
+charge | arms ok |  | hip 0.76..0.89 floor 0.020
+Checks\c1.jpg (2160, 3600)

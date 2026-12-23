@@ -25,6 +25,7 @@
 #include "VigilActors.Pose.inl"
 #include "VigilActors.Equipment.inl"
 #include "VigilActors.Dynamics.inl"
+#include "VigilActors.Rest.inl"
 #include "VigilActors.Look.inl"
 #include "VigilActors.Keeper.inl"
 #include "VigilActors.Body.inl"

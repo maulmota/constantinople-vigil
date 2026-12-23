@@ -368,6 +368,8 @@ bool AVigilController::LaunchNight(FName State,FName Difficulty,bool Host,FName 
     }
     auto& C=*Client;
     C.DawnSeconds=-1.f;
+    C.DawnCaptured=false;
+    C.Victory=FVigilVictory();
     C.Paid=C.Closing=false; C.RosterIndex=Profile.Active; C.Active=true; C.Camera=FVigilCamera();
     if (!FParse::Value(FCommandLine::Get(),TEXT("VigilSeed="),C.Seed))
         C.Seed=int32(FGuid::NewGuid().A & MAX_int32);

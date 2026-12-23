@@ -6,11 +6,18 @@
 // result HUD uses this crew's positions, ticks or freshly reset poses.
 namespace VigilDawn
 {
+    inline bool Survivor(const FVigilFrame& F,const FVigilBody& B)
+    {
+        // The last unanimous vote marks every survivor as already paid.
+        // A fighter who left on a previous Watch keeps that earlier ending.
+        return B.IsHero() && !B.Out && B.Hp>0 && !B.DownUntil && (!B.RungOut || B.RungWatch==F.Watch);
+    }
+
     inline bool Eligible(const FVigilFrame& F)
     {
         const auto* Me=F.Local();
-        return F.Phase==TEXT("over") && F.Result==TEXT("dawn") && F.Watch==(F.Original?9:12) &&
-            F.Practice.IsNone() && Me && Me->IsHero() && Me->Live();
+        return F.Phase==TEXT("over") && F.Result==TEXT("dawn") && F.Watch>=9 && F.Watch<=(F.Original?9:12) &&
+            F.Practice.IsNone() && Me && Survivor(F,*Me);
     }
 
     inline float Time(float Previous,float Dt,bool Show,bool Settle)
@@ -38,7 +45,7 @@ namespace VigilDawn
     // and character identity. Never hide a remote result or alter its purse.
     inline void PlaceCrew(FVigilFrame& F)
     {
-        F.Bodies.RemoveAll([](const FVigilBody& B){return !B.IsHero() || !B.Live();});
+        F.Bodies.RemoveAll([&](const FVigilBody& B){return !Survivor(F,B);});
         const int32 Index=F.Bodies.IndexOfByPredicate([&](const auto& B){return B.Id==F.LocalId;});
         if (Index>0) F.Bodies.Swap(0,Index);
         if (F.Bodies.Num()>4) F.Bodies.SetNum(4);
@@ -46,9 +53,9 @@ namespace VigilDawn
         F.LockId=F.EnemiesLeft=0; F.HeroPreview=F.Paused=false;
         struct FMark { float X,Z,Facing; };
         static constexpr FMark Marks[]={{-4.52f,3.91f,1.80f},{-3.51f,1.76f,2.88f},{-1.88f,.57f,3.06f},{.12f,-.99f,-3.f}};
-        // Move the front mark one pace out when the second mark is occupied.
-        // This keeps the longest spear clear of the next face at full reach.
-        static constexpr FMark PartyFront={-5.15f,3.15f,1.80f};
+        // Hold the long spear on the outside of the group. Turning toward
+        // the apse keeps its full length clear of the next survivor.
+        static constexpr FMark PartyFront={-5.15f,3.15f,2.92f};
         const int32 Start=F.Tick;
         F.Tick+=FMath::RoundToInt(60.f*F.DawnSeconds);
         for (int32 I=0;I<F.Bodies.Num();++I)
@@ -56,6 +63,7 @@ namespace VigilDawn
             const auto& M=I==0 && F.Bodies.Num()>=3 ? PartyFront :
                 Marks[F.Bodies.Num()==2 ? I*2 : (F.Bodies.Num()==3 && I==2 ? 3:I)];
             auto& B=F.Bodies[I];
+            B.RungOut=false;
             B.SpawnTick=Start;
             B.Act(Start,TEXT("locomotion"));
             B.X=B.PrevX=M.X; B.Z=B.PrevZ=M.Z; B.Yaw=M.Facing;

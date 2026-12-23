@@ -355,7 +355,7 @@ namespace
         {TEXT("lamp_tithe"),TEXT("Burden"),TEXT("Lamp Tithe"),TEXT("Give up 20 fervour at the start of each Watch."),15},
         {TEXT("all_at_once"),TEXT("Gift"),TEXT("All at Once"),TEXT("One more foe can attack at once. In a party of three or four, two more can attack."),25},
         {TEXT("honour_guard"),TEXT("Host"),TEXT("Honour Guard"),TEXT("Four Oarsmen escort each boss and share its XP."),20},
-        {TEXT("narrow_choice"),TEXT("Burden"),TEXT("Narrow Choice"),TEXT("Choose from two boons instead of three. You still get three oaths."),20},
+        {TEXT("narrow_choice"),TEXT("Burden"),TEXT("Narrow Choice"),TEXT("Choose from two blessings instead of three. You still get three oaths."),20},
         {TEXT("keep_vigil"),TEXT("Vigil"),TEXT("Keep the vigil"),TEXT("Continue with no new burden."),10},
     };
     struct FChordText
@@ -440,10 +440,20 @@ namespace
     int32 After(const FVigilFrame& D,const FVigilBody& Player,const FOffer& Term)
     {
         if (D.Original) return VigilOrigin::Forecast(D,Player.BaseLoot,FName(Term.Id));
+        // Mirror UpdateRewards in draw order. Reconstructing BaseLoot from
+        // rounded currency, or adding the bonus after scaling, can move a
+        // half-tessera to the wrong side of the server's rounding boundary.
         const float S=Naves[NaveIndex(D.State)].Multiplier*DifficultyLoot[DifficultyIndex(D.Difficulty)];
-        const int32 Base=FMath::RoundToInt(Player.Tesserae/FMath::Max(1.f,D.RewardNow));
+        float Bonus=1.f+.15f*(D.Watch+1);
+        for (const FName Id:D.Oaths)
+        {
+            const auto* O=FindOffer(Id);
+            Bonus+=O?float(O->Bonus)/100.f:.20f;
+        }
+        Bonus+=float(Term.Bonus)/100.f;
         const float Premium=(D.Watch+1)%3==0 ? 1.2f : 1.f;
-        return FMath::RoundToInt(Base*(D.RewardNext+S*Term.Bonus*.01f)*Premium);
+        const float Rate=S*Bonus*Premium;
+        return FMath::RoundToInt(Player.BaseLoot*Rate);
     }
 }
 
@@ -774,7 +784,7 @@ void FVigilMenus::Sync()
     {
         Numbers.Reset(); Bars.Reset(); EchoIds.Reset(); HitAt=HealAt=PerfectAt=DodgeAt=CastAt=-1000;
         RescueSlot=INDEX_NONE;
-        FirstToll=INDEX_NONE;
+        FirstToll=JamAt=INDEX_NONE;
         WatchParty=0;
     }
     if (D.Phase!=OldPhase)
@@ -1153,6 +1163,8 @@ bool FVigilMenus::DawnKey(FKey K,EInputEvent E)
     bPad=K.IsGamepadKey();
     bMouse=K.IsMouseButton();
     if (FPlatformTime::Seconds()<AcceptAfter || !VigilDawn::CanSkip(Frame(),Frame().DawnSeconds)) return true;
+    if (Frame().DawnSeconds<1.5f && (K==EKeys::LeftMouseButton || K==EKeys::SpaceBar ||
+        K==EKeys::Gamepad_FaceButton_Bottom || K==EKeys::Gamepad_FaceButton_Right)) return true;
     if (K!=EKeys::Enter && K!=EKeys::SpaceBar && K!=EKeys::LeftMouseButton &&
         K!=EKeys::Gamepad_FaceButton_Bottom && K!=EKeys::Escape && K!=EKeys::Gamepad_FaceButton_Right) return true;
     if (Review)
@@ -1797,8 +1809,8 @@ void FVigilMenus::Execute(FString Action,int32 Delta,bool Confirmed)
             {
                 if (Boon && Frame().Until>0) ChosenBoon=Id;
                 FString Note=Boon ? TEXT(" This blessing lasts until the end of this night.") :
-                    FString::Printf(TEXT(" Clear Watch %d with %d tesserae before new finds. Fall and keep only experience and your purse."),
-                        Frame().Watch+1,After(Frame(),*Me,*O));
+                    FString::Printf(TEXT(" Clear Watch %s with %d tesserae before new finds. Fall and keep only experience and your purse."),
+                        *Roman(Frame().Watch+1),After(Frame(),*Me,*O));
                 if (Boon && InChord(*Me,O->Group)==ChordSize-1)
                 {
                     const FChordText& Chord=ChordFor(O->Group);
@@ -1806,7 +1818,7 @@ void FVigilMenus::Execute(FString Action,int32 Delta,bool Confirmed)
                 }
                 if (!Boon && Frame().Watch%3==0) Note+=TEXT(" Staying gives up the boss bonus.");
                 if (!Boon && Frame().Online) Note+=TEXT(" Most votes win. The richest haul breaks a tie.");
-                Ask(Action,O->Title,FString(OfferEffect(*O,Frame().Original))+Note,Boon?TEXT("Take this boon"):Frame().Online?TEXT("Cast my vote"):TEXT("Swear this oath"),TEXT("m_")+Arg);
+                Ask(Action,O->Title,FString(OfferEffect(*O,Frame().Original))+Note,Boon?TEXT("Take this blessing"):Frame().Online?TEXT("Cast my vote"):TEXT("Swear this oath"),TEXT("m_")+Arg);
             }
             else PC.Menu(Cmd,Arg);
             return;
@@ -2392,7 +2404,7 @@ void FVigilMenus::Speaker(FName Id)
     const TCHAR* Job=TEXT("Doorkeeper");
     const TCHAR* QuoteText=TEXT("“It’s only a floor. Tell yourself that and lift your feet.”");
     if (Id==TEXT("basil") && bOriginalNight)
-        QuoteText=TEXT("“Twenty seconds to choose a boon. Thirty-five to swear an oath or ring out.”");
+        QuoteText=TEXT("“Twenty seconds for a blessing. Thirty-five to swear an oath or ring out.”");
     if (Id==TEXT("theodote")) { Job=TEXT("Armourer"); QuoteText=TEXT("“You brought it back bent. You brought it back.”"); }
     if (Id==TEXT("miriam")) { Job=TEXT("Silk trader of Pera"); QuoteText=TEXT("“Blue sold out. Everyone wants to die in blue.”"); }
     Badge(TEXT("p_")+Id.ToString(),310,394,180);
@@ -2448,6 +2460,9 @@ void FVigilMenus::Night()
     Label(Naves[N].Why,623,391,25,Parchment,Read,Left,1165);
     Rule(623,420,1173);
     Caps(TEXT("Difficulty"),623,454,465);
+    Label(bOriginalNight?TEXT("Ring out after any Watch. Dawn ends the night at IX."):
+        TEXT("Ring out after any Watch. Dawn comes at IX. You can stay until XII."),
+        1795,454,21,Leaf,Read,Right,870);
     for (int32 I=0;I<4;++I)
     {
         const Box R{623.f+297*I,482,281,65};
@@ -2491,7 +2506,7 @@ void FVigilMenus::Night()
             const FString Weapon=OriginalWeapon(Owner.Hero);
             Label(Refit?Weapon+TEXT(" for this night only"):Owner.Name+TEXT("    ·    ")+Weapon,
                 1151,711,24,Paper,Strong,Left,615);
-            Label(Refit?TEXT("Your Armoury refit returns after the night."):TEXT("Nine boons    ·    Three chords    ·    Six oaths"),
+            Label(Refit?TEXT("Your Armoury refit returns after the night."):TEXT("Nine blessings    ·    Three chords    ·    Six oaths"),
                 1151,751,22,Parchment,Read,Left,615);
         }
         else
@@ -2884,7 +2899,7 @@ void FVigilMenus::Pause()
         const float H=124.f+164.f*Groups;
         const Box R{62,544-H*.5f,496,H};
         Panel(R,TEXT("f_boon"),Ink(0x0F1A1B));
-        Caps(TEXT("Your boons"),R.X+39,R.Y+56,261);
+        Caps(TEXT("Your blessings"),R.X+39,R.Y+56,261);
         Caps(Number(Local->Boons.Num())+TEXT(" taken"),R.R()-40,R.Y+56,126,Right,Gold);
         int32 Row=0;
         for (const auto& C:Chords)
@@ -3172,7 +3187,7 @@ void FVigilMenus::Item(const FVigilItem& Data,const FVigilGear* Gear,Box R)
     const int32 WornUID=Fighter().Equipped.FindRef(Data.Slot);
     const FVigilGear* Worn=Fighter().FindGear(WornUID);
     const bool Wearing=Gear && Gear->UID==WornUID;
-    const bool CanWear=Profile.CanWear(Data);
+    const bool CanWear=Account().CanWear(Data);
     const Color Tints[]={Parchment,Lapis,Gold,Ink(0xE7ABD0)};
     const Color Quality=Tints[FMath::Clamp(Data.Tier-1,0,3)];
     const float S=FMath::Min(94.f,R.H-16);
@@ -3182,9 +3197,9 @@ void FVigilMenus::Item(const FVigilItem& Data,const FVigilGear* Gear,Box R)
     if (Wearing) Note+=TEXT("  ·  Worn");
     if (Gear && Gear->bBound) Note+=TEXT("  ·  Bound");
     if (!CanWear) Note+=TEXT("  ·  ")+FString(Info(Data.Hero).Class);
-    const auto Values=Gear?Profile.ItemStats(*Gear):Data.Stats;
+    const auto Values=Gear?Account().ItemStats(*Gear):Data.Stats;
     const bool Compare=CanWear && !Wearing && Worn;
-    const auto Others=Compare ? Profile.ItemStats(*Worn) : TMap<FName,int32>();
+    const auto Others=Compare ? Account().ItemStats(*Worn) : TMap<FName,int32>();
     struct FStat { FString Text; float Span; Color Tint; };
     TArray<FStat,TInlineAllocator<4>> Parts;
     float LineWidth=0;
@@ -3197,7 +3212,7 @@ void FVigilMenus::Item(const FVigilItem& Data,const FVigilGear* Gear,Box R)
         if (Compare && Delta!=0)
         {
             Value+=FString::Printf(TEXT(" (%+d)"),Delta);
-            Tint=Profile.Settings.bColourBlind?(Delta>0?Lapis:Gold):(Delta>0?Jade:Rose);
+            Tint=Account().Settings.bColourBlind?(Delta>0?Lapis:Gold):(Delta>0?Jade:Rose);
         }
         const float Span=Width(Value,20,Read)+2;
         if (Parts.Num()) LineWidth+=23;
@@ -3205,10 +3220,10 @@ void FVigilMenus::Item(const FVigilItem& Data,const FVigilGear* Gear,Box R)
         Parts.Add({MoveTemp(Value),Span,Tint});
     }
     const bool WrapTrait=!Data.TraitText.IsEmpty() && LineWidth+28+Width(Data.TraitText,20,Quote)>W;
-    const float Centre=R.CY()-(WrapTrait?9.f:0.f);
+    const float Centre=R.CY()-(WrapTrait?11.f:0.f);
     Caps(Note,LX,Centre-36,W,Left,Quality,16,1.2f);
     const FString ItemTitle=GradeName(Data,Rank);
-    if (const auto* Old=Compare?Profile.Definition(Worn->Id):nullptr)
+    if (const auto* Old=Compare?Account().Definition(Worn->Id):nullptr)
     {
         const float MainW=FMath::Min(W*.55f,Width(ItemTitle,28,Name)+2);
         Label(ItemTitle,LX,Centre-5,28,Paper,Name,Left,MainW);
@@ -3221,13 +3236,13 @@ void FVigilMenus::Item(const FVigilItem& Data,const FVigilGear* Gear,Box R)
     const float FitLine=FMath::Min(1.f,W/FMath::Max(LineWidth,1.f));
     for (const auto& Part:Parts)
     {
-        Label(Part.Text,X,Centre+29,20,Part.Tint,Read,Left,Part.Span*FitLine);
+        Label(Part.Text,X,Centre+(WrapTrait?25.f:29.f),20,Part.Tint,Read,Left,Part.Span*FitLine);
         X+=(Part.Span+23)*FitLine;
     }
     if (!Data.TraitText.IsEmpty())
     {
         const float TraitX=WrapTrait?LX:X;
-        Label(Data.TraitText,TraitX,Centre+(WrapTrait?53.f:29.f),20,Leaf,Quote,Left,R.R()-TraitX);
+        Label(Data.TraitText,TraitX,Centre+(WrapTrait?55.f:29.f),20,Leaf,Quote,Left,R.R()-TraitX);
     }
     Line(R.X,R.B(),R.R(),R.B(),Alpha(Bronze,.28f),1);
 }
@@ -3809,6 +3824,26 @@ bool FVigilMenus::SampleAccess(const FString& Scenario)
         Go(TEXT("title"));
         return true;
     }
+    if (Scenario==TEXT("jam"))
+    {
+        // Simulate a late read one second before the hands restart. The
+        // crescents have expired and no current dial can be indexed.
+        Review->RewardFrame=MakeShared<FVigilFrame>();
+        auto& D=*Review->RewardFrame;
+        D.Phase=TEXT("wave"); D.LocalId=1; D.Watch=9; D.Tick=600; D.Hour=D.Boss=true;
+        D.Volume=D.Effects=D.Music=D.Ambience=0;
+        PC.GetPlayerViewPoint(D.Camera,D.View);
+        D.Bodies.SetNum(2);
+        auto& Me=D.Bodies[0]; Me.Kind=TEXT("martim"); Me.Id=1; Me.Name=TEXT("Martim Anes");
+        auto& Boss=D.Bodies[1]; Boss.Kind=TEXT("horologist"); Boss.Id=2; Boss.Height=3.6f;
+        Boss.Hp=1902; Boss.MaxHp=3900; Boss.Z=7; Boss.Stagger=Boss.MaxStagger;
+        Boss.Act(D.Tick-120,TEXT("staggered"),180);
+        auto& E=D.Events.AddDefaulted_GetRef();
+        E.Type=TEXT("hourBroken"); E.By=E.Id=Boss.Id; E.Kind=Boss.Kind; E.Tick=Boss.ActionTick;
+        bPad=false;
+        Go(TEXT("fight"));
+        return true;
+    }
     if (Scenario==TEXT("flight"))
     {
         // Keep all three teammates and the arrow behind the real camera.
@@ -3926,8 +3961,10 @@ bool FVigilMenus::SampleDawn(const FString& Scenario)
     const bool Many=Scenario==TEXT("company");
     const bool Mouse=Scenario==TEXT("mouse");
     const bool Settled=Scenario==TEXT("settled");
-    const bool Earlier=Scenario==TEXT("ring");
-    if (!Many && !Mouse && !Settled && !Earlier && Scenario!=TEXT("solo")) return false;
+    const bool Earlier=Scenario==TEXT("ring") || Scenario==TEXT("ten") || Scenario==TEXT("eleven");
+    const bool EarlyExit=Scenario==TEXT("continue"), LostGear=Scenario==TEXT("fell");
+    const bool CashOut=Scenario==TEXT("bank");
+    if (!Many && !Mouse && !Settled && !Earlier && !EarlyExit && !LostGear && !CashOut && Scenario!=TEXT("solo")) return false;
     // Draw the real result controls against private data. The camera and
     // world remain in the narthex. No receipt is banked or persisted.
     Review->RewardFrame=MakeShared<FVigilFrame>();
@@ -3936,28 +3973,57 @@ bool FVigilMenus::SampleDawn(const FString& Scenario)
     auto& Copy=*Review->Sandbox;
     if (!Copy.Roster.IsValidIndex(Copy.Active)) return false;
     auto& Player=Copy.Roster[Copy.Active];
+    Copy.Settings.UIScale=1.2f;
+    Player.Hero=TEXT("martim");
+    Player.Bag.Reset(); Player.Equipped.Reset();
+    for (const TCHAR* Slot:Slots)
+    {
+        const FName Rule(*(FString(Slot)+TEXT("0")));
+        if (!Copy.Definition(Rule)) return false;
+        auto& Gear=Player.Bag.AddDefaulted_GetRef();
+        Gear.UID=300+Player.Bag.Num(); Gear.Rank=2; Gear.Id=Rule;
+        Player.Equipped.Add(Slot,Gear.UID);
+    }
     Player.Name=Many?TEXT("Theodora of Blachernae"):TEXT("Martim Anes");
     Player.Level=Many?20:8; Player.XP=Many?0:127;
-    D.Phase=TEXT("over"); D.Result=TEXT("dawn"); D.Online=Many;
-    D.Watch=Earlier?9:12; D.NightId=TEXT("DawnReview"); D.LocalId=1;
-    D.DawnSeconds=Earlier?-1.f:Settled?5.f:1.f;
+    D.Phase=EarlyExit?TEXT("wave"):TEXT("over");
+    D.Result=EarlyExit?NAME_None:LostGear?FName(TEXT("fell")):CashOut?FName(TEXT("rang_out")):FName(TEXT("dawn"));
+    D.Online=Many || EarlyExit;
+    D.Watch=EarlyExit || Scenario==TEXT("ten")?10:Scenario==TEXT("eleven")?11:Earlier?9:LostGear?8:CashOut?5:12;
+    D.NightId=TEXT("DawnReview"); D.LocalId=D.Host=1;
+    // A fresh skip with an attack binding is valid after 1.5 s. Early
+    // leavers and failures always retain the ordinary summary.
+    D.DawnSeconds=EarlyExit || LostGear || CashOut?-1.f:Settled || Earlier?5.f:1.8f;
     auto& Me=D.Bodies.AddDefaulted_GetRef();
     Me.Kind=Player.Hero; Me.Id=1; Me.Name=Player.Name;
-    Me.Hp=Me.MaxHp=110; Me.RungOut=Earlier;
-    Me.RungWatch=Earlier?9:0; Me.RungDawn=Earlier;
+    Me.MaxHp=110; Me.Hp=LostGear?0:110; Me.Out=LostGear;
+    Me.RungOut=Earlier || EarlyExit || CashOut;
+    Me.RungWatch=EarlyExit?9:(Me.RungOut || LostGear)?D.Watch:0;
+    Me.RungDawn=Earlier || EarlyExit;
     auto& Receipt=Copy.Last;
     Receipt={};
-    Receipt.Id=TEXT("DawnReview_1"); Receipt.Watch=D.Watch;
-    Receipt.Banked=Many?106425:872; Receipt.XP=Many?19430:260;
-    Receipt.Outcome=TEXT("dawn");
+    Receipt.Id=TEXT("DawnReview_1"); Receipt.Watch=EarlyExit?9:D.Watch;
+    Receipt.Banked=LostGear?0:Many?106425:872; Receipt.XP=Many?19430:260;
+    Receipt.Outcome=LostGear?TEXT("fell"):CashOut?TEXT("rang_out"):TEXT("dawn");
     Receipt.PreviousLevel=Many?13:7;
-    if (Many)
-        Receipt.Drops={TEXT("hands3"),TEXT("weapon3"),TEXT("charm2"),TEXT("feet3"),
+    if (LostGear)
+    {
+        Receipt.Lost=1487; Receipt.Killer=TEXT("cinder_archer"); Receipt.Purse=TEXT("hands3");
+        Receipt.Drops={TEXT("body3"),TEXT("hands3"),TEXT("weapon3"),TEXT("hands3"),TEXT("head3"),TEXT("feet3"),TEXT("weapon3")};
+    }
+    else if (Many || CashOut || EarlyExit)
+        Receipt.Drops={TEXT("hands3"),TEXT("weapon3"),TEXT("charm3"),TEXT("feet3"),
             TEXT("body1"),TEXT("head3"),TEXT("hands3")};
+    else if (Earlier) Receipt.Drops={TEXT("weapon3"),TEXT("head3"),TEXT("hands3")};
     else if (!Settled) Receipt.Drops={TEXT("body3")};
+    if (EarlyExit)
+    {
+        auto& Ally=D.Bodies.AddDefaulted_GetRef();
+        Ally.Id=2; Ally.Kind=TEXT("melodos"); Ally.Name=TEXT("Irene"); Ally.Hp=Ally.MaxHp=120;
+    }
     bPad=Many; bMouse=Mouse;
-    Go(TEXT("result"),TEXT("return"));
-    return true;
+    Go(TEXT("result"),EarlyExit?TEXT("watch"):TEXT("return"));
+    return DawnShot()==(D.DawnSeconds>=0) && CanWatch()==EarlyExit;
 }
 
 bool FVigilMenus::SampleRewards(const FString& Scenario)
@@ -3972,7 +4038,8 @@ bool FVigilMenus::SampleRewards(const FString& Scenario)
     Review->RewardFrame=MakeShared<FVigilFrame>();
     auto& D=*Review->RewardFrame;
     const bool NewTerms=Scenario==TEXT("new_terms");
-    const bool Terms=Scenario==TEXT("burdens") || Scenario==TEXT("company") || Scenario==TEXT("tithe") || NewTerms;
+    const bool Premium=Scenario==TEXT("premium");
+    const bool Terms=Scenario==TEXT("burdens") || Scenario==TEXT("company") || Scenario==TEXT("tithe") || NewTerms || Premium;
     const bool Complete=Scenario==TEXT("full");
     const bool Paused=Scenario==TEXT("pause") || Complete;
     const bool Personal=Scenario.StartsWith(TEXT("seal_"));
@@ -3980,7 +4047,7 @@ bool FVigilMenus::SampleRewards(const FString& Scenario)
     D.Phase=Paused?TEXT("wave"):Terms?TEXT("choice"):TEXT("boon");
     D.Online=Scenario==TEXT("company") || Scenario==TEXT("chord") || Scenario==TEXT("seal_toxotes") || NewTerms || Complete;
     D.Paused=Paused;
-    D.Watch=Personal?3:NewTerms?6:Complete?AllBoons+1:Paused?16:D.Online?9:Scenario==TEXT("tithe")?11:Scenario==TEXT("water")?1:4;
+    D.Watch=Personal || Premium?3:NewTerms?6:Complete?AllBoons+1:Paused?16:D.Online?9:Scenario==TEXT("tithe")?11:Scenario==TEXT("water")?1:4;
     D.State=Scenario==TEXT("revised")?TEXT("burning"):TEXT("gilded");
     D.Difficulty=TEXT("lamplight");
     D.Until=D.Online?(Terms?35:20)*Vigil::Rate:0;
@@ -4038,6 +4105,11 @@ bool FVigilMenus::SampleRewards(const FString& Scenario)
             TEXT("gold_answer"),TEXT("last_leaf"),TEXT("toll"),TEXT("lit_edge")};
         Me.Offers={TEXT("clear_pane"),TEXT("undertow"),TEXT("gilders_hand")};
     }
+    else if (Premium)
+    {
+        D.Oaths={TEXT("dry_throat"),TEXT("oil_on_water")};
+        D.OathOffers={TEXT("heavy_hands"),TEXT("full_benches"),TEXT("two_captains")};
+    }
     else if (Scenario==TEXT("burdens")) D.OathOffers={TEXT("short_wick"),TEXT("stone_nerves"),TEXT("shallow_cup")};
     else if (Scenario==TEXT("company")) D.OathOffers={TEXT("twin_hounds"),TEXT("long_draw"),TEXT("quickening")};
     else if (Scenario==TEXT("tithe")) D.OathOffers={TEXT("lamp_tithe"),TEXT("second_breath"),TEXT("heavy_hands")};
@@ -4060,7 +4132,18 @@ bool FVigilMenus::SampleRewards(const FString& Scenario)
     for (FName Id:D.Oaths) if (const FOffer* O=FindOffer(Id)) Haul+=O->Bonus*.01f;
     D.RewardNow=Haul*(D.Watch%3==0?1.2f:1.f);
     D.RewardNext=Haul+.15f;
-    Me.Tesserae=FMath::RoundToInt(1453*D.RewardNow);
+    Me.BaseLoot=Premium?200:1453;
+    Me.Tesserae=FMath::RoundToInt(Me.BaseLoot*D.RewardNow);
+    if (Premium)
+    {
+        constexpr int32 Expected[]={430,440,450};
+        if (Me.Tesserae!=444 || D.OathOffers.Num()!=3) return false;
+        for (int32 I=0;I<3;++I)
+        {
+            const auto* O=FindOffer(D.OathOffers[I]);
+            if (!O || After(D,Me,*O)!=Expected[I]) return false;
+        }
+    }
     const TCHAR* Names[]={TEXT("Irene of Blachernae"),TEXT("Niketas the Younger"),TEXT("Ragna")};
     for (int32 I=1;I<D.Bodies.Num();++I)
     {
@@ -4121,9 +4204,9 @@ void FVigilMenus::Offers()
         }
         else
         {
-            Banner(TEXT("Choose a boon"),168,58);
-            Label(D.Oaths.Contains(TEXT("narrow_choice"))?TEXT("Narrow Choice offers two boons. Collect three of one material to awaken its chord."):
-                TEXT("A boon lasts for the night. Collect three of one material to awaken its chord."),960,232,24,Paper,Read,Mid,1410);
+            Banner(TEXT("Choose a blessing"),168,58);
+            Label(D.Oaths.Contains(TEXT("narrow_choice"))?TEXT("Narrow Choice offers two blessings. Collect three of one material to awaken its chord."):
+                TEXT("A blessing lasts for the night. Collect three of one material to awaken its chord."),960,232,24,Paper,Read,Mid,1410);
         }
     }
     else
@@ -4134,9 +4217,9 @@ void FVigilMenus::Offers()
         if (Active) Highlight(Ring,true);
         Caps(TEXT("1    The semantron"),Ring.CX(),488,366,Mid);
         Badge(TEXT("i_ring"),Ring.CX(),577,59);
-        Label(D.Watch>=9?TEXT("Dawn"):TEXT("Ring out"),Ring.CX(),688,48,Paper,Name,Mid,350);
+        Label(D.Watch>=9?TEXT("Ring out at dawn"):TEXT("Ring out"),Ring.CX(),688,48,Paper,Name,Mid,350);
         Money(Me->Tesserae,Ring.CX(),760,38,Mid);
-        Paragraph(D.Watch%3==0?TEXT("Bank everything, including the 20% boss bonus."):TEXT("Keep your haul and return to the narthex."),
+        Paragraph(D.Watch%3==0?TEXT("Includes the 20% boss bonus. You give it up if you stay."):TEXT("Keep your haul and return to the narthex."),
             {Ring.X+37,803,362,80},22,Parchment,Mid);
     }
     const int32 Count=FMath::Min(3,List.Num());
@@ -4147,51 +4230,59 @@ void FVigilMenus::Offers()
     {
         // Keep this heading below the full lamp, including its bronze foot.
         // The two choices now share a top and a bottom edge.
-        const Box Band{Start,431,(Middle-Start)*2,51};
-        Fill(Band,Ink(0x100B08,.88f));
-        const FString Heading=D.Watch>=9?TEXT("Stay past dawn"):TEXT("Light another lamp");
-        const float Inner=(Band.W-Width(Heading,34,Name))*.5f-53;
-        if (Inner>69)
-        {
-            Rule(Band.X+23,Band.CY(),Inner,.81f);
-            Rule(Band.R()-23-Inner,Band.CY(),Inner,.81f);
-        }
-        Label(Heading,Middle,Band.CY(),34,Lit,Name,Mid,Band.W-43);
+        // Keep the forecast and risk together even when only a single oath
+        // remains. The lower strip stays free for the purse and vote clock.
+        const Box Band{601,431,1224,70};
+        Fill(Band,Ink(0x100B08,.91f));
+        const Color Risk=Account().Settings.bColourBlind?Gold:Rose;
+        Label(D.Watch>=9?TEXT("Stay past dawn"):TEXT("Light another lamp"),795,Band.CY(),32,Lit,Name,Mid,350);
+        Line(989,Band.Y+13,989,Band.B()-13,Alpha(Bronze,.81f),1);
+        Label(TEXT("Your haul after Watch ")+Roman(D.Watch+1)+TEXT(", before new finds"),
+            1411,450,22,Paper,Read,Mid,766);
+        Label(TEXT("Fall and lose ")+Number(Me->Tesserae)+TEXT(" tesserae."),1411,481,21,Risk,Strong,Mid,766);
     }
     for (int32 I=0;I<Count;++I)
     {
         const FName Id=List[I];
         const FOffer* O=FindOffer(Id);
-        const Box R{Start+I*(W+Gap),Boon?286.f:493.f,W,Boon?632.f:425.f};
+        const Box R{Start+I*(W+Gap),Boon?286.f:510.f,W,Boon?632.f:408.f};
         const bool Voted=Boon ? Picked==Id : Me->Vote==Id;
         const FString Command=FString(Boon?TEXT("boon "):TEXT("oath "))+Id.ToString();
         const bool Active=Hit(Command,R,!Boon || Picked.IsNone());
         Panel(R,Boon?TEXT("f_boon"):TEXT("f_oath"),Ink(Boon?0x0F1A1B:0x211313),.97f,27);
         if (Active) Highlight(R,true);
-        const float Top=R.Y+(Boon?47:39);
+        const float Top=R.Y+(Boon?47:33);
         const bool Personal=Boon && Id==Signature;
         const FString Identity=Number(I+(Boon?1:2))+TEXT("    ")+(O?FString(O->Group):FString(TEXT("Vigil")));
         if (Personal) Caps(Identity+TEXT("    ·    Signature"),R.CX(),Top,W-102,Mid,Lit,17,1.6f);
         else Caps(Identity,R.CX(),Top,W-70,Mid);
-        Badge(TEXT("m_")+Id.ToString(),R.CX(),R.Y+(Boon?172:118),Boon?89:54);
+        Badge(TEXT("m_")+Id.ToString(),R.CX(),R.Y+(Boon?172:105),Boon?89:49);
         if (Personal) Badge(Seal(Me->Kind),R.CX()+68,R.Y+233,26);
-        Label(O?FString(O->Title):Human(Id),R.CX(),R.Y+(Boon?310:204),36,Paper,Name,Mid,W-52);
-        Paragraph(O?FString(OfferEffect(*O,D.Original)):FString(),{R.X+30,R.Y+(Boon?349.f:230.f),W-60,Boon?100.f:67.f},22,Parchment,Mid);
+        Label(O?FString(O->Title):Human(Id),R.CX(),R.Y+(Boon?310:181),Boon?36:34,Paper,Name,Mid,W-52);
+        Paragraph(O?FString(OfferEffect(*O,D.Original)):FString(),{R.X+30,R.Y+(Boon?349.f:208.f),W-60,Boon?100.f:65.f},22,Parchment,Mid);
         if (Boon && O)
         {
             const FString Group=O->Group;
             const int32 Owned=FMath::Clamp(InChord(*Me,Group)+(Me->Boons.Contains(Id)?0:1),1,ChordSize);
             Rule(R.X+44,R.Y+470,W-88,.71f);
             const FChordText& Chord=ChordFor(Group);
-            Caps(FString(Chord.Title)+TEXT("    ")+Number(Owned)+TEXT(" / 3"),R.CX(),R.Y+507,W-74,Mid,Owned==ChordSize?Lit:Gold,16);
+            const FString CountText=Me->Boons.Contains(Id)?TEXT("   ·   "):TEXT("   ·   With this, ");
+            Caps(FString(Chord.Title)+CountText+Number(Owned)+TEXT(" / 3"),R.CX(),R.Y+507,W-61,Mid,Owned==ChordSize?Lit:Gold,16,1.1f);
             for (int32 J=0;J<ChordSize;++J) Gem(R.CX()+(J-1)*22,R.Y+536,7,J<Owned?Gold:Bronze);
             Paragraph(ChordEffect(Chord,D.State,D.Original),{R.X+35,R.Y+551,W-70,57},19,Parchment,Mid);
         }
         else if (O)
         {
-            Rule(R.X+45,R.Y+307,W-90,.74f);
-            Money(After(D,*Me,*O),R.CX(),R.Y+345,31,Mid);
-            Caps(FString::Printf(TEXT("Watch %d    ·    +%d%% loot"),D.Watch+1,O->Bonus),R.CX(),R.Y+389,W-65,Mid,Leaf,16,1.1f);
+            const int32 Total=After(D,*Me,*O);
+            const int32 ChangeInHaul=Total-Me->Tesserae;
+            const bool Contrast=Account().Settings.bColourBlind;
+            const Color DeltaInk=ChangeInHaul<0?(Contrast?Gold:Rose):ChangeInHaul>0?(Contrast?Lapis:Jade):Parchment;
+            Rule(R.X+45,R.Y+283,W-90,.74f);
+            Money(Total,R.CX(),R.Y+311,29,Mid);
+            const FString Delta=ChangeInHaul==0?FString(TEXT("No change")):
+                FString::Printf(TEXT("%+d tesserae"),ChangeInHaul);
+            Label(Delta,R.CX(),R.Y+346,21,DeltaInk,Strong,Mid,W-60);
+            Caps(FString::Printf(TEXT("Oath bonus +%d%%"),O->Bonus),R.CX(),R.Y+378,W-65,Mid,Leaf,16,1.1f);
         }
         if (Voted) { Badge(TEXT("i_check"),R.R()-43,Top,17); }
     }
@@ -4210,7 +4301,7 @@ void FVigilMenus::Offers()
     if (Boon)
     {
         const TCHAR* Hint=!Picked.IsNone() || List.IsEmpty()?TEXT("Blessings last for this night."):
-            List.Contains(Signature)?TEXT("The seal marks your signature boon."):TEXT("Choose one blessing.");
+            List.Contains(Signature)?TEXT("The seal marks your signature blessing."):TEXT("Choose one blessing.");
         Label(Hint,98,1019,22,Parchment,Read,Left,490);
     }
     else if (Me->Drops.Num())
@@ -4228,6 +4319,7 @@ void FVigilMenus::Offers()
         }
     }
     if (D.Until>0) Label(Deadline(*Me),947,1019,21,Leaf,Read,Mid,673);
+    else if (!Boon && !Me->Purse.IsNone()) Label(TEXT("Your purse protects one item if you fall."),947,1019,21,Leaf,Read,Mid,673);
     Label(D.Online && Boon && (!Picked.IsNone() || List.IsEmpty())?FString(TEXT("Waiting for your party…")):Prompt(TEXT("Arrows   Browse     Enter   Select"),TEXT("D-pad   Browse     A   Select")),
         1826,1019,21,Leaf,Strong,Right,540);
 }
@@ -4286,108 +4378,77 @@ void FVigilMenus::Results()
     const int32 Pages=FMath::Max(1,(Loot.Num()+2)/3);
     Index=FMath::Clamp(Index,0,Pages-1);
     const int32 N=FMath::Min(3,Loot.Num()-Index*3);
-    if (Tableau && Dawn && !WatchOn)
-    {
-        // The entire crew, final arch and first light stay visible to the
-        // left. Do not put a full-screen scrim over the sunrise.
-        const Box Card{1100,90,760,900};
-        const float L=Card.X+66,W=Card.W-132,MidX=Card.CX();
-        Panel(Card,TEXT("f_boon"),Ink(0x120E0E),.96f,30);
-        Caps(FString(D.Original?TEXT("Original   ·   Watch "):TEXT("Watch "))+Roman(Watch)+TEXT("    ·    ")+Fighter().Name,MidX,154,W,Mid,Leaf,18,2.1f);
-        Label(TEXT("Dawn"),MidX,234,82,Paper,Name,Mid,W);
-        Rule(L,293,W,.85f);
-        Money(Reward,MidX-20,351,48,Right,Lit);
-        Caps(TEXT("Banked"),MidX+16,352,266,Left,Gold,19);
-        Label(TEXT("Level ")+Progress,L,427,24,Leaf,Strong,Left,178);
-        if (Earned)
-        {
-            Badge(TEXT("i_mosaic"),L+202,427,17);
-            Label(TEXT("+")+Number(Earned)+(Earned==1?TEXT(" mosaic tile"):TEXT(" mosaic tiles")),
-                L+226,427,22,Jade,Strong,Left,211);
-        }
-        Label(TEXT("+")+Number(Experience)+TEXT(" XP"),L+W,427,24,Leaf,Strong,Right,172);
-        Bar({L,458,W,11},Fraction,Gold);
-        if (N>0)
-        {
-            Caps(TEXT("Recovered gear"),MidX,512,W,Mid,Leaf,17);
-            const Color Tints[]={Parchment,Lapis,Gold,Ink(0xE7ABD0)};
-            for (int32 I=0;I<N;++I)
-            {
-                const float Y=574+77.f*I+((3-N)*38.5f);
-                const FName Id=Loot[Index*3+I];
-                if (const FVigilItem* Item=Account().Definition(Id))
-                {
-                    ItemSocket(*Item,{L,Y-31,62,62});
-                    Label(Item->Name,L+85,Y,28,Paper,Name,Left,386);
-                    Caps(Item->Grade,L+W,Y,133,Right,Tints[FMath::Clamp(Item->Tier-1,0,3)],16,1.9f);
-                }
-                else Label(Human(Id),MidX,Y,25,Paper,Read,Mid,W);
-            }
-        }
-        else
-        {
-            Badge(TEXT("i_lamp"),MidX,589,57);
-            Label(TEXT("No gear recovered"),MidX,689,28,Parchment,Quote,Mid,W);
-        }
-        if (Pages>1)
-        {
-            if ((Index==0 && Focus==TEXT("prev")) || (Index==Pages-1 && Focus==TEXT("next")))
-                Focus=Index==0?TEXT("next"):TEXT("prev");
-            Button(TEXT("prev"),TEXT("‹"),{L,782,78,53},DefaultButton,Index>0);
-            Button(TEXT("next"),TEXT("›"),{L+W-78,782,78,53},DefaultButton,Index+1<Pages);
-            Caps(Number(Index+1)+TEXT("    /    ")+Number(Pages),MidX,809,296,Mid);
-        }
-        else Rule(L,806,W,.75f);
-        Button(TEXT("return"),TEXT("Return to the narthex"),{L,863,W,75},Primary,true,29);
-        return;
-    }
-    Fade(.66f);
-    Panel({462,122,996,838});
-    Caps(FString(D.Original?TEXT("Original   ·   Watch "):TEXT("Watch "))+Roman(Watch)+TEXT("    ·    ")+Fighter().Name,960,204,800,Mid);
-    Label(Fell?TEXT("You fell"):Dawn?TEXT("Dawn"):TEXT("The bell sounds"),960,291,74,Paper,Name,Mid,832);
-    if (Fell && !Killer.IsNone()) Label(TEXT("Felled by ")+Human(Killer),960,363,25,Parchment,Quote,Mid,756);
-    Rule(586,398,744);
-    Money(Reward,935,465,49,Right,Fell?Rose:Lit);
-    Caps(Fell?TEXT("Lost"):TEXT("Banked"),977,467,330,Left,Fell?Rose:Gold,20);
-    Label(TEXT("Level ")+Progress,601,545,26,Leaf,Strong,Left,213);
-    if (Earned)
-    {
-        Badge(TEXT("i_mosaic"),850,545,18);
-        Label(TEXT("+")+Number(Earned)+(Earned==1?TEXT(" mosaic tile"):TEXT(" mosaic tiles")),880,545,24,Jade,Strong,Left,227);
-    }
-    Label(TEXT("+")+Number(Experience)+TEXT(" XP"),1320,545,26,Leaf,Strong,Right,185);
-    Bar({604,582,715,12},Fraction,Gold);
     const FName Purse=Recorded?R.Purse:Me?Me->Purse:NAME_None;
-    // An item can drop repeatedly. Move exactly one protected copy first.
+    // One protected copy comes first. Repeated drops stay separate, even
+    // when the same item appears on both sides of a page break.
     const bool Kept=Fell && !Purse.IsNone() && Loot.RemoveSingle(Purse)>0;
     if (Kept) Loot.Insert(Purse,0);
     const int32 Lost=Fell?Loot.Num()-int32(Kept):0;
-    FString Summary=Loot.IsEmpty()?TEXT("No gear recovered"):TEXT("Recovered gear");
-    if (Fell && !Loot.IsEmpty())
+    const bool Sunrise=Tableau && Dawn && !WatchOn;
+    const Box Card=Sunrise?Box{1100,90,760,900}:Box{432,50,1056,980};
+    const float L=Card.X+(Sunrise?54.f:103.f),MidX=Card.CX(),W=2*(MidX-L);
+    if (Sunrise) Panel(Card,TEXT("f_boon"),Ink(0x120E0E),.96f,30);
+    else { Fade(.66f); Panel(Card); }
+    const FString Identity=FString(D.Original?TEXT("Original   ·   Watch "):TEXT("Watch "))+Roman(Watch)+TEXT("    ·    ")+Fighter().Name;
+    Caps(Identity,MidX,Sunrise?140:107,W,Mid,Leaf,18,2.1f);
+    const bool ShowKiller=Fell && !Killer.IsNone();
+    Label(Fell?TEXT("You fell"):Dawn?TEXT("Dawn"):TEXT("The bell sounds"),
+        MidX,Sunrise?199:ShowKiller?172:184,Sunrise?64:68,Paper,Name,Mid,W);
+    if (ShowKiller) Label(TEXT("Felled by ")+Human(Killer),MidX,234,24,Parchment,Quote,Mid,W);
+    Rule(L,Sunrise?245:267,W,.85f);
+    const float BankY=Sunrise?288.f:309.f,LevelY=Sunrise?343.f:362.f;
+    Money(Reward,MidX-18,BankY,41,Right,Fell?Rose:Lit);
+    Caps(Fell?TEXT("Lost"):TEXT("Banked"),MidX+18,BankY,249,Left,Fell?Rose:Gold,19);
+    Label(TEXT("Level ")+Progress,L,LevelY,23,Leaf,Strong,Left,187);
+    if (Earned)
     {
-        Summary=Kept?TEXT("One kept in your purse"):TEXT("No gear recovered");
-        if (Lost) Summary+=TEXT("   ·   ")+Number(Lost)+TEXT(" lost");
+        Badge(TEXT("i_mosaic"),MidX-104,LevelY,16);
+        Label(TEXT("+")+Number(Earned)+(Earned==1?TEXT(" mosaic tile"):TEXT(" mosaic tiles")),
+            MidX-80,LevelY,21,Jade,Strong,Left,202);
     }
-    if (Pages>1) Summary+=TEXT("    ·    ")+Number(Index+1)+TEXT(" / ")+Number(Pages);
-    Caps(Summary,960,639,788,Mid);
-    for (int32 I=0;I<N;++I)
+    Label(TEXT("+")+Number(Experience)+TEXT(" XP"),L+W,LevelY,23,Leaf,Strong,Right,186);
+    Bar({L,LevelY+22,W,9},Fraction,Gold);
+
+    const float HeaderY=Sunrise?412.f:435.f;
+    if (N>0)
     {
-        const float X=960+(I-(N-1)*.5f)*242;
-        const int32 At=Index*3+I;
-        if (const FVigilItem* Entry=Profile.Definition(Loot[At]))
+        FString Summary=Fell?(Kept?TEXT("One kept in your purse"):TEXT("No gear recovered")):TEXT("Recovered gear");
+        if (Lost) Summary+=TEXT("   ·   ")+Number(Lost)+TEXT(" lost");
+        if (Pages>1)
         {
-            const bool Protected=Kept && At==0;
-            ItemSocket(*Entry,{X-43,668,86,86});
-            Label(Entry->Name,X,775,21,Paper,Read,Mid,221);
-            if (Fell) Caps(Protected?TEXT("Kept"):TEXT("Lost"),X,805,221,Mid,Protected?Jade:Rose,16);
+            Summary+=TEXT("   ·   ")+Number(Index+1)+TEXT(" / ")+Number(Pages);
+            if ((Index==0 && Focus==TEXT("prev")) || (Index==Pages-1 && Focus==TEXT("next")))
+                Focus=Index==0?TEXT("next"):TEXT("prev");
+            Button(TEXT("prev"),TEXT("‹"),{L,HeaderY-24,73,48},DefaultButton,Index>0);
+            Button(TEXT("next"),TEXT("›"),{L+W-73,HeaderY-24,73,48},DefaultButton,Index+1<Pages);
+        }
+        Caps(Summary,MidX,HeaderY,Pages>1?W-169:W,Mid,Leaf,17,1.6f);
+        // Use the Armoury renderer for all slots and ranks, including its
+        // dedicated line for traits that would run into the stat deltas.
+        constexpr float RowHeight=128.f;
+        for (int32 I=0;I<N;++I)
+        {
+            const int32 At=Index*3+I;
+            const float Y=HeaderY+34+(I+(3-N)*.5f)*RowHeight;
+            const Box Row{L,Y,W-(Fell?111.f:0.f),RowHeight};
+            if (const FVigilItem* Entry=Account().Definition(Loot[At])) Item(*Entry,nullptr,Row);
+            else Label(Human(Loot[At]),Row.CX(),Row.CY(),25,Paper,Read,Mid,Row.W);
+            if (Fell)
+            {
+                const bool Protected=Kept && At==0;
+                Caps(Protected?TEXT("Kept"):TEXT("Lost"),L+W-44,Row.CY(),85,Mid,Protected?Jade:Rose,16);
+            }
         }
     }
-    if (Pages>1)
+    else
     {
-        Button(TEXT("prev"),TEXT("‹"),{520,700,61,65},DefaultButton,Index>0);
-        Button(TEXT("next"),TEXT("›"),{1339,700,61,65},DefaultButton,Index+1<Pages);
+        Badge(TEXT("i_lamp"),MidX,HeaderY+155,61);
+        Label(TEXT("No gear recovered"),MidX,HeaderY+263,28,Parchment,Quote,Mid,W);
     }
-    if (WatchOn) Button(TEXT("watch"),TEXT("Watch on"),{595,837,282,75},Primary);
-    Button(TEXT("return"),TEXT("Return to the narthex"),{WatchOn?894.f:711.f,837,WatchOn?445.f:498.f,75},WatchOn?DefaultButton:Primary,true,28);
+    const float ReturnY=Sunrise?858.f:888.f;
+    if (WatchOn) Button(TEXT("watch"),TEXT("Watch on"),{L,ReturnY,293,76},Primary);
+    const float Offset=WatchOn?313.f:0.f;
+    Button(TEXT("return"),TEXT("Return to the narthex"),{L+Offset,ReturnY,W-Offset,76},
+        WatchOn?DefaultButton:Primary,true,29);
 }
 

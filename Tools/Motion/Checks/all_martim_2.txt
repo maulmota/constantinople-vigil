@@ -1,0 +1,21 @@
+sweep_3 | flex_l 67@470, side_l -49@251, MISS_l 1.0cm@283 | slide 0.10..0.53 | hip 0.80..0.89 floor 0.020
+shield_rush | flex_r -75@233, side_r 37@75, flex_l 75@50, side_l -41@33 | slide 0.02..0.10 | hip 0.70..0.91 floor 0.019
+flask | flex_r 63@800, side_r 44@883 | slide -0.34..0.10 | hip 0.89..0.91 floor 0.020
+heavy_close | flex_l 63@783, MISS_l 1.1cm@829 | slide -0.68..0.10 | hip 0.76..0.88 floor 0.020
+guard | arms ok |  | hip 0.85..0.85 floor 0.020
+walk_r | arms ok |  | hip 0.87..0.93 floor -0.004
+walk_br | arms ok |  | hip 0.85..0.87 floor 0.008
+run_r | arms ok |  | hip 0.83..0.89 floor 0.019
+run_br | arms ok |  | hip 0.82..0.88 floor 0.018
+start_b | arms ok |  | hip 0.69..0.89 floor 0.020
+stop_r | arms ok |  | hip 0.83..0.88 floor 0.020
+turn_r | arms ok |  | hip 0.86..0.89 floor 0.020
+hit_light_r | flex_l 67@133 |  | hip 0.80..0.89 floor 0.020
+hit_heavy_r | flex_l 59@183 |  | hip 0.67..0.89 floor 0.020
+death_left | flex_r -82@967, side_r 35@983, flex_l -137@567, side_l 31@900, twist_l 107@383, MISS_l 6.3cm@533 |  | hip 0.02..0.89 floor 0.001
+rise | side_r 36@0, flex_l -158@133, twist_l 97@200, MISS_l 9.5cm@133 |  | hip 0.08..0.88 floor 0.012
+guard_hit_l | arms ok |  | hip 0.81..0.85 floor 0.020
+perfect_guard | arms ok |  | hip 0.83..0.86 floor 0.020
+dodge_b | arms ok |  | hip 0.54..0.89 floor 0.020
+walk | arms ok |  | hip 0.84..0.92 floor -0.006
+strafe_r | arms ok |  | hip 0.83..0.89 floor 0.019

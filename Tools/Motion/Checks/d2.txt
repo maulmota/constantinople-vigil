@@ -1,0 +1,4 @@
+death_back | flex_r -83@950, side_r 40@967, flex_l -139@983, side_l 41@900 |  | hip 0.09..0.89 floor 0.020
+get_up | flex_r 59@917, twist_r 100@33, MISS_r 6.7cm@917, flex_l -136@267, side_l 37@233, twist_l 103@0, MISS_l 4.8cm@583 |  | hip 0.15..0.88 floor 0.020
+rise | flex_r -70@0, side_r 32@0, flex_l -155@0, side_l 33@133, MISS_l 2.3cm@100 |  | hip 0.08..0.88 floor 0.012
+Checks\d2.jpg (2640, 1800)

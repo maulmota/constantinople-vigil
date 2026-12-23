@@ -95,6 +95,13 @@ for(const rec of proof.records) {
     assert(+pose.samples>0 && +pose.grip<.1 && +pose.mark<.1 && +pose.ankle<10,id+' impact pose or held socket deviation')
     rec.native.impact={samples:+pose.samples,contacts:+pose.contacts,gripMm:+pose.grip,markMm:+pose.mark,ankleMm:+pose.ankle}
   }
+  if(rec.loadouts){
+    const test=last('VIGIL_REST_CHECK '+id+' ')
+    assert(+test.samples===453 && +test.pair<.1 && +test.ankle<.1 && +test.wrist<78 &&
+      +test.floor>0 && +test.facing>.96,id+' Dawn grip, gaze, ankle or weapon height')
+    rec.native.rest={samples:+test.samples,gripMm:+test.pair,ankleMm:+test.ankle,
+      wristDegrees:+test.wrist,floorCm:+test.floor,facing:+test.facing}
+  }
   if(id==='martim'){
     const test=last('VIGIL_SPEAR_CHECK ')
     assert(+test.samples===100 && +test.marker<.5 && +test.radial<.25 && +test.tiers<.1 && +test.close<100,'spear grip and combat arcs')

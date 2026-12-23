@@ -90,6 +90,12 @@ The import prints `VIGIL_FX_IMPORT_OK` after saving all three.
   the lance muzzle and follows the shot path. The standard follows its
   live bearer at 4 m radius, including the last correction after crowd
   separation. The planted version covers 5 m.
+* During the final blow, the presentation copy advances for 0.6 s after
+  an ordinary watch or 1.4 s after a boss. Clear all threats, retain the
+  final weapon trail and collect the visible tesserae at the moving left
+  hand. The visual pickup never writes currency. Give practice runs the
+  same impact without money. Floor contacts follow the falling joints
+  and fade with breakup between death ticks 51 and 81.
 * At dawn, the view copy carries a local presentation time from 0 to 5 s.
   Clear the combat mesh, old flares and particle history at the cut. Keep
   shadows attached to the posed crew. A skipped scene must give the same
@@ -103,8 +109,17 @@ river, settled debris on receding water, Drowned entrances, Empress decoys
 and stone eruptions, local party markers, jet impacts, the flame fold,
 Bellfounder strikes and interruption, practice target materials, immutable
 packet reuse, valid vertices, UVs and indices, every shot family, simultaneous
-fields and cleanup after the encounter. No graphics device is needed for these
-CPU checks.
+fields and cleanup after the encounter. The final blow test repeats the
+opening snapshot, injects stale hazards and skips frames during delivery.
+It checks both cut lengths, practice, contact fade and moving targets. No
+graphics device is needed for these CPU checks.
+
+For a 60 Hz capture, start at the actual death tick. In Gilded or Burning,
+inspect the Bellfounder's mallet at +33, the Empress's right hand at +50
+and the Sounder's oars at +56. In Drowned with the mirror at 22 cm, the
+corresponding contact ticks are +29, +41 and +37. Use the closest visible
+pose if the presentation rate differs. Check the hand before the cut at
++32 after an ordinary fight or +72 after a boss.
 
 Pass `-VigilFXStats` to a rendered run to log peak vertices in each layer,
 peak particles and dropped patches every five seconds. This option also
@@ -290,3 +305,15 @@ progress, sound events and timing.
 | keeper_carry | 12, 48 | Flame clear of the weapon, quiet return marker |
 | keeper_marker | 12, 48 | One smoking lamp behind the fighter on the left, visible HUD |
 | keeper_drop | 18, 24, 48 | Transfer from shoulder to ground without a duplicate flame |
+
+## Burning party readability
+
+Use the four-hero Keeper replay at ticks 1881 and 3398 in Development. The first view crosses Martim and Ragna during the snuff. The second includes a heavy blow and sustained fire. Keep the same replay, camera and tick in all three captures.
+
+| Command-line option | Expected result |
+| --- | --- |
+| Default | Fire settles near the legs of clustered heroes. A soft key catches the far shoulders. |
+| `-VigilNoCoolRim` | Same fire and selected action lights. No shoulder light. |
+| `-VigilLegacyMelee` | Original flame heights and full action-light budget. |
+
+Check the colour of the floor, arm clearance, red warning edge, and the ally's face when standing directly behind the player. In solo combat or another nave the options should make no difference. These two switches are absent in Shipping.

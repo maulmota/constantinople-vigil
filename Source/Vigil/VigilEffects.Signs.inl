@@ -441,7 +441,7 @@ namespace VigilFX
                 const float Clear = FMath::Min(ClearView(From, 23, true), ClearView(From + D * (H * .41f), 23, true));
                 float See = .08f + .92f * Clear;
                 if (WarningAt(From, 24)) See *= .15f;
-                const float Lift = H * (.79f + .38f * Sin(I * 4.7f)) * (.61f + .39f * See) * ForegroundFire(From);
+                const float Lift = FireHeight(From, H * (.79f + .38f * Sin(I * 4.7f)) * (.61f + .39f * See), KFactor);
                 Flame(From, H * .6f, Lift, I * 1.3f, See * .86f, 2.52f, D * (H * .43f), .73f, From.Z < Floor + 6);
             }
             break;

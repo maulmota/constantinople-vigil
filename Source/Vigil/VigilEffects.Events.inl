@@ -62,11 +62,14 @@ namespace VigilFX
         }
         if (Execution)
         {
-            Cue(ESign::Corona, P, F, Gold, 165, .68f);
+            // The final execution has its own moment before the result.
+            // Leave the weapon and the start of the collapse unobscured.
+            const bool Closing = Frame.VictorySeconds >= 0.f;
+            Cue(ESign::Corona, P, F, Gold, Closing ? 79 : 165, Closing ? .26f : .68f);
             if (!Wood)
             {
-                Spray(P, F * .33, TEXT("gold"), 1.3f, 83);
-                Spray(P, F * .42, TEXT("glass"), .93f, 82);
+                Spray(P, F * .33, TEXT("gold"), Closing ? .71f : 1.3f, 83);
+                Spray(P, F * .42, TEXT("glass"), Closing ? .53f : .93f, 82);
             }
         }
         if (E.Move == TEXT("harvest"))
@@ -179,12 +182,13 @@ namespace VigilFX
             const float Height = Source ? Source->Height * 100 : 183;
             const V Body = P + Up * (Height * .49f);
             const FName Material = E.Material.IsNone() ? Matter(Kind) : E.Material;
-            Spray(Body, F * .37f, Material, 1.34f, Height);
+            const bool LastBlow = Frame.VictorySeconds >= 0.f;
+            Spray(Body, F * .37f, Material, LastBlow ? .77f : 1.34f, Height);
             if (Kind == TEXT("gilt_hound")) Spray(Body, F, TEXT("glass"), .7f, Height);
             if (Vigil::Boss(Kind))
             {
-                Cue(S::Corona, Body, F, Pigment(Material), 229, .83f);
-                Flare(Body, Gold, 11.f, .275f, 460);
+                if (!LastBlow) Cue(S::Corona, Body, F, Pigment(Material), 229, .83f);
+                Flare(Body, Gold, LastBlow ? 4.6f : 11.f, LastBlow ? .19f : .275f, 460);
             }
             if (Frame.Practice.IsNone() && !Vigil::Hero(Kind) && Frame.Local() && Frame.Local()->Live())
             {

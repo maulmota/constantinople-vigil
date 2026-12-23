@@ -1,0 +1,3 @@
+thrust_2 | flex_r 58@79, twist_r -113@202 | slide 0.10..0.38 | hip 0.81..0.89 floor 0.020
+sweep_3 | twist_r -114@275, side_l -44@243 | slide 0.10..0.53 | hip 0.80..0.89 floor 0.020
+Checks\a1.jpg (2400, 1800)
