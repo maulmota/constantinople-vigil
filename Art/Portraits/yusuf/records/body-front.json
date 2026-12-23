@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "body-front",
+    "group": "Body",
+    "guide": "Front, balanced low A stance, relaxed separate fingers, level hips and both soles flat.",
+    "references": [
+      "head-front"
+    ],
+    "target": {
+      "azimuth_deg": 0,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-front.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "b1a6d202f137e0ed6905c7715e5dab42191d4ad12871a6797f3568324f99a509",
+  "prompt": "Use this original portrait as the exact identity, build and wardrobe reference for one new full-length photograph. Yusuf, a 56-year-old Egyptian man, an alchemist who maintains the fiery siphons of Constantinople in an alternate 1150. Deep umber brown skin, narrow heavy-lidded dark eyes with pronounced smile creases, high broad cheekbones, broad fleshy nose, thinning cropped curly black hair peppered grey. His trimmed square salt-and-pepper beard is more silver on the sides and black under the chin. Antique brazier goggles with small round smoky green glass, dark patinated brass rims and a thin leather strap pushed high up onto his forehead well above the brows, leaving the eyes and face entirely unobscured. Dark petrol green linen tunic under a scorch-worn brown leather artisan apron, brass loop fasteners, low black boots and a belt of glass vials. Make a highly realistic full-body wardrobe reference, an evenly lit studio photograph on a warm grey seamless backdrop, showing that exact actor from crown through both boot soles. Standing in a relaxed low A-pose, arms 25 degrees clear of the body, fingers relaxed separated, empty hands, no weapons, feet planted a shoulder width apart on one level grey floor, looking straight ahead, head neutral and jaw relaxed. Camera at waist height centered directly in front, long lens, undistorted proportions, high-resolution tall vertical single photograph, small and equal space above and below. Show each garment's real weight and edge seams, natural historical fibers, realistic hands, dignified working posture. No text, no props in hands, no scene dressing, no illustration.",
+  "source": null,
+  "inputs": {
+    "head-front": "b34ad8ed37eac9c2645f7eee529ae7b70a1d37d71d7ef74eaf2b286133a49d71"
+  },
+  "note": "The six corked vials sit on his left. Preserve the dark green shirt, warm brown apron and rolled sleeves."
+}

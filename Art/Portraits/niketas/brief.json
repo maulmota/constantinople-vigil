@@ -1,0 +1,22 @@
+{
+  "name": "Niketas",
+  "description": "Niketas, a 28-year-old Byzantine man, weathered palace swordsman born in Thessaloniki serving in Constantinople in 1150. Long narrow olive face, strongly defined high cheekbones, pronounced straight high nasal bridge, deep brown eyes, wide black brows with a slight downward sweep at the outer edges. Thick short dark brown hair in unruly compact rounded curls pulled up from forehead, one stray lock falling just right of center. Clean-shaven with faint dark stubble. Tiny healed vertical split in the middle of the lower lip. Deep cobalt blue wool tunic with a narrow embroidered gold collar, dark brass lamellar chest plates worn bright at the edges. A narrow belt and brown leather boots.",
+  "style": {
+    "kind": "ultra-realistic",
+    "direction": "Soft studio portrait photographs in natural colour for sculpt and fabric reference. The menu icon uses the first game's painted finish."
+  },
+  "identity": [
+    "Long narrow face with high cheekbones, strong high nose bridge",
+    "Short dark curls, clean-shaven, split lower lip",
+    "Cobalt wool and gilt lamellar scales"
+  ],
+  "generator": "OpenAI built-in image generator",
+  "height_cm": 177,
+  "height_basis": "Design scale selected for the in-game rig. Accessories and hair add height.",
+  "assumptions": [
+    "A fictional fighter in Vigil's interpretation of Constantinople in 1150. The name, personal features, costume details and tools are creative design choices."
+  ],
+  "limitations": [
+    "The neutral body views outline the intended layers. The playable costume has been tailored for the existing combat rig and may differ. The requested camera targets are approximate."
+  ]
+}

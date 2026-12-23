@@ -1,0 +1,243 @@
+{
+  "kontaratos": [
+    {
+      "name": "The Wall",
+      "tiles": [
+        {
+          "id": "frugal_guard",
+          "label": "Guard costs 20% less"
+        },
+        {
+          "id": "return",
+          "label": "Perfect guards restore stamina"
+        },
+        {
+          "id": "shelter",
+          "label": "Cover allies behind you"
+        },
+        {
+          "id": "shockwave",
+          "label": "Perfect guards release gold waves"
+        },
+        {
+          "id": "living_gate",
+          "label": "Living Gate",
+          "text": "After a perfect guard, attack behind unbreakable guard for 3 seconds, once every 8 seconds."
+        }
+      ]
+    },
+    {
+      "name": "The Reaper",
+      "tiles": [
+        {
+          "id": "wide",
+          "label": "Sweeps reach 15% wider"
+        },
+        {
+          "id": "bleed",
+          "label": "Third blows draw blood"
+        },
+        {
+          "id": "wind",
+          "label": "Kills restore stamina"
+        },
+        {
+          "id": "red",
+          "label": "Bleeding foes grant more fervour"
+        },
+        {
+          "id": "long_furrow",
+          "label": "Long Furrow",
+          "text": "Heavy attacks send a blade of light along the floor."
+        }
+      ]
+    },
+    {
+      "name": "The Old Soldier",
+      "tiles": [
+        {
+          "id": "patient",
+          "label": "Full stamina adds 10% damage"
+        },
+        {
+          "id": "steady",
+          "label": "Full charges resist interruption"
+        },
+        {
+          "id": "restore",
+          "label": "Executions heal you"
+        },
+        {
+          "id": "exposed",
+          "label": "Staggered foes take 25% more"
+        },
+        {
+          "id": "clean_blow",
+          "label": "One Clean Blow",
+          "text": "Executions refund charge and can chain to a second foe."
+        }
+      ]
+    }
+  ],
+  "toxotes": [
+    {
+      "name": "The Hunter",
+      "tiles": [
+        {
+          "id": "farsight",
+          "label": "+10% critical chance beyond 10 m"
+        },
+        {
+          "id": "long_mark",
+          "label": "Marks last 4 s longer"
+        },
+        {
+          "id": "keen",
+          "label": "Criticals give more fervour"
+        },
+        {
+          "id": "pass_on",
+          "label": "Killing a marked enemy passes the mark on"
+        },
+        {
+          "id": "heartwood",
+          "label": "Heartwood",
+          "text": "A full draw on a marked enemy strikes twice."
+        }
+      ]
+    },
+    {
+      "name": "The Rider",
+      "tiles": [
+        {
+          "id": "loose_step",
+          "label": "Shooting slows you half as much"
+        },
+        {
+          "id": "light_roll",
+          "label": "Roll Shot costs less"
+        },
+        {
+          "id": "restock",
+          "label": "Dodging restocks",
+          "text": "The next shot is instant."
+        },
+        {
+          "id": "burst_step",
+          "label": "Kills give a burst of speed"
+        },
+        {
+          "id": "parthian",
+          "label": "Parthian Shot",
+          "text": "Arrows loosed while moving away do 30% more and push."
+        }
+      ]
+    },
+    {
+      "name": "The Trapper",
+      "tiles": [
+        {
+          "id": "caltrops",
+          "label": "Shoves drop caltrops that slow"
+        },
+        {
+          "id": "pin",
+          "label": "The third shot pins for a moment"
+        },
+        {
+          "id": "wire",
+          "label": "Full draws leave a wire between two bodies hit"
+        },
+        {
+          "id": "downpour",
+          "label": "Rain slows everything beneath it"
+        },
+        {
+          "id": "glass_net",
+          "label": "Net of Glass",
+          "text": "A full draw that kills bursts into a net that holds nearby enemies."
+        }
+      ]
+    }
+  ],
+  "kandelaptes": [
+    {
+      "name": "The Flame",
+      "tiles": [
+        {
+          "id": "slow_burn",
+          "label": "Burning lasts 30% longer"
+        },
+        {
+          "id": "kindle_all",
+          "label": "Every cast can ignite"
+        },
+        {
+          "id": "scorch",
+          "label": "Burning enemies take 12% more"
+        },
+        {
+          "id": "spread",
+          "label": "Lit oil spreads to a second pool"
+        },
+        {
+          "id": "conflagration",
+          "label": "Conflagration",
+          "text": "A burning enemy that dies lights everyone around it."
+        }
+      ]
+    },
+    {
+      "name": "The Gilder",
+      "tiles": [
+        {
+          "id": "thick_leaf",
+          "label": "Gold Leaf is 30% stronger"
+        },
+        {
+          "id": "warm_leaf",
+          "label": "Leaf heals as it fades"
+        },
+        {
+          "id": "twin_leaf",
+          "label": "Leaf also covers the nearest friend"
+        },
+        {
+          "id": "gild_burst",
+          "label": "Bursts gild"
+        },
+        {
+          "id": "second_skin",
+          "label": "Second Skin",
+          "text": "A fatal blow to a leafed friend leaves them at 1 health, once each Watch."
+        }
+      ]
+    },
+    {
+      "name": "The Glass",
+      "tiles": [
+        {
+          "id": "clear_eye",
+          "label": "The perfect ward window is wider"
+        },
+        {
+          "id": "more_shards",
+          "label": "Three more shards"
+        },
+        {
+          "id": "splinter",
+          "label": "Shards add stagger to the staggered"
+        },
+        {
+          "id": "glassfall",
+          "label": "Great Fire splits into glass on landing"
+        },
+        {
+          "id": "kaleidoscope",
+          "label": "Kaleidoscope",
+          "text": "Shattering the dome refunds fervour for each enemy struck."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+# Existing action | expected page[/focus] | optional capture name
+hold|title|01_title
+visit fighters|fighters|
+focus hero martim|fighters/hero martim|02_martim
+dpad down|fighters/hero toxotes|03_eudokia
+dpad down|fighters/hero kandelaptes|04_thekla
+dpad down|fighters/hero varangian|05_ragna
+focus hero spatharios|fighters/hero spatharios|06_niketas
+focus hero melodos|fighters/hero melodos|07_irene
+focus hero alchemist|fighters/hero alchemist|08_yusuf
+#faces inspect|fighters/inspect|
+#faces focus hero martim|fighters/hero martim|40_face_martim
+#faces focus hero toxotes|fighters/hero toxotes|41_face_eudokia
+#faces focus hero kandelaptes|fighters/hero kandelaptes|42_face_thekla
+#faces focus hero varangian|fighters/hero varangian|43_face_ragna
+#faces focus hero spatharios|fighters/hero spatharios|44_face_niketas
+#faces focus hero melodos|fighters/hero melodos|45_face_irene
+#faces focus hero alchemist|fighters/hero alchemist|46_face_yusuf
+#study focus hero toxotes|fighters/hero toxotes|47_face_eudokia_study
+#study focus hero alchemist|fighters/hero alchemist|48_face_yusuf_study
+#faces inspect|fighters/inspect|
+escape|title/visit fighters|
+visit coop|coop|09_coop
+address|coop|10_address
+cancel|coop/address|
+back|title/visit coop|
+visit settings|settings|11_settings
+section display|settings|12_display
+section audio|settings|13_audio
+section controls|settings|14_controls
+section credits|settings|15_credits
+back|title/visit settings|
+visit narthex|narthex/visit night|16_narthex
+dpad left|narthex/visit practice|
+visit practice|practice/beginpractice|35_practice
+dpad up|practice/difficulty lamplight|
+dpad up|practice/state gilded|
+dpad up|practice/trial practice_post|
+dpad right|practice/trial guard_post|
+trial guard_post|practice/trial guard_post|71_guard_post
+dpad right|practice/trial chain_warden|
+trial chain_warden|practice/trial chain_warden|
+trial bellfounder|practice/trial bellfounder|38_bellfounder
+trial porphyry_empress|practice/trial porphyry_empress|
+dpad right|practice/trial sounder|
+trial sounder|practice/trial sounder|66_sounder
+trial quadriga|practice/trial quadriga|
+dpad right|practice/trial horologist|
+trial horologist|practice/trial horologist|90_horologist
+trial echo|practice/trial echo|
+dpad right|practice/trial keeper|
+trial keeper|practice/trial keeper|130_keeper
+dpad left|practice/trial echo|
+trial echo|practice/trial echo|
+state drowned|practice/state drowned|
+difficulty midnight|practice/difficulty midnight|36_rehearsal
+section guide|practice/finish|37_skills
+escape|practice/section guide|
+trial practice_post|practice/trial practice_post|
+state gilded|practice/state gilded|
+difficulty lamplight|practice/difficulty lamplight|
+escape|narthex/visit practice|
+visit night|night/solo|17_night
+firstboss|night/firstboss|39_watch_three
+dpad down|night/secondboss|
+dpad right|night/secondboss|67_watch_six
+dpad down|night/thirdboss|
+dpad right|night/thirdboss|91_watch_nine
+dpad down|night/lastboss|
+dpad right|night/lastboss|131_watch_twelve
+dpad down|night/host|
+dpad up|night/lastboss|
+dpad right|night/lastboss|
+dpad up|night/thirdboss|
+dpad right|night/thirdboss|
+dpad up|night/secondboss|
+dpad right|night/secondboss|
+dpad up|night/firstboss|
+dpad right|night/firstboss|
+state drowned|night/state drowned|18_drowned
+state burning|night/state burning|
+difficulty eclipse|night/difficulty eclipse|19_burning
+state gilded|night|
+difficulty lamplight|night|
+escape|narthex/visit night|
+visit mirror|mirror|20_mirror
+visit customise|customise|21_customise
+focus look face|customise/look face|34_face
+focus look build|customise/look build|
+rename|customise/type a|22_rename
+cancel|customise/rename|
+finish|mirror/visit customise|
+section dress|mirror|23_equipment
+section builds|mirror|24_builds
+back|narthex/visit mirror|
+visit armoury|armoury|25_armoury
+slot 1|armoury|26_helms
+section bag|armoury|27_improve
+back|narthex/visit armoury|
+visit market|market|28_market
+back|narthex/visit market|
+visit stash|stash|29_stash
+section chest|stash|30_chest
+back|narthex/visit stash|
+visit talents|talents|31_mosaic
+focus tile 0 0|talents/tile 0 0|
+dpad right|talents/tile 1 0|
+dpad up|talents/tile 1 1|32_mosaic_detail
+escape|narthex/visit talents|
+back|title/visit narthex|
+quit|title/no|33_confirm
+no|title/quit|
+# Recovery is a separate, isolated run. No controller writes or real file failures.
+#recovery sample empty|title/retryload|47_failed_load
+#recovery dpad down|title/newprofile|
+#recovery newprofile|title/no|48_create_confirm
+#recovery no|title/newprofile|
+#recovery retryload|title|49_retried
+#recovery sample empty|title/retryload|
+#recovery newprofile|title/no|
+#recovery yes|title|
+#recovery sample alternate|title/retryload|50_with_alternate
+#recovery section profiles|title/useprofile 0|51_select_alternate
+#recovery useprofile 0|title/yes|52_switch_confirm
+#recovery yes|title|
+#recovery sample pending|narthex/visit night|
+#recovery focus retrysave|narthex/retrysave|53_pending
+#recovery retrysave|narthex|54_saved
+#recovery sample unsaved|title|
+#recovery quit|title/no|55_unsaved_quit
+#recovery no|title/quit|
+#recovery sample backup|narthex/visit night|56_backup
+#recovery sample conflict|narthex/visit night|
+#recovery focus savecopy|narthex/savecopy|68_conflict
+#recovery savecopy|narthex/yes|69_copy_confirm
+#recovery no|narthex/savecopy|
+#recovery savecopy|narthex/yes|
+#recovery yes|narthex|70_copy_saved
+#recovery sample ready|title|
+# Optional reward samples. The simulation remains in the hub throughout.
+#rewards sample water|boon/boon undertow|57_water
+#rewards boon undertow|boon/yes|92_solo_boon
+#rewards no|boon/boon undertow|
+#rewards sample revised|boon/boon gold_answer|93_revised
+#rewards boon gold_answer|boon/yes|94_burning_chord
+#rewards no|boon/boon gold_answer|
+#rewards sample glass|boon/boon cut_glass|58_glass
+#rewards sample chord|boon/boon clear_pane|59_chords
+#rewards boon clear_pane|boon/yes|60_awaken
+#rewards no|boon/boon clear_pane|
+#rewards sample burdens|choice/oath short_wick|61_burdens
+#rewards oath short_wick|choice/yes|95_solo_oath
+#rewards no|choice/oath short_wick|
+#rewards ring|choice/yes|96_solo_ring
+#rewards no|choice/ring|
+#rewards sample company|choice/oath twin_hounds|62_company
+#rewards oath twin_hounds|choice/yes|63_sworn
+#rewards no|choice/oath twin_hounds|
+#rewards sample tithe|choice/oath lamp_tithe|64_tithe
+#rewards sample pause|pause/resume|65_stack
+#rewards sample seal_martim|boon/boon carry_standard|97_standard
+#rewards boon carry_standard|boon/yes|98_gold_flask
+#rewards no|boon/boon carry_standard|
+#rewards sample seal_toxotes|boon/boon open_eye|99_eye
+#rewards boon open_eye|boon/yes|100_glass_shard
+#rewards no|boon/boon open_eye|
+#rewards sample seal_kandelaptes|boon/boon spare_oil|101_spare
+#rewards sample seal_varangian|boon/boon paid_back|102_trade
+#rewards sample seal_spatharios|boon/boon borrowed_blow|103_riposte
+#rewards sample seal_melodos|boon/boon call_response|104_response
+#rewards sample seal_alchemist|boon/boon two_tanks|105_tanks
+#rewards sample new_terms|choice/oath all_at_once|106_lamp
+#rewards oath all_at_once|choice/yes|107_vote
+#rewards no|choice/oath all_at_once|
+#rewards sample full|pause/resume|108_complete
+#rewards sample done|title|
+
+#dawn sample solo|result/skipdawn|109_dawn_enter
+#dawn skip enter|result/return|110_one_drop
+#dawn sample company|result/skipdawn|111_dawn_pad
+#dawn skip pad|result/return|112_spoils
+#dawn next|result/next|113_spoils_two
+#dawn next|result/prev|114_spoils_last
+#dawn prev|result/prev|115_spoils_back
+#dawn sample mouse|result/skipdawn|116_dawn_mouse
+#dawn skip click|result/return|
+#dawn sample settled|result/return|117_empty
+#dawn sample ring|result/return|118_watch_nine
+#dawn sample done|title|
+# Refit only. Requires a fresh isolated UI_Refit_<guid> slot and roster.
+#refit visit narthex|narthex/visit night|
+#refit visit armoury|armoury|72_stock_spear
+#refit visit refit|refit/refit|73_spear
+#refit refit|refit/refit|74_mattock
+#refit back|armoury/visit refit|75_stock_mattock
+#refit back|narthex/visit armoury|
+#refit back|title/visit narthex|
+#refit visit fighters|fighters/hero martim|76_kit_mattock
+#refit back|title/visit fighters|
+#refit visit narthex|narthex/visit night|
+#refit visit armoury|armoury|
+#refit visit refit|refit/refit|
+#refit refit|refit/refit|77_restored_spear
+#refit back|armoury/visit refit|
+#refit back|narthex/visit armoury|
+#refit sample fighter 1|narthex/visit night|
+#refit visit armoury|armoury|78_stock_bow
+#refit visit refit|refit/refit|79_bow
+#refit refit|refit/refit|80_crossbow
+#refit back|armoury/visit refit|81_stock_crossbow
+#refit back|narthex/visit armoury|
+#refit back|title/visit narthex|
+#refit visit fighters|fighters/hero toxotes|82_kit_crossbow
+#refit back|title/visit fighters|
+#refit visit narthex|narthex/visit night|
+#refit visit armoury|armoury|
+#refit visit refit|refit/refit|
+#refit refit|refit/refit|83_restored_bow
+#refit back|armoury/visit refit|
+#refit back|narthex/visit armoury|
+#refit sample fighter 2|narthex/visit night|
+#refit visit armoury|armoury|84_stock_staff
+#refit visit refit|refit/refit|85_staff
+#refit refit|refit/refit|86_codex
+#refit back|armoury/visit refit|87_stock_codex
+#refit back|narthex/visit armoury|
+#refit back|title/visit narthex|
+#refit visit fighters|fighters/hero kandelaptes|88_kit_codex
+#refit back|title/visit fighters|
+#refit visit narthex|narthex/visit night|
+#refit visit armoury|armoury|
+#refit visit refit|refit/refit|
+#refit refit|refit/refit|89_restored_staff
+#refit back|armoury/visit refit|
+#refit back|narthex/visit armoury|
+#refit sample fighter 0|narthex/visit night|
+#refit back|title/visit narthex|
+#access sample begin|settings/setting sensitivity|119_sticks
+#access section assist|settings/section assist|120_assists
+#access section controls|settings/section controls|121_keyboard
+#access section gamepad|settings/section gamepad|122_controller
+#access choosepad Gamepad_LeftTrigger|settings/padbind Gamepad_LeftTrigger|
+#access focus padbind Gamepad_RightShoulder|settings/padbind Gamepad_RightShoulder|123_choose_button
+#access padbind Gamepad_RightShoulder|settings/choosepad Gamepad_LeftTrigger|124_modifier
+#access choosepad Gamepad_FaceButton_Left|settings/padbind Gamepad_FaceButton_Left|
+#access padbind Gamepad_FaceButton_Top|settings/choosepad Gamepad_FaceButton_Left|125_chords
+#access choosepad Gamepad_LeftTrigger|settings/padbind Gamepad_RightShoulder|
+#access escape|settings/choosepad Gamepad_LeftTrigger|
+#access padreset|settings/no|126_reset
+#access no|settings/padreset|
+#access sample flank|fight|127_muted_red
+#access sample help|fight|128_muted_help
+#access sample flight|fight|132_flight
+#access sample resume|settings/setting sensitivity|
+#access section gamepad|settings/section gamepad|
+#access choosepad Gamepad_FaceButton_Left|settings/padbind Gamepad_FaceButton_Top|
+#access padbind Gamepad_FaceButton_Left|settings/choosepad Gamepad_FaceButton_Left|
+#access choosepad Gamepad_LeftTrigger|settings/padbind Gamepad_RightShoulder|
+#access padbind Gamepad_LeftTrigger|settings/choosepad Gamepad_LeftTrigger|129_restored
+#access sample done|title|
+
+# The nine-Watch setup and rewards use a private roster, no launch or writes.
+#origin sample begin|night/solo|133_expanded
+#origin sample keyboard|night/difficulty dusk|134_original
+#origin sample gamepad|night/difficulty dusk|135_routes
+#origin sample mouse|night/format original|136_borrowed
+#origin sample restore|night/format expanded|
+#origin sample blocked|night/host|137_other_class
+#origin sample guide|night/yes|138_choose_hero
+#origin sample roster|fighters/hero martim|
+#origin sample guest|coop/address|139_guest
+#origin sample waiting|waiting/ready|140_company
+#origin sample boon|boon/boon lit_edge|141_original_boons
+#origin sample confirm|boon/yes|142_golden_hour
+#origin sample terms|choice/oath oil_on_water|143_original_terms
+#origin sample last|boon/boon kindling|144_last_boons
+#origin sample vote|choice/oath keep_vigil|145_keep_vigil
+#origin sample pause|pause/resume|146_chords
+#origin sample dawn|result/return|147_early_dawn
+#origin sample done|title|

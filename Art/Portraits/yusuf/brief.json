@@ -1,0 +1,23 @@
+{
+  "name": "Yusuf",
+  "description": "Yusuf, a 56-year-old Egyptian man, an alchemist who maintains the fiery siphons of Constantinople in an alternate 1150. Deep umber brown skin, narrow heavy-lidded dark eyes with pronounced smile creases, high broad cheekbones, broad fleshy nose, thinning cropped curly black hair peppered grey. His thick, squared grey beard is more silver on the sides and black under the chin. A close-fitting sooty flax wrap leaves greying curls at the temples. Dark petrol green linen tunic under a scorch-worn brown leather artisan apron, brass loop fasteners, low black boots and a belt of glass vials.",
+  "style": {
+    "kind": "ultra-realistic",
+    "direction": "Soft studio portrait photographs in natural colour for sculpt and fabric reference. The menu icon uses the first game's painted finish."
+  },
+  "identity": [
+    "Deep brown skin and heavy-lidded eyes, broad nose",
+    "Squared grey beard with a dark centre, cropped hair",
+    "Soot-stained flax headcloth, petrol green linen and leather"
+  ],
+  "generator": "OpenAI built-in image generator",
+  "height_cm": 175,
+  "height_basis": "Design scale selected for the in-game rig. Accessories and hair add height.",
+  "assumptions": [
+    "A fictional fighter in Vigil's interpretation of Constantinople in 1150. The name, personal features, costume details and tools are creative design choices.",
+    "The broad folded flax band and full grey beard in menu-current supersede the raised goggles and shorter beard in the early studies."
+  ],
+  "limitations": [
+    "The neutral body views outline the intended layers. The playable costume has been tailored for the existing combat rig and may differ. The requested camera targets are approximate."
+  ]
+}

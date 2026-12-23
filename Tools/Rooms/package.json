@@ -1,0 +1,12 @@
+{
+  "name": "vigil-rooms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional four-player Vigil room service",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test rooms.test.cjs"
+  },
+  "dependencies": { "ws": "8.23.4" }
+}

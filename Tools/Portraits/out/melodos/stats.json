@@ -1,0 +1,62 @@
+{
+  "Skin": {
+    "vertices": 8243,
+    "triangles": 15393
+  },
+  "Lower_waterline": {
+    "vertices": 128,
+    "triangles": 246
+  },
+  "Lash_line": {
+    "vertices": 126,
+    "triangles": 244
+  },
+  "Sclera": {
+    "vertices": 742,
+    "triangles": 1420
+  },
+  "Iris": {
+    "vertices": 360,
+    "triangles": 650
+  },
+  "Cornea": {
+    "vertices": 354,
+    "triangles": 649
+  },
+  "Caruncle": {
+    "vertices": 115,
+    "triangles": 200
+  },
+  "Hands": {
+    "vertices": 3319,
+    "triangles": 5768
+  },
+  "Nails": {
+    "vertices": 290,
+    "triangles": 380
+  },
+  "Hair": {
+    "vertices": 22972,
+    "triangles": 24082
+  },
+  "Strands": {
+    "vertices": 5994,
+    "triangles": 7464
+  },
+  "Lashes": {
+    "vertices": 1270,
+    "triangles": 1120
+  },
+  "Silk": {
+    "vertices": 5449,
+    "triangles": 9800
+  },
+  "Gold": {
+    "vertices": 1633,
+    "triangles": 2584
+  },
+  "Amethyst": {
+    "vertices": 171,
+    "triangles": 288
+  }
+}

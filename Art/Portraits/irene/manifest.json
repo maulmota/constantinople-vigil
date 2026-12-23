@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "brief": {
+    "name": "Irene",
+    "description": "Irene, a 47-year-old Byzantine woman, choir leader and keeper of the bells in Constantinople, 1150. Rich warm olive skin with laugh lines and lines across the brow, full lips, oval face tapering to a round chin, large hazel eyes under long slightly arched dark brows, soft wide nostrils. One small dark mole low on her right cheek, viewer left. Centre-parted dark hair greying at the temples, pulled back under a wrapped ivory silk kerchief fitted close to the skull. A very thin worn gold circlet worn on the ivory silk above forehead, with one small purple cabochon exactly at its centre. Both ears visible. Ivory wool robe with two wine-red vertical bands and a low gold collar. A bronze bell motif stitched at the throat. Soft boots, plain leather belt with a small pouch.",
+    "style": {
+      "kind": "ultra-realistic",
+      "direction": "Soft studio portrait photographs in natural colour for sculpt and fabric reference. The menu icon uses the first game's painted finish."
+    },
+    "identity": [
+      "Olive oval face, hazel eyes, mole on lower right cheek",
+      "Ivory headwrap with a fine gold band and a purple central cabochon",
+      "Ivory robe, two wine-red bands and a bronze bell"
+    ],
+    "generator": "OpenAI built-in image generator",
+    "height_cm": 167,
+    "height_basis": "Design scale selected for the in-game rig. Accessories and hair add height.",
+    "assumptions": [
+      "A fictional fighter in Vigil's interpretation of Constantinople in 1150. The name, personal features, costume details and tools are creative design choices.",
+      "The ivory robe supersedes the dark robe in the early studies. See ivory-robe and menu-current."
+    ],
+    "limitations": [
+      "The neutral body views outline the intended layers. The playable costume has been tailored for the existing combat rig and may differ. The requested camera targets are approximate."
+    ]
+  },
+  "views": [
+    {
+      "shot": {
+        "id": "icon-style",
+        "group": "Source",
+        "guide": "The first browser game's menu portrait supplies the paint technique, background and lighting. Use the new head for identity.",
+        "references": []
+      },
+      "file": "images/icon-style.webp",
+      "format": "webp",
+      "width": 512,
+      "height": 512,
+      "sha256": "676917d4a2901faeec98abc4052c32ab66405829ca8f2344307f33da95940235",
+      "prompt": null,
+      "source": "Original project art, Builds/Threejs/public/ui/portraits/eudokia.webp. Used for color, lighting and composition only.",
+      "inputs": {},
+      "note": "Keep the warm rim light and textured dark field of the original menu art. The face belongs to a different character."
+    },
+    {
+      "shot": {
+        "id": "head-front",
+        "group": "Head",
+        "guide": "Front, neutral jaw, level eyes, straight gaze. Read both ears, hairline and chin.",
+        "references": [],
+        "target": {
+          "azimuth_deg": 0,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-front.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+      "prompt": "Generate a single ultra-realistic studio photograph as a sculptor's reference, vertical 3:4, high resolution. Exactly one real-looking original person. Irene, a 47-year-old Byzantine woman, choir leader and keeper of the bells in Constantinople, 1150. Rich warm olive skin with laugh lines and lines across the brow, full lips, oval face tapering to a round chin, large hazel eyes under long slightly arched dark brows, soft wide nostrils. One small dark mole low on her right cheek, viewer left. Centre-parted dark hair greying at the temples, pulled back under a wrapped ivory silk kerchief fitted close to the skull. A very thin worn gold circlet worn on the ivory silk above forehead, with one small purple cabochon exactly at its centre. Both ears visible. Aubergine wool robe with a high neckline trimmed with a slender gold woven border. A bronze bell motif stitched at the throat. Soft boots, plain leather belt with a small pouch. Tight frontal head portrait, complete crown and chin and top of shoulders within the frame, face large and centered with just a handbreadth of neutral space above and either side. Level eye-height long lens, perfectly straight ahead, the camera square to the face. Level pupils looking directly into camera, mouth at rest closed and no smile, neutral eyebrows and jaw. Show ears, neck, hairline and realistic eye texture, natural blemishes, pores and fine hairs. Use balanced bright diffuse daylight illuminating both cheeks equally as a texture reference, soft neutral mid-grey seamless background. No dramatic rim light or cast shadows, no props, no airbrushing, no beauty makeup, no lettering or watermark.",
+      "source": null,
+      "inputs": {},
+      "note": "The low spot on her right cheek, centre part, grey temples and the purple cabochon are the four asymmetry and alignment checks."
+    },
+    {
+      "shot": {
+        "id": "body-front",
+        "group": "Body",
+        "guide": "Front, balanced low A stance, relaxed separate fingers, level hips and both soles flat.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": 0,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-front.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+      "prompt": "Use this original portrait as the exact identity, build and wardrobe reference for one new full-length photograph. Irene, a 47-year-old Byzantine woman, choir leader and keeper of the bells in Constantinople, 1150. Rich warm olive skin with laugh lines and lines across the brow, full lips, oval face tapering to a round chin, large hazel eyes under long slightly arched dark brows, soft wide nostrils. One small dark mole low on her right cheek, viewer left. Centre-parted dark hair greying at the temples, pulled back under a wrapped ivory silk kerchief fitted close to the skull. A very thin worn gold circlet worn on the ivory silk above forehead, with one small purple cabochon exactly at its centre. Both ears visible. Aubergine wool robe with a high neckline trimmed with a slender gold woven border. A bronze bell motif stitched at the throat. Soft boots, plain leather belt with a small pouch. Make a highly realistic full-body wardrobe reference, an evenly lit studio photograph on a warm grey seamless backdrop, showing that exact actor from crown through both boot soles. Standing in a relaxed low A-pose, arms 25 degrees clear of the body, fingers relaxed separated, empty hands, no weapons, feet planted a shoulder width apart on one level grey floor, looking straight ahead, head neutral and jaw relaxed. Camera at waist height centered directly in front, long lens, undistorted proportions, high-resolution tall vertical single photograph, small and equal space above and below. Show each garment's real weight and edge seams, natural historical fibers, realistic hands, dignified working posture. No text, no props in hands, no scene dressing, no illustration.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08"
+      },
+      "note": "The purse hangs on her left hip. The reference robe reaches the ankles and the playable version needs enough clearance to sprint."
+    },
+    {
+      "shot": {
+        "id": "head-profile-right",
+        "group": "Head",
+        "guide": "Camera on the character's right. Nose points toward screen right. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": 90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-profile-right.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "e3ccd83f55344858cbdd13c13d3265879d7da22514a43305262fdfa2f35b6f8f",
+      "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE RIGHT PROFILE, nose pointing horizontally to the RIGHT edge of the picture. The camera sees the anatomical right ear, the ear shown on our left in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Ivory cloth and a single fine gold band over centre-parted dark grey and black hair. The single small cheek mole is on her anatomical right cheek and appears on this side low and near the jawline. A single photographic image, no text, no retouching.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08"
+      },
+      "note": "The mole falls between jaw and mouth, behind the corner of the lips. A dark low bun sits below the silk."
+    },
+    {
+      "shot": {
+        "id": "head-profile-left",
+        "group": "Head",
+        "guide": "Camera on the character's left. Nose points toward screen left. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": -90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-profile-left.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "baa01300669008e0734b55b11bde7cec62a3d71ae10aab8e9d3589bc578b9518",
+      "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE LEFT PROFILE, nose pointing horizontally to the LEFT edge of the picture. The camera sees the anatomical left ear, the ear shown on our right in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Ivory cloth and a single fine gold band over centre-parted dark grey and black hair. The single small cheek mole is on her anatomical right cheek hidden from this side. A single photographic image, no text, no retouching.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08"
+      },
+      "note": "No mark on this cheek. The band tucks under a fold of silk at the back of her head. Bun height varies slightly between sides."
+    },
+    {
+      "shot": {
+        "id": "head-three-quarter-right",
+        "group": "Head",
+        "guide": "Camera on the character's right. Nose points toward screen right. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+        "references": [
+          "head-front",
+          "head-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 45,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-three-quarter-right.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "ccecb0409b6f09b7316ff298b32c9974dd68a54ed2faa3f3d1f983a38f64a2ed",
+      "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical RIGHT cheek, near ear on SCREEN LEFT. Nose points halfway to SCREEN RIGHT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. A tiny mole low on the visible right cheek, gold circlet around pale silk. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+        "head-profile-right": "e3ccd83f55344858cbdd13c13d3265879d7da22514a43305262fdfa2f35b6f8f"
+      },
+      "note": "Near temple silver and mole at jaw visible. Clear reading for the cloth edge and bun."
+    },
+    {
+      "shot": {
+        "id": "head-three-quarter-left",
+        "group": "Head",
+        "guide": "Camera on the character's left. Nose points toward screen left. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+        "references": [
+          "head-front",
+          "head-profile-left"
+        ],
+        "target": {
+          "azimuth_deg": -45,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-three-quarter-left.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "4c52027ca0601f158a9e8adda9ce87cf9a8d2d092e705ff5d2633de81d584f02",
+      "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical LEFT cheek, near ear on SCREEN RIGHT. Nose points halfway to SCREEN LEFT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. No mole on the visible left cheek, gold circlet around pale silk. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+        "head-profile-left": "baa01300669008e0734b55b11bde7cec62a3d71ae10aab8e9d3589bc578b9518"
+      },
+      "note": "Near clean cheek and silver streak, dark centre part beneath the ivory wrap. Clear volume at nape."
+    },
+    {
+      "shot": {
+        "id": "body-profile-right",
+        "group": "Body",
+        "guide": "Strict right-side profile. Nose and toes point screen right. Match neutral stance and head level.",
+        "references": [
+          "head-front",
+          "body-front",
+          "head-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-profile-right.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "013bda40b38608c618e156d48a55e634452c05eb09df126cde39df9bb4b28f0d",
+      "prompt": "Make a single new photoreal studio view. Preserve exactly the FIRST input's face and identity, the SECOND's complete body, garments and stance, and the THIRD's profile and hairstyle. Move the camera around the motionless subject to their true anatomical RIGHT profile. The nose, the eyes, the toes and the chest all point horizontally to SCREEN RIGHT, the right ear is visible. The side of the head is exactly as in input 3. No looking at camera, no three-quarter angle. Show single full length figure including whole head, hands, both boots on the same flat floor, hands empty in a relaxed low A-pose. Keep garment lengths, shoulder pieces, silhouette, fabric texture, collar, belt, and the attachment sides of every accessory as in reference 2. High resolution tall vertical photograph, level waist-height long lens, diffuse natural light, plain grey studio floor and background as in image 2. Neutral expression, neutral pose, studio wardrobe fidelity. No weapons, no writing, no multiple images.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+        "body-front": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+        "head-profile-right": "e3ccd83f55344858cbdd13c13d3265879d7da22514a43305262fdfa2f35b6f8f"
+      },
+      "note": "View confirms the low bun and right cheek mark. Her purse is on the far side of the body. The near wrist is closer to the hip than in the front view."
+    },
+    {
+      "shot": {
+        "id": "body-back",
+        "group": "Body",
+        "guide": "Straight rear, same low A, same heel spacing. Show seams, fasteners and heel shapes.",
+        "references": [
+          "head-front",
+          "body-front",
+          "body-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 180,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-back.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "d5ba1206ce52e32fc06574a43f393aaca744a39dfb4e152415e509a08bd8d6be",
+      "prompt": "Generate a single new, highly realistic full-length studio photograph, EXACT 180 DEGREE BACK VIEW of the same person standing still as in image two. The camera is DIRECTLY BEHIND and looking at the BACK of the head and both heels. Neither eye nor nose nor sides of face are visible; both shoulder blades, elbows, backs of knees and two heel counters visible. Keep the first image's identity and age. Keep the full costume and stance exactly as in the second image, arms about twenty degrees out, hands away from clothing. Use the third image to see the nape and garment construction. Same left and right sides, left now appears on viewer left, no extra accessories. One actor head to toe on a level neutral grey studio floor, both boots grounded. Visible space above the full head and below both boots, high resolution tall vertical composition, waist-height long portrait lens, diffuse daylight. No lettering, no poses, no weaponry, no other subjects. Her purse is on her left (viewer left) hip. A small dark bun emerges beneath the ivory kerchief at the nape, no dangling veil.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+        "body-front": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+        "body-profile-right": "013bda40b38608c618e156d48a55e634452c05eb09df126cde39df9bb4b28f0d"
+      },
+      "note": "The aubergine gown gathers under the narrow belt, with the bag riding on her left hip. The nape bun is below the ivory silk."
+    },
+    {
+      "shot": {
+        "id": "menu",
+        "group": "Expression",
+        "guide": "A painted character icon for the character selection screen.",
+        "references": [
+          "head-front",
+          "body-front",
+          "icon-style"
+        ]
+      },
+      "file": "images/menu.png",
+      "format": "png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "ffa1e113a51ed700567e29f7f30921ebd4c6e2260866a900c7792e58c2f0ea02",
+      "prompt": "Create a new professional RPG painted character portrait icon. FIRST TWO REFERENCES define the subject and clothing, keep the exact individual and age from the first reference. THIRD REFERENCE is a DIFFERENT individual from the same game, supplied solely for its oil paint technique, canvas, palette, light and dramatic tightly framed composition; do not borrow any of that person's anatomy, hair, expression or costume. Irene faces slightly toward viewer’s left, dark hazel eyes looking gently upward as though hearing the first note of a choir. The gold band and tiny purple gem on her white kerchief catch the light. Keep her quiet sense of resolve. Portrait of one character from the upper shoulders through the crown. Reproduce the third image's rough, brilliantly lit, layered warm oil paint, sculpted brushwork on the face, naturalistically imperfect lived-in skin, a few visible brush streaks and fine stray hairs rimlit by glowing gold lamplight from upper left, strong sculptural shadow. A muted umber near-black background with subtle burnt sienna oil glazes and umber brush marks. Single, very high quality 4:5 portrait, head fills a centered square with face readable in a tiny icon, eyes a little above the middle, a sliver of room above the crown, upper shoulders at bottom. Edge-to-edge art. No text or frame, no UI, no extra characters, no weapons, no typography, no VFX.",
+      "source": null,
+      "inputs": {
+        "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+        "body-front": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+        "icon-style": "676917d4a2901faeec98abc4052c32ab66405829ca8f2344307f33da95940235"
+      },
+      "note": "The gold circlet sits above the hairline, the cabochon is centred, and her right cheek mark is visible in profile."
+    },
+    {
+      "shot": {
+        "id": "ivory-robe",
+        "group": "Source",
+        "guide": "Arsenal Blender preview for the ivory robe, wine stripes, and centre bell.",
+        "references": []
+      },
+      "file": "images/ivory-robe.png",
+      "format": "png",
+      "width": 920,
+      "height": 920,
+      "sha256": "0d4a910cb0d979e08e57bee6d4ab62395f8a24d026afde8d16fb2145c0ac5630",
+      "prompt": null,
+      "source": "A Blender render of the new costume created in Tools/Arsenal.",
+      "inputs": {},
+      "note": "The bronze bell hangs from a short red panel between two long red bands. The flat gold neck trim rests over the silk."
+    },
+    {
+      "shot": {
+        "id": "menu-current",
+        "group": "Expression",
+        "guide": "Menu portrait in the final costume. The earlier head and body studies establish the facial features.",
+        "references": [
+          "menu",
+          "ivory-robe"
+        ]
+      },
+      "file": "images/menu-current.png",
+      "format": "png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "04492154f8a4285bc8bba118c44f899f18bf74d5965f783756a45cd25af3c4a0",
+      "prompt": "Repaint ONLY the clothing BELOW THE NECK in the FIRST reference, Irene's original fictional painted game portrait. All the face, the exact expression and gaze up and left, the dark mole on her right lower cheek, the hair, the ivory headcloth and its gold band and purple gem, the camera angle, background, framing and golden lamplight must be unchanged. Keep that first reference's exact textured oil painting style, realistic face with warm edges of light, dark textured umber ground and tight close portrait composition. Replace the high plum collar and dark purple robe across her upper chest and shoulders with the costume in the SECOND reference. The second reference is ONLY for the costume below her neck, never for style or facial anatomy. New clothes are a warm ivory woven robe with an unbroken narrow flat woven gold trim around a simple round neckline, a pair of wine-red vertical bands outlined narrowly with gold, one on each side of the chest running off the bottom of the frame, and one shorter wine-red tab exactly in the centre with a single tiny bronze bell sewn on. Her shoulders are now ivory, not purple. Show only what fits naturally in the first image framing. No weapons, no hands, no text, no frame, no logos. Single painted head and upper shoulders against the same dark background, vertical 4:5 crop identical to the first image.",
+      "source": null,
+      "inputs": {
+        "menu": "ffa1e113a51ed700567e29f7f30921ebd4c6e2260866a900c7792e58c2f0ea02",
+        "ivory-robe": "0d4a910cb0d979e08e57bee6d4ab62395f8a24d026afde8d16fb2145c0ac5630"
+      },
+      "note": "The two long wine-red bands frame a shorter bell tab. The ivory shoulder and gold collar match the robe. The facial mark and circlet remain in place."
+    }
+  ],
+  "missing": [],
+  "camera_convention": {
+    "basis": "Intended camera directions, not calibrated measurements.",
+    "azimuth": "0 front, +90 character right, -90 character left, 180 back.",
+    "elevation": "0 level, positive above, negative below.",
+    "blender": "Subject faces -Y, +Z up. Right profile camera on -X. Overhead image has forehead at bottom."
+  },
+  "coverage": {
+    "Head": {
+      "camera_frames": [
+        "head-front",
+        "head-three-quarter-right",
+        "head-profile-right",
+        "head-profile-left",
+        "head-three-quarter-left"
+      ],
+      "level_ids": [
+        "head-front",
+        "head-three-quarter-right",
+        "head-profile-right",
+        "head-profile-left",
+        "head-three-quarter-left"
+      ],
+      "missing_45deg": [
+        135,
+        180,
+        -135
+      ],
+      "other_elevations": []
+    },
+    "Body": {
+      "camera_frames": [
+        "body-front",
+        "body-profile-right",
+        "body-back"
+      ],
+      "level_ids": [
+        "body-front",
+        "body-profile-right",
+        "body-back"
+      ],
+      "missing_45deg": [
+        45,
+        135,
+        -135,
+        -90,
+        -45
+      ],
+      "other_elevations": []
+    }
+  }
+}

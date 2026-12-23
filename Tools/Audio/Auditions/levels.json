@@ -1,0 +1,56 @@
+{
+  "01-Combat": {
+    "seconds": 151.2,
+    "LUFS": -21.45,
+    "dBFS": -5.64,
+    "estimated_dBTP_4x": -5.64
+  },
+  "02-Bosses": {
+    "seconds": 58.8,
+    "LUFS": -20.69,
+    "dBFS": -4.69,
+    "estimated_dBTP_4x": -4.67
+  },
+  "03-Weapons": {
+    "seconds": 33.667,
+    "LUFS": -23.98,
+    "dBFS": -2.54,
+    "estimated_dBTP_4x": -2.53
+  },
+  "04-Lamps": {
+    "seconds": 50.4,
+    "LUFS": -23.57,
+    "dBFS": -9.44,
+    "estimated_dBTP_4x": -9.44
+  },
+  "05-RingOut": {
+    "seconds": 16.6,
+    "LUFS": -25.93,
+    "dBFS": -4.56,
+    "estimated_dBTP_4x": -4.56
+  },
+  "06-Voices": {
+    "seconds": 13.5,
+    "LUFS": -31.42,
+    "dBFS": -6.9,
+    "estimated_dBTP_4x": -6.87
+  },
+  "07-Rooms": {
+    "seconds": 40.0,
+    "LUFS": -34.08,
+    "dBFS": -7.81,
+    "estimated_dBTP_4x": -7.78
+  },
+  "08-TheWatch": {
+    "seconds": 37.833,
+    "LUFS": -20.03,
+    "dBFS": -2.1,
+    "estimated_dBTP_4x": -2.1
+  },
+  "09-Bridles": {
+    "seconds": 9.7,
+    "LUFS": -23.51,
+    "dBFS": -3.5,
+    "estimated_dBTP_4x": -3.5
+  }
+}

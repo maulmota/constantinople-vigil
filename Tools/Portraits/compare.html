@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigil · Character studies</title>
+<style>
+:root{color-scheme:dark;--paper:#eee6d6;--light:#bdad98;--line:#474136;--gold:#dbb977;--ink:#171714}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 'Segoe UI',sans-serif}
+main{max-width:1430px;margin:0 auto;padding:2rem clamp(1rem,4vw,4.5rem)}
+header,footer,nav,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.4rem}
+header,footer,.tools{justify-content:space-between}
+header,footer{padding:1rem 0;border-block:1px solid var(--line)}
+header strong,figcaption,h2{font:normal 12px/1.5 'Segoe UI',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+h1{font:normal clamp(36px,5vw,68px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:.46em 0 .19em}
+h1 small{font-size:.48em;color:var(--gold);letter-spacing:0}
+h2{margin:2.2em 0 .45em}
+p{color:var(--light);margin:0;max-width:68ch}
+button,a{font:inherit;color:inherit;background:none;cursor:pointer;border:none;padding:0;text-decoration-color:var(--line);text-underline-offset:.28em}
+button{border-block:1px solid transparent;padding:.4em 0}
+button:hover,button[aria-pressed=true],a:hover{color:var(--gold);border-block-end-color:currentColor;text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.tools{border-bottom:1px solid var(--line);padding:1rem 0 .35rem;font-size:.93rem}
+.tools span,footer{font-size:.83rem;color:var(--light)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,26px);margin:.9rem 0 1.5rem}
+figure{margin:0}
+figure a{display:block}
+img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#282621}
+figcaption{margin-top:.55rem;letter-spacing:.11em}
+#poses img{aspect-ratio:1}
+#poses figcaption{color:var(--light)}
+footer a{color:var(--paper)}
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr 1fr}
+  .grid figure:last-child{grid-column:span 2;width:calc(50% - 5px);justify-self:center}
+  #poses{grid-template-columns:1fr}
+  #poses figure:last-child{grid-column:auto;width:100%}
+  .tools span{display:none}
+  nav{gap:.34rem .92rem}
+  figcaption{font-size:10px;letter-spacing:.08em}
+}
+</style>
+<main>
+<header>
+  <strong>Vigil &nbsp; / &nbsp; Character studies</strong>
+  <nav id="cast" aria-label="Fighter"></nav>
+</header>
+<section aria-live="polite">
+  <h1><span id="name"></span> <small id="role"></small></h1>
+  <p id="detail"></p>
+</section>
+<div class="tools">
+  <nav id="angle" aria-label="Camera angle"></nav>
+  <span>Use ← → to turn the camera</span>
+</div>
+<div id="studies" class="grid" aria-label="Reference and model">
+  <figure><a><img></a><figcaption id="origin">Generated study</figcaption></figure>
+  <figure><a><img></a><figcaption>Skinned model · Blender</figcaption></figure>
+  <figure><a><img></a><figcaption>Painted menu portrait</figcaption></figure>
+</div>
+<h2 id="action"></h2>
+<p id="contact"></p>
+<div id="poses" class="grid" aria-label="Combat poses in Blender">
+  <figure><a><img></a><figcaption>Left side · −60°</figcaption></figure>
+  <figure><a><img></a><figcaption>Front · +28°</figcaption></figure>
+  <figure><a><img></a><figcaption>From behind · +155°</figcaption></figure>
+</div>
+<footer>
+  <span>Camera angles refer to the fighter’s side. The generated views are approximate.</span>
+  <a id="rear">Back of the head</a>
+  <a id="gallery">Reference gallery</a>
+  <a href="checks/published_motion.json">Rig checks</a>
+</footer>
+</main>
+<script>
+const fighters = {
+  ragna: ["Ragna","Varangian","Look for the uneven bridge of the nose, freckles, a single brass hoop on her left ear and two small braids above each ear.",
+          "Left dodge · 0.250 seconds","The three woven locks pass over the fur and follow the back as the shoulders turn under the head."],
+  niketas: ["Niketas","Spatharios","High cheekbones, heavy brows and a loose curl distinguish him from the alchemist, who shares the same underlying rig.",
+            "Mirror guard · 0.291 seconds","The guard brings the shield against the sabre and covers the lower half of the face."],
+  irene: ["Irene","Melodos","Follow the ivory silk down to the low bun. A small amethyst marks the centre of the gold band. The mole is on her right cheek.",
+          "Peal · 0.302 seconds","The wrap stays above the stole as she leans forward and spreads her arms."],
+  yusuf: ["Yusuf","Alchemist","The early study establishes his features. A soot-stained headcloth and a thick silver beard define the finished silhouette.",
+          "Wildfire · 1.595 seconds","Both hands grip the siphon. Check the forearm rotation where the rear hand meets the stock."],
+  thekla: ["Thekla","Kandelaptes","The new face retains her right cheek mark and headcloth. Compare her lined eyelids, fuller lower cheeks and loose silver temple curls.",
+           "Great Fire · 0.445 seconds","The silver curls follow the original wisp joints. The kerchief keeps its separate two-joint tail."],
+  eudokia: ["Eudokia","Toxotes","Compare her sharper cheeks, brow and nose bridge with the painted portrait. A clearer corneal film brings out her brown eyes. The scar and braid remain.",
+            "Flask · 0.550 seconds","The neck of the flask rests between her fingers, with its rim against her lips. The rear view shows the cloth tail above the quiver."]
+};
+const angles = [[-90,"Left profile","profile-left"],[-45,"Left ¾","three-quarter-left"],[0,"Front","front"],[45,"Right ¾","three-quarter-right"],[90,"Right profile","profile-right"]];
+const byId = id => document.getElementById(id);
+let hero = "ragna", current = 2;
+function choices(host, entries, select) {
+  entries.forEach(([key, label]) => {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = () => select(key);
+    byId(host).appendChild(button);
+  });
+}
+function picture(panel, slot, file, title) {
+  const image = byId(panel).querySelectorAll("img")[slot];
+  image.src = file;
+  image.alt = title;
+  image.parentNode.href = file;
+}
+function render() {
+  const [name, role, detail, action, contact] = fighters[hero];
+  const [yaw, label, file] = angles[current];
+  const source = "../../Art/Portraits/" + hero + "/";
+  for (const [key,value] of Object.entries({name,role,detail,action,contact})) byId(key).textContent = value;
+  for (const node of byId("cast").children) node.setAttribute("aria-pressed",node.textContent === name);
+  for (const [i,node] of [...byId("angle").children].entries()) node.setAttribute("aria-pressed",i === current);
+  const archer = hero === "eudokia", original = hero === "thekla" || archer;
+  byId("rear").href = "checks/Matched/" + hero + "_180.png";
+  byId("gallery").href = archer ? "checks/Film/eudokia_32.png" : original ? "../../../Threejs/source/kandelaptes/albedo.png" : source + "index.html";
+  byId("gallery").textContent = archer ? "Eye detail" : original ? "Original skin study" : "Reference gallery";
+  byId("origin").textContent = original ? "Original model · Blender" : "Generated study";
+  picture("studies",0,original ? "checks/Original/" + hero + "_" + yaw + ".png" : source + "images/head-" + file + ".png",
+          name + (original ? " original model, " : " generated study, ") + label);
+  picture("studies",1,"checks/Matched/" + hero + "_" + yaw + ".png",name + " 3D model, " + label);
+  picture("studies",2,original ? "../../../Threejs/public/ui/portraits/" + hero + ".webp" : "../../Art/Portraits/" + hero + ".png",
+          name + " painted menu portrait");
+  [-60,28,155].forEach((az,i) => picture("poses",i,"checks/Combat/" + hero + "_" + az + ".png",name + " in combat, " + az + " degrees"));
+}
+choices("cast", Object.entries(fighters).map(([key,data])=>[key,data[0]]),key => {hero=key; render()});
+choices("angle", angles.map((entry,i)=>[i,entry[1]]),i => {current=i; render()});
+addEventListener("keydown",event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!["ArrowLeft","ArrowRight"].includes(event.key)) return;
+  current=(current+(event.key==="ArrowRight"?1:-1)+angles.length)%angles.length;
+  render();
+  event.preventDefault();
+});
+render();
+</script>
+</html>

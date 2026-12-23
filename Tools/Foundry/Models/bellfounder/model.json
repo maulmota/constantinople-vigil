@@ -1,0 +1,198 @@
+{
+  "model": "model.glb",
+  "height": 4.12,
+  "clips": {
+    "idle": {
+      "duration": 3.6,
+      "loop": true
+    },
+    "walk": {
+      "duration": 1.0,
+      "loop": true,
+      "speed": 2.2,
+      "travel": [
+        0,
+        2.2
+      ]
+    },
+    "spawn": {
+      "duration": 1.5,
+      "loop": false
+    },
+    "hit_light": {
+      "duration": 0.3,
+      "loop": false
+    },
+    "hit_heavy": {
+      "duration": 0.55,
+      "loop": false
+    },
+    "staggered": {
+      "duration": 2.2,
+      "loop": true
+    },
+    "death": {
+      "duration": 1.5,
+      "loop": false
+    },
+    "executed": {
+      "duration": 1.3,
+      "loop": false
+    },
+    "foundry_toll": {
+      "duration": 1.7,
+      "loop": false,
+      "contact": 1.5,
+      "activeEnd": 1.6
+    },
+    "foundry_echo": {
+      "duration": 2.4,
+      "loop": false,
+      "contact": 1.35,
+      "activeEnd": 1.45
+    },
+    "foundry_sweep": {
+      "duration": 2.25,
+      "loop": false,
+      "contact": 1.0,
+      "activeEnd": 1.35
+    },
+    "foundry_crush": {
+      "duration": 2.6,
+      "loop": false,
+      "contact": 1.25,
+      "activeEnd": 1.4
+    }
+  },
+  "sockets": {
+    "head": {
+      "bone": "mask",
+      "offset": [
+        0,
+        0.012,
+        0.123
+      ]
+    },
+    "chest": {
+      "bone": "bell",
+      "offset": [
+        0,
+        -0.614,
+        0.484
+      ]
+    },
+    "rim": {
+      "bone": "rim",
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "rimRight": {
+      "bone": "rim",
+      "offset": [
+        -1.1,
+        -0.0,
+        -0.0
+      ]
+    },
+    "rimFront": {
+      "bone": "rim",
+      "offset": [
+        0.0,
+        0.0,
+        1.1
+      ]
+    },
+    "crack": {
+      "bone": "bell",
+      "offset": [
+        0.3893012367611405,
+        -1.3370000000000002,
+        0.7702035750736596
+      ]
+    },
+    "clapper": {
+      "bone": "pendulum",
+      "offset": [
+        0,
+        -1.385,
+        0
+      ]
+    },
+    "furnace": {
+      "bone": "fire",
+      "offset": [
+        0,
+        -0.22,
+        0.113
+      ]
+    },
+    "weaponBase": {
+      "bone": "handR",
+      "offset": [
+        0,
+        -0.456,
+        0
+      ]
+    },
+    "weaponTip": {
+      "bone": "mallet_head",
+      "offset": [
+        0,
+        0.315,
+        0
+      ]
+    },
+    "mallet_head": {
+      "bone": "mallet_head",
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "strike": {
+      "bone": "hammer_contact",
+      "offset": [
+        0.0,
+        0.315,
+        0.0
+      ]
+    },
+    "handR": {
+      "bone": "handR",
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "footR": {
+      "bone": "footR",
+      "offset": [
+        0,
+        -0.19,
+        0.045
+      ]
+    },
+    "handL": {
+      "bone": "handL",
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "footL": {
+      "bone": "footL",
+      "offset": [
+        0,
+        -0.19,
+        0.045
+      ]
+    }
+  },
+  "triangles": 88544
+}

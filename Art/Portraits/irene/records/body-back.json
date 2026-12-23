@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-back",
+    "group": "Body",
+    "guide": "Straight rear, same low A, same heel spacing. Show seams, fasteners and heel shapes.",
+    "references": [
+      "head-front",
+      "body-front",
+      "body-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 180,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-back.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "d5ba1206ce52e32fc06574a43f393aaca744a39dfb4e152415e509a08bd8d6be",
+  "prompt": "Generate a single new, highly realistic full-length studio photograph, EXACT 180 DEGREE BACK VIEW of the same person standing still as in image two. The camera is DIRECTLY BEHIND and looking at the BACK of the head and both heels. Neither eye nor nose nor sides of face are visible; both shoulder blades, elbows, backs of knees and two heel counters visible. Keep the first image's identity and age. Keep the full costume and stance exactly as in the second image, arms about twenty degrees out, hands away from clothing. Use the third image to see the nape and garment construction. Same left and right sides, left now appears on viewer left, no extra accessories. One actor head to toe on a level neutral grey studio floor, both boots grounded. Visible space above the full head and below both boots, high resolution tall vertical composition, waist-height long portrait lens, diffuse daylight. No lettering, no poses, no weaponry, no other subjects. Her purse is on her left (viewer left) hip. A small dark bun emerges beneath the ivory kerchief at the nape, no dangling veil.",
+  "source": null,
+  "inputs": {
+    "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+    "body-front": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+    "body-profile-right": "013bda40b38608c618e156d48a55e634452c05eb09df126cde39df9bb4b28f0d"
+  },
+  "note": "The aubergine gown gathers under the narrow belt, with the bag riding on her left hip. The nape bun is below the ivory silk."
+}

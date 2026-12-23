@@ -1,0 +1,23 @@
+{
+  "name": "Irene",
+  "description": "Irene, a 47-year-old Byzantine woman, choir leader and keeper of the bells in Constantinople, 1150. Rich warm olive skin with laugh lines and lines across the brow, full lips, oval face tapering to a round chin, large hazel eyes under long slightly arched dark brows, soft wide nostrils. One small dark mole low on her right cheek, viewer left. Centre-parted dark hair greying at the temples, pulled back under a wrapped ivory silk kerchief fitted close to the skull. A very thin worn gold circlet worn on the ivory silk above forehead, with one small purple cabochon exactly at its centre. Both ears visible. Ivory wool robe with two wine-red vertical bands and a low gold collar. A bronze bell motif stitched at the throat. Soft boots, plain leather belt with a small pouch.",
+  "style": {
+    "kind": "ultra-realistic",
+    "direction": "Soft studio portrait photographs in natural colour for sculpt and fabric reference. The menu icon uses the first game's painted finish."
+  },
+  "identity": [
+    "Olive oval face, hazel eyes, mole on lower right cheek",
+    "Ivory headwrap with a fine gold band and a purple central cabochon",
+    "Ivory robe, two wine-red bands and a bronze bell"
+  ],
+  "generator": "OpenAI built-in image generator",
+  "height_cm": 167,
+  "height_basis": "Design scale selected for the in-game rig. Accessories and hair add height.",
+  "assumptions": [
+    "A fictional fighter in Vigil's interpretation of Constantinople in 1150. The name, personal features, costume details and tools are creative design choices.",
+    "The ivory robe supersedes the dark robe in the early studies. See ivory-robe and menu-current."
+  ],
+  "limitations": [
+    "The neutral body views outline the intended layers. The playable costume has been tailored for the existing combat rig and may differ. The requested camera targets are approximate."
+  ]
+}

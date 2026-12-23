@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-back",
+    "group": "Body",
+    "guide": "Straight rear, same low A, same heel spacing. Show seams, fasteners and heel shapes.",
+    "references": [
+      "head-front",
+      "body-front",
+      "body-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 180,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-back.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "9f81d2b8b7d29970f02ec3d4c288b2596b28b59d8836877f41f66033f565564d",
+  "prompt": "Generate a single new, highly realistic full-length studio photograph, EXACT 180 DEGREE BACK VIEW of the same person standing still as in image two. The camera is DIRECTLY BEHIND and looking at the BACK of the head and both heels. Neither eye nor nose nor sides of face are visible; both shoulder blades, elbows, backs of knees and two heel counters visible. Keep the first image's identity and age. Keep the full costume and stance exactly as in the second image, arms about twenty degrees out, hands away from clothing. Use the third image to see the nape and garment construction. Same left and right sides, left now appears on viewer left, no extra accessories. One actor head to toe on a level neutral grey studio floor, both boots grounded. Visible space above the full head and below both boots, high resolution tall vertical composition, waist-height long portrait lens, diffuse daylight. No lettering, no poses, no weaponry, no other subjects. Show the back panels of lamellar armour over royal blue wool and the straight belt. Reproduce dense short curls, no neck jewelry.",
+  "source": null,
+  "inputs": {
+    "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+    "body-front": "faa4608e246c515d3c34ea4c08171bc61e28affc7cc6258a039506002b66a2e6",
+    "body-profile-right": "1fc4009e44367f3d9cad8d57cb86ede2d6d16d97319f8ded804444caf365e4f0"
+  },
+  "note": "The brown straps feed into the overlapping plates around his shoulders. Keep the high blue embroidered collar independent of the backplate."
+}

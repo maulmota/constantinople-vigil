@@ -1,0 +1,163 @@
+float sceneTime = NvDawn<0 ? NvTime : min(3.5,NvDawn);
+// Book-matched Proconnesian stone. The four verde antico bands are centered
+// on the same metric lines as the traversal, spawn and damage rules.
+float2 p = float2(-NvWorld.y,NvWorld.x)*.01;
+float hub = step(23.55,p.y)*(1-step(6.83,abs(p.x)));
+float fire = NvFire*(1-hub)*(1-.88*smoothstep(.38,3.5,NvDawn));
+float moon = NvMoon*(1-hub);
+float side = length(float2(p.x,max(0,abs(p.y)-6)))-16;
+float edge = smoothstep(-.02,.02,side)*(1-hub);
+float water = max(saturate(NvLevel*12)*(1-hub),edge);
+float dry = 1-water;
+float2 slab = p/float2(3.8,1.66);
+float book = 2*abs(frac(slab.x*.5)-.5);
+float stock = frac(sin(dot(floor(slab*float2(.5,1)),float2(53.37,81.735)))*1874.33);
+float2 chart = (float2(book,frac(slab.y))*float2(.68,.26)+stock)*float2(1,-1);
+float3 stone = Texture2DSample(NvQuarry,NvQuarrySampler,chart).rgb;
+float3 grit = Texture2DSample(NvGrain,NvGrainSampler,p*float2(.32,-.32)).rgb;
+float worn = Texture2DSample(NvGrain,NvGrainSampler,p*float2(.055,-.055)).b;
+float river = min(abs(abs(p.y)-15),abs(abs(p.y)-5))-.7;
+float2 border = (.5-abs(frac(slab)-.5))*float2(3.8,1.66);
+float joint = min(min(border.x,border.y),abs(river));
+float footprint = max(.0005,length(fwidth(p)));
+float width = max(.011,footprint);
+float seam = (1-smoothstep(.001,width,joint))*.011/width;
+float band = 1-smoothstep(-width*.55,width*.55,river);
+float3 white = float3(.515,.594,.707)*pow(stone.r,1.42)*(.87+stock*.26);
+float3 green = float3(.106,.249,.189)*pow(stone.g,1.55);
+float3 marble = lerp(white,green,band)*(1-.82*seam);
+float r = length(p-float2(0,30.5));
+float angle = atan2(p.x,p.y-30.5);
+float disk = 1-smoothstep(1.597,1.607,r);
+float dots = (1-smoothstep(.019,.031,abs(r-1.38)))*(1-smoothstep(.02,.085,abs(sin(angle*16))));
+float coin = 1-smoothstep(.008,.018,min(abs(r-1.201),abs(r-1.56)));
+float laurel = 1-smoothstep(.009,.017,abs(r-1.381-.105*sin(angle*16)));
+float gold = hub*saturate(coin+dots+laurel);
+marble = lerp(marble,green*1.18,disk*smoothstep(1.156,1.18,r));
+marble = lerp(marble,float3(.75,.39,.092)*(.5+.5*stone.b),gold);
+float3 absorption = exp(-float3(9.3,5.7,4.1)*(NvLevel+.056)/max(.12,abs(NvEye.z)));
+float3 bottom = marble*.19*absorption*(1-edge);
+float2 alt = abs(p);
+float pierDist = length(max(abs(alt-float2(15.2,11.5))-float2(2.29,2.69),float2(0,0)));
+float colDist = min(length(alt-float2(14.6,2.2)),length(alt-float2(14.6,6.6)))-.7936;
+colDist = max(0,min(colDist,length(alt-float2(10.6,17.4))-.704));
+float seamShadow = .55*exp(-min(pierDist,colDist)/.077);
+float contact = 1-(seamShadow+.34*exp(-min(pierDist/.64,colDist/.41)))*(1-.65*water);
+float3 surface = lerp(marble*(.442-.235*fire),bottom+float3(.0021,.0116,.0185),water);
+surface *= (.53+.47*contact);
+float2 chop = Texture2DSample(NvGrain,NvGrainSampler,p*float2(.034,-.034)+sceneTime*.009).rg-.5;
+float2 swell = sin(p*float2(2.3,3.6)+p.yx*float2(-1.6,.94)+sceneTime*float2(1.7,-1.24));
+// RG holds signed slopes from the centimetre-scale wave field. Neutral is
+// exactly 128 rather than half of 255. B is the light under burning pitch.
+float2 flowUV = p/float2(36,48)+.5;
+float3 response = Texture2DSample(NvFlow,NvFlowSampler,flowUV).rgb;
+float extent = max(abs(flowUV.x-.5),abs(flowUV.y-.5));
+float2 wake = (response.rg*255-128)*(.18/127)*NvWakes*water*(1-smoothstep(.462,.498,extent));
+float2 slope = ((grit.rg-.5)*.027+(stone.rg-.5)*.0068)*dry+(chop*.025+swell*.0051)*water;
+slope += wake*(1-.81*NvReveal);
+NvSlope = normalize(float3(slope.x,slope.y,1));
+NvRoughness = lerp(.135+.118*grit.b-.085*smoothstep(.61,.81,worn)+seam*.28+.048*hub,.061,water);
+NvRoughness += min(.055,length(wake)*.44);
+NvMetal = gold*.7;
+NvSpec = lerp(.59,.318,water);
+// When the Empress fractures, only the reflected queen tells the truth.
+// Even the dry and burning floors briefly take the polish of black glass.
+NvRoughness = lerp(NvRoughness,.073+seam*.092,NvReveal);
+NvSpec = lerp(NvSpec,.83,NvReveal);
+surface *= 1-.32*NvReveal;
+NvAO = contact;
+float3 seep = float3(.922,.176,.013)*fire*exp(-17*abs(river))*stone.g*1.73;
+float hot = abs(p.y-NvHotLine);
+float lit = (1-smoothstep(.675,.7,hot))*fire;
+float2 fault = Texture2DSample(NvQuarry,NvQuarrySampler,p*float2(.23,-.49)+sceneTime*float2(.043,.091)).gb;
+float cracks = exp(-16*abs(fault.x-.48))+exp(-24*abs(fault.y-.49));
+float lip = exp(-15*abs(hot-.7));
+float3 magma = (float3(1,.057,.009)*(3.2*cracks+.51)+float3(3,1.55,.255)*lip)*lit;
+float3 haze = float3(.066,.167,.198)*moon*exp(-24*abs(NvEye.z))*smoothstep(13,24,abs(p.y));
+float3 crest = float3(.16,.222,.259)*min(.17,length(wake))*(1-.7*NvReveal);
+float3 scatter = float3(.0013,.0042,.0086)*moon*water*(.63+.37*grit.b);
+// Match the stamina bonus at the original 5 m radius. Mirror symmetry leaves
+// only four possible sources in any quadrant. The other eight are at least
+// five metres distant. Each source still follows its own gameplay bit.
+uint farSide = p.y < 0 ? 1u : 0u;
+uint rightSide = p.x >= 0 ? 1u : 0u;
+uint4 rings = uint4(farSide*10u+rightSide,2u+farSide*5u+rightSide*2u,
+                    3u+farSide*5u,5u+rightSide);
+uint bits = (uint)round(NvLampMask);
+float4 litRings = (uint4(bits,bits,bits,bits)>>rings)&1u;
+[branch] if (NvDawn>=0) {
+    float4 snuffRow = (float4(15,5,9,0)*sign(p.y)+15)/30;
+    litRings *= 1-smoothstep(2.48+.47*snuffRow,3.02+.48*snuffRow,NvDawn);
+}
+float4 across = alt.x-float4(7.5,10.5,0,5);
+float4 along = alt.y-float4(15,5,9,0);
+float4 weight = saturate(1-(across*across+along*along)*.04);
+float pulse = 1+.04*sin(9*sceneTime+.61*p.x+.42*p.y);
+float lampFlux = dot(weight*weight,litRings)*pulse;
+float pool = lampFlux*(dry+.035)*(1-.82*fire)*(1-hub);
+float3 lamplight = marble*float3(.97,.57,.23)*pool*.265*contact;
+NvLight = haze+seep+magma + .044*marble*dry*contact + crest + scatter + lamplight;
+[branch] if (NvDawn<0 && NvReveal<.5 && hub<.5) {
+    // The submerged marble receives little light. The moving skin of the
+    // water still catches a little honey from each lit, five-metre pool.
+    // Keep this broad so the mirrored lamps and flames remain sharp.
+    [branch] if (moon>.5) {
+        float creases = 1-smoothstep(.028,.33,abs(swell.x+.83*swell.y));
+        float flecks = .75+.48*creases*(1-smoothstep(.045,.23,footprint))+.23*saturate(length(wake)*9);
+        float view = .74+.26*smoothstep(.04,.44,abs(NvEye.z));
+        float3 amber = float3(.032,.016,.0042)*lampFlux*(1-.12*smoothstep(.09,.22,NvLevel));
+        float3 pitchLight = float3(.073,.026,.005)*response.b*NvWakes;
+        NvLight += (amber+pitchLight)*flecks*view*water*(1-edge)*contact;
+    }
+    // A lighter brass return against the red floor. Leave the active
+    // river and both of its edges at their old contrast.
+    if (fire>.5) {
+        float brass = lampFlux*smoothstep(.97,1.95,hot)*dry*contact;
+        NvLight += float3(.019,.013,.0056)*brass*(.56+.68*stone.r);
+    }
+}
+[branch] if (NvDawn>=0 && hub<.5) {
+    // Trace each paving point back along the same sun used for the
+    // material, actor light and shafts. Solve for the tangential window
+    // coordinate on the seven actual facets, including their obliquity.
+    float sweep = smoothstep(.26,2.48,NvDawn);
+    float settle = smoothstep(.94,3.42,NvDawn);
+    float footprintX = min(.48,footprint*.57);
+    float2 pt = p + slope*water*.96;
+    float through = 0;
+    [unroll] for (int blade=-3;blade<=3;++blade) {
+        float az = float(blade)*.448798951;
+        float sa = sin(az), ca = cos(az);
+        float offset = (pt.x+.072*(pt.y+28)-6.76*(sa-.072*ca))/(ca+.072*sa);
+        float travel = pt.y+28+6.76*ca-offset*sa;
+        float litHeight = NvLevel+NvSunSlope*travel-5.6;
+        float blur = .046+max(0,travel)*.0069+footprintX;
+        float head = length(float2(offset,max(0,litHeight-5.11)))-.79;
+        float arch = 1-smoothstep(-blur,blur,max(-litHeight,head));
+        float mullion = .86+.14*cos(offset*19.883498)*(1-smoothstep(.06,.37,blur));
+        float time = NvDawn-.139*abs(blade)-.028*travel;
+        float direct = smoothstep(.48,1.66,time)*(.52+.48*ca);
+        through += arch*mullion*direct;
+    }
+    float3 honey = lerp(float3(1,.359,.081),float3(1,.681,.326),settle);
+    NvLight += honey*through*(.051+.66*marble*dry+.047*water)*contact;
+    surface *= (.805+.195*settle)*(1-.17*smoothstep(6,14,p.x));
+    NvRoughness = lerp(NvRoughness,.115+.23*seam,.34*dry*settle);
+    NvSpec += (.11+.088*water)*sweep;
+
+    // The browser ceremony sent two white ripples out to 32 m in
+    // 2.7 seconds. Keep them low against the stone and clear them
+    // entirely in the still image under the final result.
+    if (NvDawn<2.92) {
+        float age = saturate((NvDawn-.22)/2.7);
+        float2 radial = p-float2(-3.71,2.58);
+        float radius = 32*(.08+.92*(1-(1-age)*(1-age)));
+        float lobe = cos(9*atan2(radial.x,radial.y+.0001));
+        float range = length(radial)+(.06+.19*age)*lobe;
+        float2 distanceToBand = abs(float2(range-radius,range-radius*.93));
+        float2 veil = 1-smoothstep(0,float2(.24,.087)+radius*.025+min(.34,footprint),distanceToBand);
+        float energy = smoothstep(0,.12,age)*(1-smoothstep(.27,1,age));
+        NvLight += float3(.162,.141,.109)*dot(veil,float2(1,.64))*energy*contact;
+    }
+}
+return saturate(surface);

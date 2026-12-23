@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigil · The Bellfounder</title>
+<style>
+:root{color-scheme:dark;--ground:#131416;--gold:#e8bd74;--bone:#fff1d7;--faint:#c0b5a5;--rail:#574939}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1640px;background:var(--ground);padding:clamp(18px,4vw,64px);color:var(--bone);font:16px/1.5 'Segoe UI',sans-serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{padding:14px 0;border-block:1px solid var(--rail);color:var(--faint);font-size:.88rem}
+header strong,figcaption,h2{color:var(--gold);font:500 12px/1.5 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.17em}
+h1,h3{font:normal clamp(38px,5vw,76px)/1.1 Georgia,serif;margin:.48em 0 .16em}
+h3{font-size:1.6rem;margin:.9em 0 .5em}
+h2{margin-top:26px}
+h3 small{color:var(--faint);font:normal .92rem/1.4 'Segoe UI',sans-serif;margin-left:1.5em;white-space:nowrap}
+p{max-width:85ch;margin:.2rem 0;color:var(--faint)}
+button,select{font:inherit;color:inherit;padding:.4em .75em;border:1px solid var(--rail);background:#241f1c;cursor:pointer;min-height:44px}
+button:hover,select:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav{margin:1.8rem 0 .58rem}
+nav section{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+nav span{color:var(--faint);font-size:.92rem}
+a{color:inherit;text-decoration-color:var(--rail);text-underline-offset:4px}
+a:hover{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.9vw,28px)}
+figure{margin:0}
+.grid img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#0f1012}
+figcaption{margin-top:12px;padding:10px 0;border-top:1px solid var(--rail)}
+#views a{display:block}
+#views .wide{aspect-ratio:16/9}
+#notes{min-height:3.4em;margin-top:14px}
+details{border-top:1px solid var(--rail);padding:1.15rem 0}
+summary{cursor:pointer;color:var(--gold)}
+#refs{margin-top:1.25rem}
+#refs img{aspect-ratio:16/9}
+#refs a,.maps a{text-decoration:none}
+#refs span,.maps span{display:block;color:var(--faint);margin-top:.45rem;font-size:.94rem}
+#refs b{display:block;font-weight:500;margin-top:.75rem}
+.maps img{aspect-ratio:5/2;object-fit:cover}
+@media(max-width:800px){body{font-size:15px}.grid{grid-template-columns:1fr}h3 small{display:block;margin:.55rem 0}nav span{display:none}nav section{gap:6px}select{max-width:60vw;flex:1}#notes{margin-bottom:18px}#refs span,.maps span{margin:0 0 1rem}header{gap:.5em}}
+</style>
+<header><strong>Constantinople · Vigil</strong><span>Foundry studies &nbsp; / &nbsp; Metal and light</span></header>
+<main>
+  <h1>The Bellfounder</h1>
+  <p>One camera and pose under three nave skies. Compare the broken outline of the bell, the light along the worn edges and the way the gold catches a second reflection.</p>
+  <nav aria-label="Study">
+    <section><button type="button" id="prev" aria-label="Previous study">←</button><select id="shot" aria-label="View"></select><button type="button" id="next" aria-label="Next study">→</button></section>
+    <span id="position"></span>
+  </nav>
+  <div class="grid" id="views">
+    <figure><figcaption>Gilded</figcaption><a><img></a></figure>
+    <figure><figcaption>Drowned</figcaption><a><img></a></figure>
+    <figure><figcaption>Burning</figcaption><a><img></a></figure>
+  </div>
+  <p id="notes" aria-live="polite"></p>
+  <details open><summary>Visual references from the original project</summary><div id="refs" class="grid">{{REFERENCES}}</div></details>
+  {{CONTACTS}}
+  <details><summary>Material maps at 1,024 × 1,024</summary>{{MATERIALS}}
+    <p>The colour maps multiply the metal tint in linear space. White in the roughness channel gives a roughness of 0.60. Oxide coverage counts pixels below 0.70 in the unscaled metallic channel.</p>
+  </details>
+</main>
+<footer><p>Blender Cycles with the game’s HDR probes and lighting colours. The engine adds its own exposure, reflections, particles and bloom.</p>{{VISIBILITY}}<a href="{{DATA}}">Map checks</a></footer>
+<script>
+const sets = {{SETS}};
+const el = key => document.getElementById(key);
+const picker = el("shot");
+for (const [i,shot] of sets.entries()) picker.add(new Option(shot.name, String(i)));
+const files = [...document.querySelectorAll("#views img")];
+function select(index) {
+  index = (index + sets.length) % sets.length;
+  const shot = sets[index];
+  picker.selectedIndex = index;
+  files.forEach((image, i) => {
+    image.src = shot.files[i];
+    image.className = shot.wide ? "wide" : "";
+    image.alt = shot.name + " in the " + ["gilded", "drowned", "burning"][i] + " nave";
+    image.parentNode.href = shot.files[i];
+  });
+  el("notes").textContent = shot.caption;
+  el("position").textContent = (index+1) + " / " + sets.length + "   ·   Open any frame at full size";
+}
+picker.onchange = () => select(picker.selectedIndex);
+el("prev").onclick = () => select(picker.selectedIndex-1);
+el("next").onclick = () => select(picker.selectedIndex+1);
+addEventListener("keydown", event => {
+  if (event.target === picker || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+  if (!["ArrowLeft","ArrowRight"].includes(event.key)) return;
+  select(picker.selectedIndex + (event.key==="ArrowLeft" ? -1 : 1));
+  event.preventDefault();
+});
+select(0);
+</script>
+</html>

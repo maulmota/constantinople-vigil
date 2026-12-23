@@ -1,0 +1,350 @@
+{
+  "mace_1": {
+    "keys": 64,
+    "beforeMm": 3.37,
+    "afterMm": 0.0,
+    "shiftMm": 9.0
+  },
+  "mace_2": {
+    "keys": 63,
+    "beforeMm": 3.37,
+    "afterMm": 0.0,
+    "shiftMm": 9.0
+  },
+  "mace_3": {
+    "keys": 69,
+    "beforeMm": 44.98,
+    "afterMm": 0.0,
+    "shiftMm": 58.0
+  },
+  "mace_heavy": {
+    "keys": 89,
+    "beforeMm": 44.99,
+    "afterMm": 0.0,
+    "shiftMm": 58.0
+  },
+  "bell_check": {
+    "keys": 58,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "peal": {
+    "keys": 74,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "vespers": {
+    "keys": 56,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "great_bell": {
+    "keys": 94,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "execute": {
+    "keys": 109,
+    "beforeMm": 45.0,
+    "afterMm": 0.0,
+    "shiftMm": 58.0
+  },
+  "guard": {
+    "keys": 188,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "charge": {
+    "keys": 92,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "guard_hit": {
+    "keys": 46,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "perfect_guard": {
+    "keys": 53,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "guard_break": {
+    "keys": 103,
+    "beforeMm": 6.07,
+    "afterMm": 0.0,
+    "shiftMm": 12.0
+  },
+  "idle": {
+    "keys": 253,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "idle_combat": {
+    "keys": 209,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "walk_f": {
+    "keys": 49,
+    "beforeMm": 80.51,
+    "afterMm": 0.0,
+    "shiftMm": 90.0
+  },
+  "walk_b": {
+    "keys": 49,
+    "beforeMm": 29.63,
+    "afterMm": 0.0,
+    "shiftMm": 36.0
+  },
+  "walk_l": {
+    "keys": 53,
+    "beforeMm": 24.66,
+    "afterMm": 0.0,
+    "shiftMm": 34.0
+  },
+  "walk_r": {
+    "keys": 53,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "walk_fl": {
+    "keys": 51,
+    "beforeMm": 39.23,
+    "afterMm": 0.0,
+    "shiftMm": 48.0
+  },
+  "walk_fr": {
+    "keys": 51,
+    "beforeMm": 59.53,
+    "afterMm": 0.0,
+    "shiftMm": 70.0
+  },
+  "walk_bl": {
+    "keys": 51,
+    "beforeMm": 33.9,
+    "afterMm": 0.0,
+    "shiftMm": 43.0
+  },
+  "walk_br": {
+    "keys": 51,
+    "beforeMm": 27.57,
+    "afterMm": 0.0,
+    "shiftMm": 35.0
+  },
+  "run_f": {
+    "keys": 35,
+    "beforeMm": 117.78,
+    "afterMm": 0.0,
+    "shiftMm": 134.0
+  },
+  "run_b": {
+    "keys": 35,
+    "beforeMm": 96.3,
+    "afterMm": 0.0,
+    "shiftMm": 108.0
+  },
+  "run_l": {
+    "keys": 39,
+    "beforeMm": 15.67,
+    "afterMm": 0.0,
+    "shiftMm": 23.0
+  },
+  "run_r": {
+    "keys": 39,
+    "beforeMm": 14.35,
+    "afterMm": 0.0,
+    "shiftMm": 20.0
+  },
+  "run_fl": {
+    "keys": 37,
+    "beforeMm": 61.41,
+    "afterMm": 0.0,
+    "shiftMm": 72.0
+  },
+  "run_fr": {
+    "keys": 37,
+    "beforeMm": 102.28,
+    "afterMm": 0.0,
+    "shiftMm": 128.0
+  },
+  "run_bl": {
+    "keys": 37,
+    "beforeMm": 69.3,
+    "afterMm": 0.0,
+    "shiftMm": 88.0
+  },
+  "run_br": {
+    "keys": 37,
+    "beforeMm": 43.66,
+    "afterMm": 0.0,
+    "shiftMm": 52.0
+  },
+  "sprint": {
+    "keys": 31,
+    "beforeMm": 118.58,
+    "afterMm": 0.0,
+    "shiftMm": 134.0
+  },
+  "start_f": {
+    "keys": 23,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "start_l": {
+    "keys": 23,
+    "beforeMm": 52.94,
+    "afterMm": 0.0,
+    "shiftMm": 69.0
+  },
+  "start_r": {
+    "keys": 23,
+    "beforeMm": 6.44,
+    "afterMm": 0.0,
+    "shiftMm": 12.0
+  },
+  "start_b": {
+    "keys": 23,
+    "beforeMm": 77.25,
+    "afterMm": 0.0,
+    "shiftMm": 93.0
+  },
+  "stop_l": {
+    "keys": 29,
+    "beforeMm": 69.03,
+    "afterMm": 0.0,
+    "shiftMm": 80.0
+  },
+  "stop_r": {
+    "keys": 29,
+    "beforeMm": 68.3,
+    "afterMm": 0.0,
+    "shiftMm": 80.0
+  },
+  "pivot_l": {
+    "keys": 24,
+    "beforeMm": 13.38,
+    "afterMm": 0.0,
+    "shiftMm": 19.0
+  },
+  "pivot_r": {
+    "keys": 24,
+    "beforeMm": 9.75,
+    "afterMm": 0.0,
+    "shiftMm": 15.0
+  },
+  "turn_l": {
+    "keys": 30,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "turn_r": {
+    "keys": 30,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "hit_light_f": {
+    "keys": 23,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "hit_light_b": {
+    "keys": 23,
+    "beforeMm": 7.91,
+    "afterMm": 0.0,
+    "shiftMm": 13.0
+  },
+  "hit_light_l": {
+    "keys": 23,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "hit_light_r": {
+    "keys": 23,
+    "beforeMm": 0.0,
+    "afterMm": 0.0,
+    "shiftMm": 0.0
+  },
+  "hit_heavy_f": {
+    "keys": 49,
+    "beforeMm": 21.8,
+    "afterMm": 0.0,
+    "shiftMm": 29.0
+  },
+  "hit_heavy_b": {
+    "keys": 49,
+    "beforeMm": 98.67,
+    "afterMm": 0.0,
+    "shiftMm": 123.0
+  },
+  "hit_heavy_l": {
+    "keys": 49,
+    "beforeMm": 14.13,
+    "afterMm": 0.0,
+    "shiftMm": 22.0
+  },
+  "hit_heavy_r": {
+    "keys": 49,
+    "beforeMm": 3.31,
+    "afterMm": 0.0,
+    "shiftMm": 9.0
+  },
+  "staggered": {
+    "keys": 115,
+    "beforeMm": 36.2,
+    "afterMm": 0.0,
+    "shiftMm": 44.0
+  },
+  "dodge_f": {
+    "keys": 31,
+    "beforeMm": 143.6,
+    "afterMm": 0.0,
+    "shiftMm": 171.0
+  },
+  "dodge_b": {
+    "keys": 31,
+    "beforeMm": 125.6,
+    "afterMm": 0.0,
+    "shiftMm": 145.0
+  },
+  "dodge_l": {
+    "keys": 31,
+    "beforeMm": 73.94,
+    "afterMm": 0.0,
+    "shiftMm": 85.0
+  },
+  "dodge_r": {
+    "keys": 31,
+    "beforeMm": 64.43,
+    "afterMm": 0.0,
+    "shiftMm": 75.0
+  },
+  "dodge": {
+    "keys": 31,
+    "beforeMm": 143.6,
+    "afterMm": 0.0,
+    "shiftMm": 171.0
+  },
+  "flask": {
+    "keys": 73,
+    "beforeMm": 13.03,
+    "afterMm": 0.0,
+    "shiftMm": 20.0
+  }
+}

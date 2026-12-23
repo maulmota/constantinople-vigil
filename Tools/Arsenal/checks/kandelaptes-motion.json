@@ -1,0 +1,11 @@
+{
+  "flask": {
+    "hand_r_miss": 0.0,
+    "hand_r_bend": 62.003568,
+    "hand_l_miss": 0.0,
+    "hand_l_bend": 34.417096,
+    "lip_miss": 0.0,
+    "delta_r": 12.562,
+    "delta_l": 3.892
+  }
+}

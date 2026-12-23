@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Niketas · Character reference</title>
+<style>
+:root{--ink:#172d2a;--teal:#194d46;--muted:#51635f;--paper:#f7f6f1;--line:#cdd3c9;--gold:#a1531d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button,a{color:inherit}button{font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:auto}
+a{text-underline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid #cf7625;outline-offset:3px}
+main{max-width:1680px;margin:auto;padding:0 clamp(16px,4vw,62px) 42px}
+header,footer,.bar,.toolbar,.links,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.bar,.toolbar{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:22px 0 18px}
+.eyebrow,.caption span,header strong{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+header strong{display:flex;align-items:center;gap:11px}
+svg{width:26px;height:26px}
+.links{font-size:14px;gap:22px}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:24px;padding:36px 0 28px}
+.eyebrow{color:var(--gold)}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1{font:normal clamp(48px,6vw,96px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:7px 0 0}
+.intro p{max-width:54ch;font-size:clamp(16px,1.35vw,20px);line-height:1.4}
+.intro small{display:block;color:var(--muted);margin-top:9px}
+.bar{margin:0 0 22px;border-top:1px solid var(--line);padding-top:20px}
+nav{gap:6px}
+nav button,dialog button,#orbit{font-size:14px;border:1px solid var(--line);background:none;border-radius:24px;padding:7px 16px}
+nav button[aria-pressed=true],nav button:hover{color:white;background:var(--teal);border-color:var(--teal)}
+#orbit{background:var(--teal);border-color:var(--teal);color:white;white-space:nowrap}
+#orbit:hover{background:var(--ink)}
+#hint{font-size:14px;color:var(--muted)}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(12px,1.5vw,28px)}
+article:not([hidden]){display:flex;flex-direction:column}
+article.selected .photo{box-shadow:0 0 0 3px var(--gold)}
+.photo{display:block;background:#e6e6e2;cursor:zoom-in;border-radius:5px;overflow:hidden}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.caption{flex:1;display:flex;flex-direction:column;padding:16px 0 0}
+.caption span{color:var(--gold);font-size:11px}
+h2{font:normal clamp(22px,2vw,32px)/1.2 Georgia,serif;margin:5px 0 8px;letter-spacing:-.02em}
+.caption small{display:block;color:var(--teal);font:13px ui-monospace,monospace;margin-bottom:9px}
+.caption p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.pin{padding:10px 0 0;background:none;border:0;border-top:1px solid var(--line);text-align:left;color:var(--teal);font-size:14px;font-weight:600;margin-top:auto}
+.pin:before{content:"+ ";font:18px monospace}
+.pin:hover,.pin[aria-pressed=true]{color:var(--gold)}
+.pin[aria-pressed=true]:before{content:"✓ "}
+aside{padding:22px 0;margin-top:40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+aside h2{color:var(--ink)}
+aside ul{margin:6px 0;padding-left:1.3em}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:16px 0}
+dialog{border:0;background:#102422;color:#f5f4ee;width:100%;max-width:none;height:100%;max-height:none;padding:16px;margin:0}
+dialog[open]{display:flex;flex-direction:column;gap:14px}
+body:has(dialog[open]){overflow:hidden}
+.toolbar{flex:none;gap:9px}
+.toolbar button{padding:6px 13px;border-color:#718482}
+.toolbar button:not(:disabled):hover{background:#365551}
+#close{background:#f5f4ee;color:var(--ink)}
+#close:hover{color:white}
+#pair{display:flex;gap:14px;flex:1;min-height:0}
+figure{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.window{overflow:hidden;min-height:0;flex:1;display:grid;place-items:center;background:#0d1b1a;border-radius:4px;touch-action:none}
+.window img{width:100%;height:100%;max-height:100%;object-fit:contain;min-height:0;user-select:none;cursor:zoom-in}
+.window{grid-template: minmax(0,1fr) / minmax(0,1fr)}
+figcaption{font-size:14px;color:#d4dedb}
+figcaption a{display:inline-block;color:white;margin-right:10px;font-weight:600}
+@media(max-width:1050px){#board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:1fr;gap:16px;padding:22px 0}nav button{padding:6px 11px}#pair{gap:6px}dialog{padding:10px}.toolbar{gap:6px}figcaption{font-size:12px}}
+@media(max-width:480px){#board{grid-template-columns:minmax(0,1fr)}.toolbar .links{gap:5px}#pair:has(figure+figure){flex-direction:column}figure{min-height:0}figcaption{max-height:70px;overflow:auto}}
+@media print{nav,.bar,button,dialog{display:none !important}#board{grid-template-columns:repeat(3,1fr)}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2H2v8M18 2h8v8M10 26H2v-8M18 26h8v-8"/><circle cx="14" cy="14" r="7"/><path d="M7 14h14M14 7v14"/></svg>Character reference</strong>
+<div class="links"><button id="orbit" hidden>Compare angles</button><a href="HANDOFF.md">Artist notes</a><a href="manifest.json">Manifest</a></div>
+</header>
+<div class="intro">
+<div><div class="eyebrow">10 views &nbsp;·&nbsp; Complete</div><h1>Niketas</h1></div>
+<div><p>Niketas, a 28-year-old Byzantine man, weathered palace swordsman born in Thessaloniki serving in Constantinople in 1150. Long narrow olive face, strongly defined high cheekbones, pronounced straight high nasal bridge, deep brown eyes, wide black brows with a slight downward sweep at the outer edges. Thick short dark brown hair in unruly compact rounded curls pulled up from forehead, one stray lock falling just right of center. Clean-shaven with faint dark stubble. Tiny healed vertical split in the middle of the lower lip. Deep cobalt blue wool tunic with a narrow embroidered gold collar, dark brass lamellar chest plates worn bright at the edges. A narrow belt and brown leather boots.</p><small>Soft studio portrait photographs in natural colour for sculpt and fabric reference. The menu icon uses the first game&#x27;s painted finish.</small></div>
+</div>
+<div class="bar"><nav aria-label="View group"></nav><span id="hint" role="status">Open an image at full resolution.</span></div>
+<section id="board" aria-label="Reference images"><article data-group="Source" id="icon-style">
+<a class="photo" href="images/icon-style.webp" aria-label="Inspect Icon style">
+<img src="images/icon-style.webp" alt="Icon style" loading="lazy" width="512" height="512"></a>
+<div class="caption"><span>Source &nbsp; / &nbsp; 512 × 512</span>
+<h2>Icon style</h2><p>Keep the warm rim light and textured dark field of the original menu art. The face belongs to a different character.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Head" id="head-front" data-azimuth="0">
+<a class="photo" href="images/head-front.png" aria-label="Inspect Head front">
+<img src="images/head-front.png" alt="Head front" loading="lazy" width="1086" height="1448"></a>
+<div class="caption"><span>Head &nbsp; / &nbsp; 1086 × 1448</span>
+<h2>Head front</h2><small title="Target direction, not a measured camera">Az +0° · El +0°</small><p>A fine curl hangs above the left eyebrow. The lip crease, flecks on the opposite cheek and strong central brows distinguish him from the other men.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Head" id="head-three-quarter-right" data-azimuth="45">
+<a class="photo" href="images/head-three-quarter-right.png" aria-label="Inspect Head three quarter right">
+<img src="images/head-three-quarter-right.png" alt="Head three quarter right" loading="lazy" width="1086" height="1448"></a>
+<div class="caption"><span>Head &nbsp; / &nbsp; 1086 × 1448</span>
+<h2>Head three quarter right</h2><small title="Target direction, not a measured camera">Az +45° · El +0°</small><p>Short black curls with one front curl intact, near cheek mark and jaw consistent with front.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Head" id="head-profile-right" data-azimuth="90">
+<a class="photo" href="images/head-profile-right.png" aria-label="Inspect Head profile right">
+<img src="images/head-profile-right.png" alt="Head profile right" loading="lazy" width="1086" height="1448"></a>
+<div class="caption"><span>Head &nbsp; / &nbsp; 1086 × 1448</span>
+<h2>Head profile right</h2><small title="Target direction, not a measured camera">Az +90° · El +0°</small><p>The stray curl projects ahead of his forehead. This view shows the receding chin and the high bridge clearly.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Head" id="head-profile-left" data-azimuth="270">
+<a class="photo" href="images/head-profile-left.png" aria-label="Inspect Head profile left">
+<img src="images/head-profile-left.png" alt="Head profile left" loading="lazy" width="1086" height="1448"></a>
+<div class="caption"><span>Head &nbsp; / &nbsp; 1086 × 1448</span>
+<h2>Head profile left</h2><small title="Target direction, not a measured camera">Az -90° · El +0°</small><p>The cheek mole is lower than on the other side. His hair clears the ear before curling back to the nape.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Head" id="head-three-quarter-left" data-azimuth="315">
+<a class="photo" href="images/head-three-quarter-left.png" aria-label="Inspect Head three quarter left">
+<img src="images/head-three-quarter-left.png" alt="Head three quarter left" loading="lazy" width="1086" height="1448"></a>
+<div class="caption"><span>Head &nbsp; / &nbsp; 1086 × 1448</span>
+<h2>Head three quarter left</h2><small title="Target direction, not a measured camera">Az -45° · El +0°</small><p>Near cheek mark visible as well as the leading curl, temple and facial stubble. Use front marks to place individual moles.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Body" id="body-front" data-azimuth="0">
+<a class="photo" href="images/body-front.png" aria-label="Inspect Body front">
+<img src="images/body-front.png" alt="Body front" loading="lazy" width="887" height="1774"></a>
+<div class="caption"><span>Body &nbsp; / &nbsp; 887 × 1774</span>
+<h2>Body front</h2><small title="Target direction, not a measured camera">Az +0° · El +0°</small><p>Seven rows of brass lamellae meet the belt. Leave the shoulder plates independent of the torso for the sword arm.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Body" id="body-profile-right" data-azimuth="90">
+<a class="photo" href="images/body-profile-right.png" aria-label="Inspect Body profile right">
+<img src="images/body-profile-right.png" alt="Body profile right" loading="lazy" width="887" height="1774"></a>
+<div class="caption"><span>Body &nbsp; / &nbsp; 887 × 1774</span>
+<h2>Body profile right</h2><small title="Target direction, not a measured camera">Az +90° · El +0°</small><p>The lamellar shoulder flare covers the upper arm to mid-bicep. Use front for stance as the arms have relaxed.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Body" id="body-back" data-azimuth="180">
+<a class="photo" href="images/body-back.png" aria-label="Inspect Body back">
+<img src="images/body-back.png" alt="Body back" loading="lazy" width="887" height="1774"></a>
+<div class="caption"><span>Body &nbsp; / &nbsp; 887 × 1774</span>
+<h2>Body back</h2><small title="Target direction, not a measured camera">Az +180° · El +0°</small><p>The brown straps feed into the overlapping plates around his shoulders. Keep the high blue embroidered collar independent of the backplate.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article>
+<article data-group="Expression" id="menu">
+<a class="photo" href="images/menu.png" aria-label="Inspect Menu">
+<img src="images/menu.png" alt="Menu" loading="lazy" width="1122" height="1402"></a>
+<div class="caption"><span>Expression &nbsp; / &nbsp; 1122 × 1402</span>
+<h2>Menu</h2><p>The forehead curl, strong brows and small lip split survive the upward glance. Crop just above the lamellar for a square icon.</p>
+<button class="pin" hidden aria-pressed="false">Pin for comparison</button></div></article></section>
+<aside><h2>Before modeling</h2><p>Design height 177 cm (Design scale selected for the in-game rig. Accessories and hair add height.).</p><ul><li>The neutral body views outline the intended layers. The playable costume has been tailored for the existing combat rig and may differ. The requested camera targets are approximate.</li></ul></aside>
+<footer><span>Character reference &nbsp; / &nbsp; Niketas</span><a href="#board">Back to views ↑</a></footer>
+</main>
+<dialog aria-label="Image comparison">
+<div class="toolbar">
+<div class="links"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button><span id="position" aria-live="polite"></span></div>
+<div class="links"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button><button id="close">Close</button></div>
+</div>
+<div id="pair"></div>
+</dialog>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const tiles = [...document.querySelectorAll("article")];
+const dialog = $("dialog"), pair = $("#pair");
+let pinned = null, current, zoom = 1, offsetX = 0, offsetY = 0;
+const title = t => t.querySelector("h2").textContent;
+const visible = () => tiles.filter(t => !t.hidden && t !== pinned);
+const controls = [...new Set(["All", ...tiles.map(t => t.dataset.group)])];
+for (const group of controls) {
+  const b = document.createElement("button");
+  b.textContent = group;
+  b.setAttribute("aria-pressed", group === "All");
+  b.onclick = () => {
+    for (const item of $("nav").children) item.setAttribute("aria-pressed", item === b);
+    for (const t of tiles) t.hidden = group !== "All" && group !== t.dataset.group;
+  };
+  $("nav").append(b);
+}
+function refresh() {
+  $("#hint").textContent = pinned ? title(pinned) + " pinned. Open another view to compare." :
+    "Select an image to inspect it, or pin two views to compare.";
+  for (const t of tiles) {
+    const b = t.querySelector(".pin");
+    b.hidden = false;
+    b.setAttribute("aria-pressed", pinned === t);
+    b.textContent = t === pinned ? "Unpin" : pinned ? "Compare with pinned view" : "Pin for comparison";
+    t.classList.toggle("selected", pinned === t);
+  }
+}
+function transform() {
+  const limit = (zoom - 1) / 2;
+  const clamp = n => Math.max(-limit, Math.min(limit, n));
+  offsetX = clamp(offsetX);
+  offsetY = clamp(offsetY);
+  for (const img of pair.querySelectorAll("img")) {
+    img.style.transform = "translate(" + offsetX*100 + "%," + offsetY*100 + "%) scale(" + zoom + ")";
+    img.style.cursor = zoom > 1 ? "grab" : "zoom-in";
+  }
+  $("#fit").textContent = zoom === 1 ? "Fit" : Math.round(zoom * 100) + "% · Fit";
+  $("#out").disabled = zoom <= 1;
+  $("#in").disabled = zoom >= 8;
+}
+function setZoom(scale) {
+  const before = zoom;
+  zoom = Math.min(8, Math.max(1, scale));
+  offsetX *= zoom / before;
+  offsetY *= zoom / before;
+  transform();
+}
+function pane(t) {
+  const figure = document.createElement("figure"), frame = document.createElement("div");
+  frame.className = "window";
+  const img = t.querySelector("img").cloneNode();
+  img.loading = "eager";
+  img.draggable = false;
+  frame.append(img);
+  let drag;
+  frame.onpointerdown = e => {
+    frame.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, ox: offsetX, oy: offsetY };
+  };
+  frame.onpointermove = e => {
+    if (!drag) return;
+    offsetX = drag.ox + (e.clientX - drag.x) / frame.clientWidth;
+    offsetY = drag.oy + (e.clientY - drag.y) / frame.clientHeight;
+    transform();
+  };
+  frame.onpointerup = e => {
+    if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) setZoom(zoom === 1 ? 2 : 1);
+    drag = null;
+  };
+  frame.onpointercancel = () => { drag = null; };
+  const caption = document.createElement("figcaption"), a = document.createElement("a");
+  a.href = img.src; a.textContent = title(t) + " ↗"; a.target = "_blank"; a.rel = "noopener";
+  const angles = t.querySelector("small");
+  caption.append(a, angles ? angles.textContent + " · " : "", t.querySelector("p").textContent);
+  figure.append(frame, caption);
+  return figure;
+}
+function show(t) {
+  turn = null;
+  current = t;
+  if (t === pinned) {
+    pinned = null;
+    refresh();
+  }
+  const set = visible();
+  pair.replaceChildren(...(pinned ? [pane(pinned), pane(t)] : [pane(t)]));
+  $("#prev").disabled = $("#next").disabled = set.length <= 1;
+  $("#position").textContent = (set.indexOf(t) + 1) + " / " + set.length;
+  if (!dialog.open) { setZoom(1); dialog.showModal(); }
+  transform();
+}
+const pairs = [];
+const seen = new Set();
+for (const head of tiles.filter(t => t.dataset.group === "Head" && t.hasAttribute("data-azimuth"))) {
+  const az = head.dataset.azimuth;
+  const body = tiles.find(t => t.dataset.group === "Body" && t.dataset.azimuth === az);
+  if (body && !seen.has(az)) {
+    pairs.push({head, body, az: Number(az)});
+    seen.add(az);
+  }
+}
+let turn = null;
+function showAngle(index) {
+  turn = (index + pairs.length) % pairs.length;
+  const {head, body, az} = pairs[turn];
+  pair.replaceChildren(pane(head), pane(body));
+  $("#position").textContent = (az > 180 ? az - 360 : az) + "°  ·  " + (turn + 1) + " / " + pairs.length;
+  $("#prev").disabled = $("#next").disabled = false;
+  if (!dialog.open) { setZoom(1); dialog.showModal(); }
+  transform();
+}
+function move(step) {
+  if (turn !== null) { showAngle(turn + step); return; }
+  const set = visible();
+  if (set.length) show(set[(set.indexOf(current) + step + set.length) % set.length]);
+}
+if (typeof dialog.showModal === "function") {
+  if (pairs.length > 1) {
+    $("#orbit").hidden = false;
+    $("#orbit").onclick = () => showAngle(0);
+    dialog.onclose = () => { turn = null; };
+  }
+  for (const t of tiles) {
+    t.querySelector(".photo").onclick = e => {
+      if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); show(t); }
+    };
+    t.querySelector(".pin").onclick = () => {
+      if (pinned && pinned !== t) show(t);
+      else { pinned = t === pinned ? null : t; refresh(); }
+    };
+  }
+  refresh();
+  $("#next").onclick = () => move(1);
+  $("#prev").onclick = () => move(-1);
+  $("#fit").onclick = () => setZoom(1);
+  $("#out").onclick = () => setZoom(zoom / 1.5);
+  $("#in").onclick = () => setZoom(zoom * 1.5);
+  $("#close").onclick = () => dialog.close();
+  dialog.onkeydown = e => {
+    if (e.key === "ArrowRight") move(1);
+    if (e.key === "ArrowLeft") move(-1);
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "shot": {
+    "id": "head-front",
+    "group": "Head",
+    "guide": "Front, neutral jaw, level eyes, straight gaze. Read both ears, hairline and chin.",
+    "references": [],
+    "target": {
+      "azimuth_deg": 0,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-front.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+  "prompt": "Generate a single ultra-realistic studio photograph as a sculptor's reference, vertical 3:4, high resolution. Exactly one real-looking original person. Irene, a 47-year-old Byzantine woman, choir leader and keeper of the bells in Constantinople, 1150. Rich warm olive skin with laugh lines and lines across the brow, full lips, oval face tapering to a round chin, large hazel eyes under long slightly arched dark brows, soft wide nostrils. One small dark mole low on her right cheek, viewer left. Centre-parted dark hair greying at the temples, pulled back under a wrapped ivory silk kerchief fitted close to the skull. A very thin worn gold circlet worn on the ivory silk above forehead, with one small purple cabochon exactly at its centre. Both ears visible. Aubergine wool robe with a high neckline trimmed with a slender gold woven border. A bronze bell motif stitched at the throat. Soft boots, plain leather belt with a small pouch. Tight frontal head portrait, complete crown and chin and top of shoulders within the frame, face large and centered with just a handbreadth of neutral space above and either side. Level eye-height long lens, perfectly straight ahead, the camera square to the face. Level pupils looking directly into camera, mouth at rest closed and no smile, neutral eyebrows and jaw. Show ears, neck, hairline and realistic eye texture, natural blemishes, pores and fine hairs. Use balanced bright diffuse daylight illuminating both cheeks equally as a texture reference, soft neutral mid-grey seamless background. No dramatic rim light or cast shadows, no props, no airbrushing, no beauty makeup, no lettering or watermark.",
+  "source": null,
+  "inputs": {},
+  "note": "The low spot on her right cheek, centre part, grey temples and the purple cabochon are the four asymmetry and alignment checks."
+}

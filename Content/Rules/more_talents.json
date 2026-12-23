@@ -1,0 +1,322 @@
+{
+  "varangian": [
+    {
+      "name": "The Long Watch",
+      "tiles": [
+        {
+          "id": "oak_haft",
+          "label": "Bracing costs 25% less stamina"
+        },
+        {
+          "id": "ballast",
+          "label": "Halve pushback while braced"
+        },
+        {
+          "id": "iron_grip",
+          "label": "Trading a hit restores 8 stamina"
+        },
+        {
+          "id": "long_oath",
+          "label": "Iron Oath lasts 2 seconds longer"
+        },
+        {
+          "id": "hold_fast",
+          "label": "Hold Fast",
+          "text": "Once per Watch, Iron Oath ends to leave you at 1 health after a fatal hit."
+        }
+      ]
+    },
+    {
+      "name": "The Keel",
+      "tiles": [
+        {
+          "id": "broad_edge",
+          "label": "Widen axe sweeps by 15%"
+        },
+        {
+          "id": "axe_bite",
+          "label": "Your third cut inflicts bleeding"
+        },
+        {
+          "id": "long_keel",
+          "label": "Keel Splitter travels 1 metre farther"
+        },
+        {
+          "id": "keel_bell",
+          "label": "Keel Splitter leaves enemies rung"
+        },
+        {
+          "id": "breaker_wave",
+          "label": "Breaker Wave",
+          "text": "A fully charged axe sends a wave of bronze down the nave."
+        }
+      ]
+    },
+    {
+      "name": "The Blood Price",
+      "tiles": [
+        {
+          "id": "cornered",
+          "label": "Deal 12% more damage below half health"
+        },
+        {
+          "id": "oars_rest",
+          "label": "Kills return 8 stamina"
+        },
+        {
+          "id": "trade_fury",
+          "label": "Trading a hit grants 8 more fervour"
+        },
+        {
+          "id": "vengeance",
+          "label": "Trade to empower your next cut by 30%"
+        },
+        {
+          "id": "blood_price",
+          "label": "Blood Price",
+          "text": "Each Shipbreaker wave heals 15 on its first hit."
+        }
+      ]
+    }
+  ],
+  "spatharios": [
+    {
+      "name": "The Buckler",
+      "tiles": [
+        {
+          "id": "quick_parry",
+          "label": "Perfect parry lasts 25% longer"
+        },
+        {
+          "id": "parry_return",
+          "label": "A perfect parry restores 14 stamina"
+        },
+        {
+          "id": "guard_bite",
+          "label": "Buckler Bash deals 70% more stagger"
+        },
+        {
+          "id": "mirror_length",
+          "label": "Mirror Guard lasts 0.3 seconds longer"
+        },
+        {
+          "id": "mirror_bloom",
+          "label": "Mirror Bloom",
+          "text": "Mirror Guard sends a fan of glass at the attacker."
+        }
+      ]
+    },
+    {
+      "name": "The Silk Road",
+      "tiles": [
+        {
+          "id": "red_needle",
+          "label": "Needle Step draws blood"
+        },
+        {
+          "id": "long_thread",
+          "label": "Your bleeding lasts 2 seconds longer"
+        },
+        {
+          "id": "seam_rip",
+          "label": "Gain 12% critical chance against bleeding foes"
+        },
+        {
+          "id": "silk_sway",
+          "label": "Silk Cut reaches 1 metre farther"
+        },
+        {
+          "id": "scarlet_ribbon",
+          "label": "Scarlet Ribbon",
+          "text": "The last turn of Silk Cut deals double damage to bleeding enemies."
+        }
+      ]
+    },
+    {
+      "name": "The Messenger",
+      "tiles": [
+        {
+          "id": "light_sandals",
+          "label": "Dodging costs 15% less"
+        },
+        {
+          "id": "long_needle",
+          "label": "Needle Step travels 1 metre farther"
+        },
+        {
+          "id": "courier",
+          "label": "Kills grant a burst of speed"
+        },
+        {
+          "id": "quick_return",
+          "label": "A riposte refunds 2 seconds of Needle Step"
+        },
+        {
+          "id": "last_word",
+          "label": "Last Word",
+          "text": "A riposte that kills primes another riposte."
+        }
+      ]
+    }
+  ],
+  "melodos": [
+    {
+      "name": "The Chanter",
+      "tiles": [
+        {
+          "id": "ring_outward",
+          "label": "Peal reaches 2 metres farther"
+        },
+        {
+          "id": "bronze_choir",
+          "label": "Deal 20% more stagger to rung enemies"
+        },
+        {
+          "id": "low_note",
+          "label": "Rung lasts 2 seconds longer"
+        },
+        {
+          "id": "clear_tone",
+          "label": "A perfect guard rings everyone within 4 metres"
+        },
+        {
+          "id": "resonance",
+          "label": "Resonance",
+          "text": "Your heavy blow on a rung enemy sends a second pulse around them."
+        }
+      ]
+    },
+    {
+      "name": "The Night Nurse",
+      "tiles": [
+        {
+          "id": "warm_bells",
+          "label": "Vespers heals 3 more each second"
+        },
+        {
+          "id": "wide_vespers",
+          "label": "Vespers reaches 1 metre farther"
+        },
+        {
+          "id": "steady_voice",
+          "label": "Holding a revive is 50% faster"
+        },
+        {
+          "id": "kind_hands",
+          "label": "Reviving a friend heals you for 24"
+        },
+        {
+          "id": "matins",
+          "label": "Matins",
+          "text": "Vespers revives in 2 seconds and leaves the revived fighter shielded."
+        }
+      ]
+    },
+    {
+      "name": "The Great Tower",
+      "tiles": [
+        {
+          "id": "tower_guard",
+          "label": "Guarding costs 15% less"
+        },
+        {
+          "id": "tower_mace",
+          "label": "Third strikes restore 6 stamina per target"
+        },
+        {
+          "id": "chime",
+          "label": "Staggering an enemy earns 6 fervour"
+        },
+        {
+          "id": "broad_bell",
+          "label": "Great Bell reaches 2 metres farther"
+        },
+        {
+          "id": "fourth_bell",
+          "label": "The Fourth Bell",
+          "text": "Great Bell sounds once more and gilds enemies on its first toll."
+        }
+      ]
+    }
+  ],
+  "alchemist": [
+    {
+      "name": "The Cistern",
+      "tiles": [
+        {
+          "id": "deep_well",
+          "label": "Brine reaches 2 metres farther"
+        },
+        {
+          "id": "salt_crust",
+          "label": "Your soaking lasts 3 seconds longer"
+        },
+        {
+          "id": "boiler",
+          "label": "Steam deals 15 more stagger"
+        },
+        {
+          "id": "vapour",
+          "label": "Making steam grants 4 fervour"
+        },
+        {
+          "id": "scald",
+          "label": "Scald",
+          "text": "Steam burns other enemies within 2.5 metres."
+        }
+      ]
+    },
+    {
+      "name": "The Siphon",
+      "tiles": [
+        {
+          "id": "long_tube",
+          "label": "Fire jets reach 2 metres farther"
+        },
+        {
+          "id": "quick_pump",
+          "label": "Pressure after a dodge lasts 2 seconds longer"
+        },
+        {
+          "id": "stout_stock",
+          "label": "Stock Check delivers double stagger"
+        },
+        {
+          "id": "wide_pot",
+          "label": "Fire pots splash half a metre farther"
+        },
+        {
+          "id": "double_nozzle",
+          "label": "Double Nozzle",
+          "text": "A pressurised shot fires two more jets."
+        }
+      ]
+    },
+    {
+      "name": "The Last Ember",
+      "tiles": [
+        {
+          "id": "smoulder",
+          "label": "Burning lasts 30% longer"
+        },
+        {
+          "id": "ash_mark",
+          "label": "Deal 10% more damage to burning foes"
+        },
+        {
+          "id": "oilskin",
+          "label": "Take half damage from burning and fire pools"
+        },
+        {
+          "id": "spark",
+          "label": "Flashpoint reaches 3 metres farther"
+        },
+        {
+          "id": "sun_fountain",
+          "label": "Sun Fountain",
+          "text": "Wildfire widens its cone and heals 2 on each pulse that hits."
+        }
+      ]
+    }
+  ]
+}

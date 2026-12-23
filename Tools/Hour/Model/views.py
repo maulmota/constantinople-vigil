@@ -1,0 +1,46 @@
+"""Review recipes in game ticks. Cameras remain comparable across passes."""
+STUDIES={
+ 'lock':[
+ ('Melee4',0,0,'arena4','idle',0),('Sweep4',-23,0,'arena4','hour_sweep',72),
+ ('Noon4',0,0,'arena4','hour_noon',48),('Noon8',0,0,'arena8','hour_noon',48),
+ ('Noon12',0,0,'arena12','hour_noon',48),('Eclipse4',0,0,'arena4','hour_eclipse',60),
+ ('Return8',22,0,'arena8','hour_return',0),('Jam4',0,0,'arena4','staggered',60)],
+ 'body':[
+ ('Front',0,4),('ThreeQuarterL',45,4),('Left',90,4),('RearL',135,4),
+ ('Back',180,4),('RearR',225,4),('Right',270,4),('ThreeQuarterR',315,4),
+ ('High',-28,31),('Low',27,-18),('Crown',0,87)],
+ 'head':[
+ ('Face0',0,2,'mask'),('Face45',45,2,'mask'),('Face90',90,2,'mask'),
+ ('Face135',135,2,'mask'),('Face180',180,2,'mask'),('Face225',225,2,'mask'),
+ ('Face270',270,2,'mask'),('Face315',315,2,'mask'),
+ ('FaceAbove',-19,30,'mask'),('FaceBelow',19,-20,'mask'),('FaceCrown',0,86,'mask')],
+ 'detail':[
+ ('Crank',-30,14,'crank'),('Pawl',32,11,'pawl'),('Knuckles',9,47,'hands'),
+ ('Ankles',-44,11,'legs'),('Backstop',160,5,'stow'),('Blade',-90,6,'blade','hour_sight',78),
+ ('Lens',-58,8,'enlarged','hour_sight',78),('Sun',11,7,'sun'),('Rings',-14,4,'sky'),
+ ('Relief',20,11,'chest','hour_eclipse',84)],
+ 'travel':[
+ ('Rising',-49,17,'body','spawn',38),('Winding',31,7,'body','idle',84),
+ ('StrideR',-35,5,'body','walk_f',1),('Transfer',-35,5,'body','walk_f',15),
+ ('StrideL',-35,5,'body','walk_f',31),('Stun',19,8,'body','hit_heavy',4),
+ ('Jam',-29,7,'down','staggered',65),('JamSide',-80,6,'down','staggered',100),
+ ('Topple',-67,14,'fall','death',68),('Stopped',-84,13,'fall','executed',78)],
+ 'combat':[
+ ('Windup',-12,11,'sweep','hour_sweep',61),('Strike',-12,11,'sweep','hour_sweep',72),
+ ('Cut',-39,19,'sight','hour_sweep',85.5),('PairStop',12,11,'return','hour_sweep_pair',106),
+ ('ReturnStart',12,11,'return','hour_return',0),('Loaded',12,11,'return','hour_return',49),
+ ('Backstroke',-12,11,'sweep','hour_return',87),('Lock',-71,13,'sight','hour_sight',53),
+ ('Sight',-71,13,'sight','hour_sight',78),('Folding',36,9,'body','hour_sight',123)],
+ 'celestial':[
+ ('OneHour',0,4,'body','hour_noon',48),('TurnedBack',0,4,'body','hour_noon_reverse',48),
+ ('ThreeStars',0,6,'chest','hour_noon',48),('TwoStars',0,6,'chest','hour_noon',88),
+ ('OneStar',0,6,'chest','hour_noon',128),('Dark',0,6,'chest','hour_noon',168),
+ ('Closing',0,2,'body','hour_eclipse',32),('Eclipse',0,1.5,'body','hour_eclipse',60),
+ ('Dripping',0,2,'body','hour_eclipse',70),('Opening',0,2,'body','hour_eclipse',84)],
+ 'trial':[
+ ('front',0,2),('left',-39,11),('side',-90,3),('rear',180,4),
+ ('sweep',-16,13,'sweep','hour_sweep',72),('sight',-71,16,'sight','hour_sight',78),
+ ('noon',0,5,'body','hour_noon',53),('eclipse',0,0,'body','hour_eclipse',60),
+ ('kneel',-34,5,'down','staggered',75),('death',-79,17,'fall','death',114),
+ ('key',-28,11,'crank'),('palm',30,11,'pawl'),('face',-8,2,'mask')]
+}

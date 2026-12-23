@@ -1,0 +1,20 @@
+{
+  "Rosette": {
+    "seconds": 14.7,
+    "LUFS": -21.05,
+    "dBFS": -4.33,
+    "estimated_dBTP_4x": -4.31
+  },
+  "OpenDoors": {
+    "seconds": 9.917,
+    "LUFS": -24.47,
+    "dBFS": -4.46,
+    "estimated_dBTP_4x": -4.43
+  },
+  "LeaveTheApse": {
+    "seconds": 10.733,
+    "LUFS": -20.71,
+    "dBFS": -4.33,
+    "estimated_dBTP_4x": -4.31
+  }
+}

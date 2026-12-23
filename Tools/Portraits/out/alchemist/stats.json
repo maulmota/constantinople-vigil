@@ -1,0 +1,78 @@
+{
+  "Skin": {
+    "vertices": 10425,
+    "triangles": 19422
+  },
+  "Lower_waterline": {
+    "vertices": 128,
+    "triangles": 246
+  },
+  "Lash_line": {
+    "vertices": 126,
+    "triangles": 244
+  },
+  "Sclera": {
+    "vertices": 742,
+    "triangles": 1420
+  },
+  "Iris": {
+    "vertices": 360,
+    "triangles": 650
+  },
+  "Cornea": {
+    "vertices": 354,
+    "triangles": 649
+  },
+  "Caruncle": {
+    "vertices": 115,
+    "triangles": 200
+  },
+  "Hands": {
+    "vertices": 4483,
+    "triangles": 7999
+  },
+  "Nails": {
+    "vertices": 290,
+    "triangles": 380
+  },
+  "Martim_enamel": {
+    "vertices": 606,
+    "triangles": 1100
+  },
+  "Martim_gingiva": {
+    "vertices": 258,
+    "triangles": 400
+  },
+  "Martim_tongue": {
+    "vertices": 92,
+    "triangles": 180
+  },
+  "Martim_mucosa": {
+    "vertices": 193,
+    "triangles": 349
+  },
+  "Beard": {
+    "vertices": 18390,
+    "triangles": 13358
+  },
+  "Strands": {
+    "vertices": 18569,
+    "triangles": 18920
+  },
+  "Undercoat": {
+    "vertices": 2134,
+    "triangles": 4032
+  },
+  "Lashes": {
+    "vertices": 1270,
+    "triangles": 1120
+  },
+  "Linen": {
+    "vertices": 5594,
+    "triangles": 9160
+  },
+  "BeardBase": {
+    "vertices": 1647,
+    "triangles": 3120
+  }
+}

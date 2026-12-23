@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "brief": {
+    "name": "Niketas",
+    "description": "Niketas, a 28-year-old Byzantine man, weathered palace swordsman born in Thessaloniki serving in Constantinople in 1150. Long narrow olive face, strongly defined high cheekbones, pronounced straight high nasal bridge, deep brown eyes, wide black brows with a slight downward sweep at the outer edges. Thick short dark brown hair in unruly compact rounded curls pulled up from forehead, one stray lock falling just right of center. Clean-shaven with faint dark stubble. Tiny healed vertical split in the middle of the lower lip. Deep cobalt blue wool tunic with a narrow embroidered gold collar, dark brass lamellar chest plates worn bright at the edges. A narrow belt and brown leather boots.",
+    "style": {
+      "kind": "ultra-realistic",
+      "direction": "Soft studio portrait photographs in natural colour for sculpt and fabric reference. The menu icon uses the first game's painted finish."
+    },
+    "identity": [
+      "Long narrow face with high cheekbones, strong high nose bridge",
+      "Short dark curls, clean-shaven, split lower lip",
+      "Cobalt wool and gilt lamellar scales"
+    ],
+    "generator": "OpenAI built-in image generator",
+    "height_cm": 177,
+    "height_basis": "Design scale selected for the in-game rig. Accessories and hair add height.",
+    "assumptions": [
+      "A fictional fighter in Vigil's interpretation of Constantinople in 1150. The name, personal features, costume details and tools are creative design choices."
+    ],
+    "limitations": [
+      "The neutral body views outline the intended layers. The playable costume has been tailored for the existing combat rig and may differ. The requested camera targets are approximate."
+    ]
+  },
+  "views": [
+    {
+      "shot": {
+        "id": "icon-style",
+        "group": "Source",
+        "guide": "The first browser game's menu portrait supplies the paint technique, background and lighting. Use the new head for identity.",
+        "references": []
+      },
+      "file": "images/icon-style.webp",
+      "format": "webp",
+      "width": 512,
+      "height": 512,
+      "sha256": "994fdb2ddbdfcab77a541e9f3e47e8a02cf87398c1790fe6dc97431ea7e3dc68",
+      "prompt": null,
+      "source": "Original project art, Builds/Threejs/public/ui/portraits/martim.webp. Used for color, lighting and composition only.",
+      "inputs": {},
+      "note": "Keep the warm rim light and textured dark field of the original menu art. The face belongs to a different character."
+    },
+    {
+      "shot": {
+        "id": "head-front",
+        "group": "Head",
+        "guide": "Front, neutral jaw, level eyes, straight gaze. Read both ears, hairline and chin.",
+        "references": [],
+        "target": {
+          "azimuth_deg": 0,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-front.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+      "prompt": "Generate a single ultra-realistic studio photograph as a sculptor's reference, vertical 3:4, high resolution. Exactly one real-looking original person. Niketas, a 28-year-old Byzantine man, weathered palace swordsman born in Thessaloniki serving in Constantinople in 1150. Long narrow olive face, strongly defined high cheekbones, pronounced straight high nasal bridge, deep brown eyes, wide black brows with a slight downward sweep at the outer edges. Thick short dark brown hair in unruly compact rounded curls pulled up from forehead, one stray lock falling just right of center. Clean-shaven with faint dark stubble. Tiny healed vertical split in the middle of the lower lip. Deep cobalt blue wool tunic with a narrow embroidered gold collar, dark brass lamellar chest plates worn bright at the edges. A narrow belt and brown leather boots. Tight frontal head portrait, complete crown and chin and top of shoulders within the frame, face large and centered with just a handbreadth of neutral space above and either side. Level eye-height long lens, perfectly straight ahead, the camera square to the face. Level pupils looking directly into camera, mouth at rest closed and no smile, neutral eyebrows and jaw. Show ears, neck, hairline and realistic eye texture, natural blemishes, pores and fine hairs. Use balanced bright diffuse daylight illuminating both cheeks equally as a texture reference, soft neutral mid-grey seamless background. No dramatic rim light or cast shadows, no props, no airbrushing, no beauty makeup, no lettering or watermark.",
+      "source": null,
+      "inputs": {},
+      "note": "A fine curl hangs above the left eyebrow. The lip crease, flecks on the opposite cheek and strong central brows distinguish him from the other men."
+    },
+    {
+      "shot": {
+        "id": "body-front",
+        "group": "Body",
+        "guide": "Front, balanced low A stance, relaxed separate fingers, level hips and both soles flat.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": 0,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-front.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "faa4608e246c515d3c34ea4c08171bc61e28affc7cc6258a039506002b66a2e6",
+      "prompt": "Use this original portrait as the exact identity, build and wardrobe reference for one new full-length photograph. Niketas, a 28-year-old Byzantine man, weathered palace swordsman born in Thessaloniki serving in Constantinople in 1150. Long narrow olive face, strongly defined high cheekbones, pronounced straight high nasal bridge, deep brown eyes, wide black brows with a slight downward sweep at the outer edges. Thick short dark brown hair in unruly compact rounded curls pulled up from forehead, one stray lock falling just right of center. Clean-shaven with faint dark stubble. Tiny healed vertical split in the middle of the lower lip. Deep cobalt blue wool tunic with a narrow embroidered gold collar, dark brass lamellar chest plates worn bright at the edges. A narrow belt and brown leather boots. Make a highly realistic full-body wardrobe reference, an evenly lit studio photograph on a warm grey seamless backdrop, showing that exact actor from crown through both boot soles. Standing in a relaxed low A-pose, arms 25 degrees clear of the body, fingers relaxed separated, empty hands, no weapons, feet planted a shoulder width apart on one level grey floor, looking straight ahead, head neutral and jaw relaxed. Camera at waist height centered directly in front, long lens, undistorted proportions, high-resolution tall vertical single photograph, small and equal space above and below. Show each garment's real weight and edge seams, natural historical fibers, realistic hands, dignified working posture. No text, no props in hands, no scene dressing, no illustration.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a"
+      },
+      "note": "Seven rows of brass lamellae meet the belt. Leave the shoulder plates independent of the torso for the sword arm."
+    },
+    {
+      "shot": {
+        "id": "head-profile-right",
+        "group": "Head",
+        "guide": "Camera on the character's right. Nose points toward screen right. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": 90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-profile-right.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "38e3844068e512d04fefebb117e2a6fa1384ede1681b92ed8819ba97ae272481",
+      "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE RIGHT PROFILE, nose pointing horizontally to the RIGHT edge of the picture. The camera sees the anatomical right ear, the ear shown on our left in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Short, thick, unruly curls, one stray lock over the brow, heavy eyebrows and very faint stubble on a long clean-shaven chin. A single photographic image, no text, no retouching.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a"
+      },
+      "note": "The stray curl projects ahead of his forehead. This view shows the receding chin and the high bridge clearly."
+    },
+    {
+      "shot": {
+        "id": "head-profile-left",
+        "group": "Head",
+        "guide": "Camera on the character's left. Nose points toward screen left. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": -90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-profile-left.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "5c5f481fbc7933ccf53f38987b193b863de730ced9942848e242fee4c3e22d12",
+      "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE LEFT PROFILE, nose pointing horizontally to the LEFT edge of the picture. The camera sees the anatomical left ear, the ear shown on our right in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Short, thick, unruly curls, one stray lock over the brow, heavy eyebrows and very faint stubble on a long clean-shaven chin. A single photographic image, no text, no retouching.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a"
+      },
+      "note": "The cheek mole is lower than on the other side. His hair clears the ear before curling back to the nape."
+    },
+    {
+      "shot": {
+        "id": "head-three-quarter-right",
+        "group": "Head",
+        "guide": "Camera on the character's right. Nose points toward screen right. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+        "references": [
+          "head-front",
+          "head-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 45,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-three-quarter-right.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "2ea54bdd851b293806f89543e22ed9941cbda9aa792ef2f25fb26bb3426f7e37",
+      "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical RIGHT cheek, near ear on SCREEN LEFT. Nose points halfway to SCREEN RIGHT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. One curl just over his brow, very faint stubble. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+        "head-profile-right": "38e3844068e512d04fefebb117e2a6fa1384ede1681b92ed8819ba97ae272481"
+      },
+      "note": "Short black curls with one front curl intact, near cheek mark and jaw consistent with front."
+    },
+    {
+      "shot": {
+        "id": "head-three-quarter-left",
+        "group": "Head",
+        "guide": "Camera on the character's left. Nose points toward screen left. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+        "references": [
+          "head-front",
+          "head-profile-left"
+        ],
+        "target": {
+          "azimuth_deg": -45,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-three-quarter-left.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "693f1a5b9857038e6c561cd7ab525869c8d0e00afe3d98d51feb9482dcaccb91",
+      "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical LEFT cheek, near ear on SCREEN RIGHT. Nose points halfway to SCREEN LEFT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. One curl just over his brow, very faint stubble. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+        "head-profile-left": "5c5f481fbc7933ccf53f38987b193b863de730ced9942848e242fee4c3e22d12"
+      },
+      "note": "Near cheek mark visible as well as the leading curl, temple and facial stubble. Use front marks to place individual moles."
+    },
+    {
+      "shot": {
+        "id": "body-profile-right",
+        "group": "Body",
+        "guide": "Strict right-side profile. Nose and toes point screen right. Match neutral stance and head level.",
+        "references": [
+          "head-front",
+          "body-front",
+          "head-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-profile-right.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "1fc4009e44367f3d9cad8d57cb86ede2d6d16d97319f8ded804444caf365e4f0",
+      "prompt": "Make a single new photoreal studio view. Preserve exactly the FIRST input's face and identity, the SECOND's complete body, garments and stance, and the THIRD's profile and hairstyle. Move the camera around the motionless subject to their true anatomical RIGHT profile. The nose, the eyes, the toes and the chest all point horizontally to SCREEN RIGHT, the right ear is visible. The side of the head is exactly as in input 3. No looking at camera, no three-quarter angle. Show single full length figure including whole head, hands, both boots on the same flat floor, hands empty in a relaxed low A-pose. Keep garment lengths, shoulder pieces, silhouette, fabric texture, collar, belt, and the attachment sides of every accessory as in reference 2. High resolution tall vertical photograph, level waist-height long lens, diffuse natural light, plain grey studio floor and background as in image 2. Neutral expression, neutral pose, studio wardrobe fidelity. No weapons, no writing, no multiple images.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+        "body-front": "faa4608e246c515d3c34ea4c08171bc61e28affc7cc6258a039506002b66a2e6",
+        "head-profile-right": "38e3844068e512d04fefebb117e2a6fa1384ede1681b92ed8819ba97ae272481"
+      },
+      "note": "The lamellar shoulder flare covers the upper arm to mid-bicep. Use front for stance as the arms have relaxed."
+    },
+    {
+      "shot": {
+        "id": "body-back",
+        "group": "Body",
+        "guide": "Straight rear, same low A, same heel spacing. Show seams, fasteners and heel shapes.",
+        "references": [
+          "head-front",
+          "body-front",
+          "body-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 180,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-back.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "9f81d2b8b7d29970f02ec3d4c288b2596b28b59d8836877f41f66033f565564d",
+      "prompt": "Generate a single new, highly realistic full-length studio photograph, EXACT 180 DEGREE BACK VIEW of the same person standing still as in image two. The camera is DIRECTLY BEHIND and looking at the BACK of the head and both heels. Neither eye nor nose nor sides of face are visible; both shoulder blades, elbows, backs of knees and two heel counters visible. Keep the first image's identity and age. Keep the full costume and stance exactly as in the second image, arms about twenty degrees out, hands away from clothing. Use the third image to see the nape and garment construction. Same left and right sides, left now appears on viewer left, no extra accessories. One actor head to toe on a level neutral grey studio floor, both boots grounded. Visible space above the full head and below both boots, high resolution tall vertical composition, waist-height long portrait lens, diffuse daylight. No lettering, no poses, no weaponry, no other subjects. Show the back panels of lamellar armour over royal blue wool and the straight belt. Reproduce dense short curls, no neck jewelry.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+        "body-front": "faa4608e246c515d3c34ea4c08171bc61e28affc7cc6258a039506002b66a2e6",
+        "body-profile-right": "1fc4009e44367f3d9cad8d57cb86ede2d6d16d97319f8ded804444caf365e4f0"
+      },
+      "note": "The brown straps feed into the overlapping plates around his shoulders. Keep the high blue embroidered collar independent of the backplate."
+    },
+    {
+      "shot": {
+        "id": "menu",
+        "group": "Expression",
+        "guide": "A painted character icon for the character selection screen.",
+        "references": [
+          "head-front",
+          "body-front",
+          "icon-style"
+        ]
+      },
+      "file": "images/menu.png",
+      "format": "png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "670050c0dd841bfb7c98a3498d89af526ad308332446808997ec23bdc4010663",
+      "prompt": "Create a new professional RPG painted character portrait icon. FIRST TWO REFERENCES define the subject and clothing, keep the exact individual and age from the first reference. THIRD REFERENCE is a DIFFERENT individual from the same game, supplied solely for its oil paint technique, canvas, palette, light and dramatic tightly framed composition; do not borrow any of that person's anatomy, hair, expression or costume. Niketas turns his head slightly to viewer’s right, alert with a proud, level chin, dark windblown curls high on his head. A glance toward the sunlit upper gallery on viewer’s right. Portrait of one character from the upper shoulders through the crown. Reproduce the third image's rough, brilliantly lit, layered warm oil paint, sculpted brushwork on the face, naturalistically imperfect lived-in skin, a few visible brush streaks and fine stray hairs rimlit by glowing gold lamplight from upper left, strong sculptural shadow. A muted umber near-black background with subtle burnt sienna oil glazes and umber brush marks. Single, very high quality 4:5 portrait, head fills a centered square with face readable in a tiny icon, eyes a little above the middle, a sliver of room above the crown, upper shoulders at bottom. Edge-to-edge art. No text or frame, no UI, no extra characters, no weapons, no typography, no VFX.",
+      "source": null,
+      "inputs": {
+        "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+        "body-front": "faa4608e246c515d3c34ea4c08171bc61e28affc7cc6258a039506002b66a2e6",
+        "icon-style": "994fdb2ddbdfcab77a541e9f3e47e8a02cf87398c1790fe6dc97431ea7e3dc68"
+      },
+      "note": "The forehead curl, strong brows and small lip split survive the upward glance. Crop just above the lamellar for a square icon."
+    }
+  ],
+  "missing": [],
+  "camera_convention": {
+    "basis": "Intended camera directions, not calibrated measurements.",
+    "azimuth": "0 front, +90 character right, -90 character left, 180 back.",
+    "elevation": "0 level, positive above, negative below.",
+    "blender": "Subject faces -Y, +Z up. Right profile camera on -X. Overhead image has forehead at bottom."
+  },
+  "coverage": {
+    "Head": {
+      "camera_frames": [
+        "head-front",
+        "head-three-quarter-right",
+        "head-profile-right",
+        "head-profile-left",
+        "head-three-quarter-left"
+      ],
+      "level_ids": [
+        "head-front",
+        "head-three-quarter-right",
+        "head-profile-right",
+        "head-profile-left",
+        "head-three-quarter-left"
+      ],
+      "missing_45deg": [
+        135,
+        180,
+        -135
+      ],
+      "other_elevations": []
+    },
+    "Body": {
+      "camera_frames": [
+        "body-front",
+        "body-profile-right",
+        "body-back"
+      ],
+      "level_ids": [
+        "body-front",
+        "body-profile-right",
+        "body-back"
+      ],
+      "missing_45deg": [
+        45,
+        135,
+        -135,
+        -90,
+        -45
+      ],
+      "other_elevations": []
+    }
+  }
+}

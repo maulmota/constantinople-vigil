@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "body-front",
+    "group": "Body",
+    "guide": "Front, balanced low A stance, relaxed separate fingers, level hips and both soles flat.",
+    "references": [
+      "head-front"
+    ],
+    "target": {
+      "azimuth_deg": 0,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-front.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+  "prompt": "Use this original portrait as the exact identity, build and wardrobe reference for one new full-length photograph. Irene, a 47-year-old Byzantine woman, choir leader and keeper of the bells in Constantinople, 1150. Rich warm olive skin with laugh lines and lines across the brow, full lips, oval face tapering to a round chin, large hazel eyes under long slightly arched dark brows, soft wide nostrils. One small dark mole low on her right cheek, viewer left. Centre-parted dark hair greying at the temples, pulled back under a wrapped ivory silk kerchief fitted close to the skull. A very thin worn gold circlet worn on the ivory silk above forehead, with one small purple cabochon exactly at its centre. Both ears visible. Aubergine wool robe with a high neckline trimmed with a slender gold woven border. A bronze bell motif stitched at the throat. Soft boots, plain leather belt with a small pouch. Make a highly realistic full-body wardrobe reference, an evenly lit studio photograph on a warm grey seamless backdrop, showing that exact actor from crown through both boot soles. Standing in a relaxed low A-pose, arms 25 degrees clear of the body, fingers relaxed separated, empty hands, no weapons, feet planted a shoulder width apart on one level grey floor, looking straight ahead, head neutral and jaw relaxed. Camera at waist height centered directly in front, long lens, undistorted proportions, high-resolution tall vertical single photograph, small and equal space above and below. Show each garment's real weight and edge seams, natural historical fibers, realistic hands, dignified working posture. No text, no props in hands, no scene dressing, no illustration.",
+  "source": null,
+  "inputs": {
+    "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08"
+  },
+  "note": "The purse hangs on her left hip. The reference robe reaches the ankles and the playable version needs enough clearance to sprint."
+}

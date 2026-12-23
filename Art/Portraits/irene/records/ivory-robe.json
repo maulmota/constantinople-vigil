@@ -1,0 +1,17 @@
+{
+  "shot": {
+    "id": "ivory-robe",
+    "group": "Source",
+    "guide": "Arsenal Blender preview for the ivory robe, wine stripes, and centre bell.",
+    "references": []
+  },
+  "file": "images/ivory-robe.png",
+  "format": "png",
+  "width": 920,
+  "height": 920,
+  "sha256": "0d4a910cb0d979e08e57bee6d4ab62395f8a24d026afde8d16fb2145c0ac5630",
+  "prompt": null,
+  "source": "A Blender render of the new costume created in Tools/Arsenal.",
+  "inputs": {},
+  "note": "The bronze bell hangs from a short red panel between two long red bands. The flat gold neck trim rests over the silk."
+}

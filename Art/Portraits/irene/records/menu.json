@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "menu",
+    "group": "Expression",
+    "guide": "A painted character icon for the character selection screen.",
+    "references": [
+      "head-front",
+      "body-front",
+      "icon-style"
+    ]
+  },
+  "file": "images/menu.png",
+  "format": "png",
+  "width": 1122,
+  "height": 1402,
+  "sha256": "ffa1e113a51ed700567e29f7f30921ebd4c6e2260866a900c7792e58c2f0ea02",
+  "prompt": "Create a new professional RPG painted character portrait icon. FIRST TWO REFERENCES define the subject and clothing, keep the exact individual and age from the first reference. THIRD REFERENCE is a DIFFERENT individual from the same game, supplied solely for its oil paint technique, canvas, palette, light and dramatic tightly framed composition; do not borrow any of that person's anatomy, hair, expression or costume. Irene faces slightly toward viewer’s left, dark hazel eyes looking gently upward as though hearing the first note of a choir. The gold band and tiny purple gem on her white kerchief catch the light. Keep her quiet sense of resolve. Portrait of one character from the upper shoulders through the crown. Reproduce the third image's rough, brilliantly lit, layered warm oil paint, sculpted brushwork on the face, naturalistically imperfect lived-in skin, a few visible brush streaks and fine stray hairs rimlit by glowing gold lamplight from upper left, strong sculptural shadow. A muted umber near-black background with subtle burnt sienna oil glazes and umber brush marks. Single, very high quality 4:5 portrait, head fills a centered square with face readable in a tiny icon, eyes a little above the middle, a sliver of room above the crown, upper shoulders at bottom. Edge-to-edge art. No text or frame, no UI, no extra characters, no weapons, no typography, no VFX.",
+  "source": null,
+  "inputs": {
+    "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+    "body-front": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+    "icon-style": "676917d4a2901faeec98abc4052c32ab66405829ca8f2344307f33da95940235"
+  },
+  "note": "The gold circlet sits above the hairline, the cabochon is centred, and her right cheek mark is visible in profile."
+}

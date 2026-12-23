@@ -1,0 +1,78 @@
+{
+  "model": "model.glb",
+  "height": 1.95,
+  "clips": {
+    "idle": {
+      "duration": 1.8,
+      "loop": true
+    },
+    "walk": {
+      "duration": 1.35,
+      "loop": true,
+      "speed": 3.6,
+      "travel": [
+        0,
+        4.86
+      ]
+    },
+    "enshroud": {
+      "duration": 1.56,
+      "loop": true
+    },
+    "spawn": {
+      "duration": 1.42,
+      "loop": false
+    },
+    "hit_light": {
+      "duration": 0.36,
+      "loop": false
+    },
+    "hit_heavy": {
+      "duration": 0.52,
+      "loop": false
+    },
+    "staggered": {
+      "duration": 1.6,
+      "loop": true
+    },
+    "death": {
+      "duration": 1.25,
+      "loop": false
+    },
+    "executed": {
+      "duration": 1.15,
+      "loop": false
+    },
+    "drink": {
+      "duration": 2.08,
+      "loop": false,
+      "contact": 1.35,
+      "activeEnd": 1.6
+    },
+    "singe": {
+      "duration": 1.71,
+      "loop": false,
+      "contact": 0.83,
+      "activeEnd": 0.99
+    }
+  },
+  "sockets": {
+    "head": {
+      "bone": "head",
+      "offset": [
+        0,
+        0.09,
+        0
+      ]
+    },
+    "chest": {
+      "bone": "thorax",
+      "offset": [
+        0,
+        0.02,
+        0.075
+      ]
+    }
+  },
+  "triangles": 33130
+}

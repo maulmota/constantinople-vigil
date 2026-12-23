@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vigil · Illuminated arms</title><style>
+:root{color-scheme:dark;--paper:#eddfbd;--text:#dbd3bf;--gold:#e1b571;--muted:#b6af9e;--border:#443c30;--ground:#141411}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{margin:auto;padding:30px clamp(16px,5vw,70px) 80px;max-width:1344px}
+header,nav,footer{display:flex;gap:13px 23px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{justify-content:start}
+header,footer{border-block:1px solid var(--border);padding:15px 0;font-size:.91rem}
+a{color:var(--gold);text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;color:var(--paper);margin:.42em 0}
+h1{font-size:clamp(39px,5.2vw,76px);letter-spacing:-.035em}
+h2{font-size:clamp(27px,3.3vw,48px)}
+h3,strong{font-size:.79rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;font-weight:600}
+p{color:var(--muted);max-width:83ch;margin:.78rem 0 1.55rem}
+section{border-top:1px solid var(--border);padding-top:16px;margin:34px 0}
+figure{margin:0;background:#1d1d19}img{width:100%;display:block}
+figcaption{font-size:.91rem;line-height:1.38;padding:14px 16px;color:var(--text)}
+.options{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px;position:relative}
+.options>input{width:1px;height:1px;position:absolute;opacity:0}
+.options>label{padding:7px 16px;font-size:14px;cursor:pointer;background:#25251f;color:var(--paper);border:1px solid var(--border)}
+.options>input:checked+label{background:var(--gold);color:#1b1812;border-color:var(--gold)}
+.options>input:focus-visible+label{outline:2px solid var(--paper);outline-offset:3px}
+.panel{display:none;width:100%;margin-top:8px}
+.pair,.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.notes{grid-template-columns:1fr .74fr;gap:30px;align-items:start}
+.notes .options{margin-top:0}
+.verse{font:clamp(17px,1.43vw,20px)/1.56 Georgia,serif;color:var(--paper)}
+aside{border-left:1px solid var(--border);padding-left:clamp(15px,2vw,32px)}
+aside p{font:15px/1.65 system-ui,sans-serif;max-width:49ch}
+summary{cursor:pointer;color:var(--gold)}
+.maps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+footer{font-size:14px}
+@media(max-width:850px){.notes,.pair{grid-template-columns:1fr}.maps{grid-template-columns:1fr 1fr}aside{border-left:0;padding:0}
+  main{padding-top:16px}h3{margin-top:0}aside p{max-width:70ch}.options>label{padding:6px 10px}section{margin:22px 0}}
+
+#codex0:checked ~ #panelcodex0 {display:block}
+#codex1:checked ~ #panelcodex1 {display:block}
+#arms0:checked ~ #panelarms0 {display:block}
+#arms1:checked ~ #panelarms1 {display:block}
+#state0:checked ~ #panelstate0 {display:block}
+#state1:checked ~ #panelstate1 {display:block}
+#state2:checked ~ #panelstate2 {display:block}</style>
+    <main><header><strong>Vigil &nbsp; / &nbsp; Workshop</strong>
+    <nav><a href="#codex">Codex</a><a href="#plates">Inlays</a><a href="#light">Material tests</a></nav></header>
+    <h1>Illuminated arms</h1>
+    <p>A striped sail crosses the water at night. On the facing page, five glass points gather around an oil lamp.
+    The same gold and blue work reappears on Martim’s mattock and Eudokia’s crossbow.</p>
+    <section id="codex"><h2>Thekla’s book of glass</h2>
+    <div class="notes"><div><div class="options"><input type="radio" id="codex0" name="codex" checked><label for="codex0">Open pages</label><input type="radio" id="codex1" name="codex"><label for="codex1">Outer boards</label><div id="panelcodex0" class="panel"><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/codex-open.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/codex-open.png" loading="lazy" alt="Thekla’s codex · Reader’s side, all three fittings installed"></a><figcaption>Thekla’s codex · Reader’s side, all three fittings installed</figcaption></figure></div><div id="panelcodex1" class="panel"><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/codex-back.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/codex-back.png" loading="lazy" alt="Back of the open codex · Two gilded suns and a bound handgrip"></a><figcaption>Back of the open codex · Two gilded suns and a bound handgrip</figcaption></figure></div></div></div>
+    <aside><h3>The two shores</h3>
+    <div class="verse" lang="grc">Φυλάσσομεν τὸ φῶς τῆς πόλεως.<br>Δύο ἀκταί, μία θάλασσα.</div>
+    <p>We guard the city’s light. Two shores, one sea. The city glows in the water. Each lamp bears a name.
+    No one stays alone in the night. Dawn will come again.</p>
+    <h3>Five rays</h3>
+    <div class="verse" lang="grc">Πέντε ἀκτῖνες, μία φλόξ.<br>Ἡ ὕαλος τὸ φῶς φυλάσσει.</div>
+    <p>Five rays, one flame. The glass guards the light. The hand writes in the air.
+    Light rises out of the fire. The night passes.</p>
+    <p>These original verses echo the vigil and Thekla’s five returning glass shards.
+    The book was assembled from the fitted meshes in the neutral hand pose for this inspection.</p></aside></div></section>
+    <section id="plates"><h2>Reading both sides</h2>
+    <p>The mattock carries <span lang="grc">ΙΣΧΥΣ</span>, meaning strength.
+    Turn to the opposite face to check the inscription and the mirrored setting of Eudokia’s birds.
+    These close views isolate the two primary parts.</p><div class="options"><input type="radio" id="arms0" name="arms" checked><label for="arms0">Right side</label><input type="radio" id="arms1" name="arms"><label for="arms1">Left side</label><div id="panelarms0" class="panel"><div class="pair"><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/martim_mattock-right.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/martim_mattock-right.png" loading="lazy" alt="Martim · Chased bronze and a cut vine, 118 × 30 mm"></a><figcaption>Martim · Chased bronze and a cut vine, 118 × 30 mm</figcaption></figure><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/toxotes_crossbow-right.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/toxotes_crossbow-right.png" loading="lazy" alt="Eudokia · Paired gilt swallows on lapis, 210 × 44 mm"></a><figcaption>Eudokia · Paired gilt swallows on lapis, 210 × 44 mm</figcaption></figure></div></div><div id="panelarms1" class="panel"><div class="pair"><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/martim_mattock-left.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/martim_mattock-left.png" loading="lazy" alt="Martim · Chased bronze and a cut vine, 118 × 30 mm"></a><figcaption>Martim · Chased bronze and a cut vine, 118 × 30 mm</figcaption></figure><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/toxotes_crossbow-left.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/toxotes_crossbow-left.png" loading="lazy" alt="Eudokia · Paired gilt swallows on lapis, 210 × 44 mm"></a><figcaption>Eudokia · Paired gilt swallows on lapis, 210 × 44 mm</figcaption></figure></div></div></div></section>
+    <section id="light"><h2>Gold, glass and olive wood</h2>
+    <p>Compare the same page sizes, cover art, two engraved plates, hammered steel and warm olive stock under
+    all three arena lighting setups. These test mounts use the maps at their intended proportions.
+    The images above show the fitted models. Select a picture for its full-size PNG.</p><div class="options"><input type="radio" id="state0" name="state" checked><label for="state0">Gilded</label><input type="radio" id="state1" name="state"><label for="state1">Drowned</label><input type="radio" id="state2" name="state"><label for="state2">Burning</label><div id="panelstate0" class="panel"><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/materials-gilded.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/materials-gilded.png" loading="lazy" alt="Curved test leaves, cover and four strips under the gilded lighting setup"></a><figcaption>Curved test leaves, cover and four strips under the gilded lighting setup</figcaption></figure></div><div id="panelstate1" class="panel"><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/materials-drowned.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/materials-drowned.png" loading="lazy" alt="Curved test leaves, cover and four strips under the drowned lighting setup"></a><figcaption>Curved test leaves, cover and four strips under the drowned lighting setup</figcaption></figure></div><div id="panelstate2" class="panel"><figure><a href="../../../../Saved/Next/Armaments/Illumination/Checks/materials-burning.png"><img src="../../../../Saved/Next/Armaments/Illumination/Checks/materials-burning.png" loading="lazy" alt="Curved test leaves, cover and four strips under the burning lighting setup"></a><figcaption>Curved test leaves, cover and four strips under the burning lighting setup</figcaption></figure></div></div>
+    <details><summary>Four texture channels</summary><div class="maps"><figure><a href="albedo.png"><img src="albedo.png" loading="lazy" alt="Pigment · sRGB"></a><figcaption>Pigment · sRGB</figcaption></figure><figure><a href="normal.png"><img src="normal.png" loading="lazy" alt="OpenGL tangent normals"></a><figcaption>OpenGL tangent normals</figcaption></figure><figure><a href="orm.png"><img src="orm.png" loading="lazy" alt="Occlusion, roughness, metal"></a><figcaption>Occlusion, roughness, metal</figcaption></figure><figure><a href="emissive.png"><img src="emissive.png" loading="lazy" alt="Light · sRGB"></a><figcaption>Light · sRGB</figcaption></figure></div>
+    <p>Each 1,024 × 1,024 texture has seven regions. Five pixels of edge colour protect each UV boundary.
+    A 196 × 270 mm folio occupies a square in the atlas and regains its original proportions on the book.</p></details></section>
+    <p>Offline Blender Cycles studies use Vigil’s original HDR panoramas. Material response and exposure can differ in Unreal.
+    All 318,720 tested interior points on the book were clear of the hinged glass and fittings in its neutral pose.
+    The cover’s carrying handle crosses part of the gilt rays, leaving the two central stones exposed.</p>
+    <footer><a href="atlas.json">Texture record</a><a href="../../../../Saved/Next/Armaments/Illumination/Checks/bindings.json">Weapon bindings</a>
+    <a href="../../../../Saved/Next/Armaments/Illumination/Checks/folios.json">Page visibility</a><a href="../../../../Saved/Next/Armaments/Illumination/Checks/codex.json">Fitted book</a></footer>
+    </main></html>

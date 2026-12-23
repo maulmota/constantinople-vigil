@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-back",
+    "group": "Body",
+    "guide": "Straight rear, same low A, same heel spacing. Show seams, fasteners and heel shapes.",
+    "references": [
+      "head-front",
+      "body-front",
+      "body-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 180,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-back.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "5d910d7bda2fe571a4e40b9db870299889343841d3f9fff4f5b8000b1a654c8a",
+  "prompt": "Generate a single new, highly realistic full-length studio photograph, EXACT 180 DEGREE BACK VIEW of the same person standing still as in image two. The camera is DIRECTLY BEHIND and looking at the BACK of the head and both heels. Neither eye nor nose nor sides of face are visible; both shoulder blades, elbows, backs of knees and two heel counters visible. Keep the first image's identity and age. Keep the full costume and stance exactly as in the second image, arms about twenty degrees out, hands away from clothing. Use the third image to see the nape and garment construction. Same left and right sides, left now appears on viewer left, no extra accessories. One actor head to toe on a level neutral grey studio floor, both boots grounded. Visible space above the full head and below both boots, high resolution tall vertical composition, waist-height long portrait lens, diffuse daylight. No lettering, no poses, no weaponry, no other subjects. One thick copper braid ending just above the belt line at the middle of her back on top of the full uninterrupted red cloak. The heavy red wool mantle with black fur at top covers her back right down to mid-calf. Important asymmetry: single brass hoop in left earlobe (screen left) only. Her right earlobe on the screen RIGHT is completely bare, no earring.",
+  "source": null,
+  "inputs": {
+    "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+    "body-front": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+    "body-profile-right": "dca1836a11e4da4b989ee38b9921a7302f615a9d5da7acc1f21db1c20ad1b825"
+  },
+  "note": "The single hoop is on the left and the unpierced right ear remains bare. A woven side braid from each temple joins a single larger central plait tapering over the black fur."
+}

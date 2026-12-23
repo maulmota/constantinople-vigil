@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "menu",
+    "group": "Expression",
+    "guide": "A painted character icon for the character selection screen.",
+    "references": [
+      "head-front",
+      "body-front",
+      "icon-style"
+    ]
+  },
+  "file": "images/menu.png",
+  "format": "png",
+  "width": 1122,
+  "height": 1402,
+  "sha256": "670050c0dd841bfb7c98a3498d89af526ad308332446808997ec23bdc4010663",
+  "prompt": "Create a new professional RPG painted character portrait icon. FIRST TWO REFERENCES define the subject and clothing, keep the exact individual and age from the first reference. THIRD REFERENCE is a DIFFERENT individual from the same game, supplied solely for its oil paint technique, canvas, palette, light and dramatic tightly framed composition; do not borrow any of that person's anatomy, hair, expression or costume. Niketas turns his head slightly to viewer’s right, alert with a proud, level chin, dark windblown curls high on his head. A glance toward the sunlit upper gallery on viewer’s right. Portrait of one character from the upper shoulders through the crown. Reproduce the third image's rough, brilliantly lit, layered warm oil paint, sculpted brushwork on the face, naturalistically imperfect lived-in skin, a few visible brush streaks and fine stray hairs rimlit by glowing gold lamplight from upper left, strong sculptural shadow. A muted umber near-black background with subtle burnt sienna oil glazes and umber brush marks. Single, very high quality 4:5 portrait, head fills a centered square with face readable in a tiny icon, eyes a little above the middle, a sliver of room above the crown, upper shoulders at bottom. Edge-to-edge art. No text or frame, no UI, no extra characters, no weapons, no typography, no VFX.",
+  "source": null,
+  "inputs": {
+    "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+    "body-front": "faa4608e246c515d3c34ea4c08171bc61e28affc7cc6258a039506002b66a2e6",
+    "icon-style": "994fdb2ddbdfcab77a541e9f3e47e8a02cf87398c1790fe6dc97431ea7e3dc68"
+  },
+  "note": "The forehead curl, strong brows and small lip split survive the upward glance. Crop just above the lamellar for a square icon."
+}

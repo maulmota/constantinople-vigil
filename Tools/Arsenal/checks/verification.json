@@ -1,0 +1,1126 @@
+{
+  "totals": {
+    "meshes": 214,
+    "wearables": 196,
+    "clips": 242,
+    "keys": 15602,
+    "actions": 32,
+    "sampled_digits": 75,
+    "largest_pad_gap_mm": 1.204
+  },
+  "heroes": {
+    "martim": {
+      "meshes": 30,
+      "triangles": 26956,
+      "wearables": 28,
+      "items": {
+        "weapon0": [],
+        "weapon1": [
+          "arm_1"
+        ],
+        "weapon2": [
+          "arm_1",
+          "arm_2"
+        ],
+        "weapon3": [
+          "arm_1",
+          "arm_2",
+          "arm_3"
+        ],
+        "head0": [],
+        "head1": [
+          "coif"
+        ],
+        "head2": [
+          "coif",
+          "lion"
+        ],
+        "head3": [
+          "coif",
+          "crown"
+        ],
+        "body0": [],
+        "body1": [
+          "scales_l",
+          "scales_r"
+        ],
+        "body2": [
+          "scales_l",
+          "porphyry_l",
+          "scales_r",
+          "porphyry_r"
+        ],
+        "body3": [
+          "scales_l",
+          "porphyry_l",
+          "sun_l",
+          "scales_r",
+          "porphyry_r",
+          "sun_r"
+        ],
+        "hands0": [],
+        "hands1": [
+          "rivet_l",
+          "rivet_r"
+        ],
+        "hands2": [
+          "rivet_l",
+          "bronze_l",
+          "rivet_r",
+          "bronze_r"
+        ],
+        "hands3": [
+          "rivet_l",
+          "bronze_l",
+          "george_l",
+          "rivet_r",
+          "bronze_r",
+          "george_r"
+        ],
+        "feet0": [],
+        "feet1": [
+          "march_l",
+          "march_r"
+        ],
+        "feet2": [
+          "march_l",
+          "greaves_l",
+          "march_r",
+          "greaves_r"
+        ],
+        "feet3": [
+          "march_l",
+          "greaves_l",
+          "mercury_l",
+          "march_r",
+          "greaves_r",
+          "mercury_r"
+        ],
+        "charm0": [
+          "bead"
+        ],
+        "charm1": [
+          "knot"
+        ],
+        "charm2": [
+          "eye"
+        ],
+        "charm3": [
+          "lamp"
+        ]
+      },
+      "clips": 2,
+      "keys": 332,
+      "contact_mm": {},
+      "flask_lip_mm": 0.1664,
+      "forearm_to_head_mm": 214.54,
+      "pad_to_handle_mm": {
+        "flask": [
+          0.65,
+          0.082,
+          0.006,
+          0.064,
+          0.093
+        ]
+      },
+      "estimated_hem_margin_mm": {
+        "idle": 10.101,
+        "flask": 6.495
+      },
+      "loop_joint_mm": {
+        "samples": 5,
+        "peak": 0.0,
+        "p95": 0.0,
+        "worst": "idle"
+      }
+    },
+    "toxotes": {
+      "meshes": 29,
+      "triangles": 20438,
+      "wearables": 28,
+      "items": {
+        "bow0": [],
+        "bow1": [
+          "arm_1"
+        ],
+        "bow2": [
+          "arm_1",
+          "arm_2"
+        ],
+        "bow3": [
+          "arm_1",
+          "arm_2",
+          "arm_3"
+        ],
+        "head0": [],
+        "head1": [
+          "coif"
+        ],
+        "head2": [
+          "coif",
+          "lion"
+        ],
+        "head3": [
+          "coif",
+          "crown"
+        ],
+        "body0": [],
+        "body1": [
+          "scales_l",
+          "scales_r"
+        ],
+        "body2": [
+          "scales_l",
+          "porphyry_l",
+          "scales_r",
+          "porphyry_r"
+        ],
+        "body3": [
+          "scales_l",
+          "porphyry_l",
+          "sun_l",
+          "scales_r",
+          "porphyry_r",
+          "sun_r"
+        ],
+        "hands0": [],
+        "hands1": [
+          "rivet_l",
+          "rivet_r"
+        ],
+        "hands2": [
+          "rivet_l",
+          "bronze_l",
+          "rivet_r",
+          "bronze_r"
+        ],
+        "hands3": [
+          "rivet_l",
+          "bronze_l",
+          "george_l",
+          "rivet_r",
+          "bronze_r",
+          "george_r"
+        ],
+        "feet0": [],
+        "feet1": [
+          "march_l",
+          "march_r"
+        ],
+        "feet2": [
+          "march_l",
+          "greaves_l",
+          "march_r",
+          "greaves_r"
+        ],
+        "feet3": [
+          "march_l",
+          "greaves_l",
+          "mercury_l",
+          "march_r",
+          "greaves_r",
+          "mercury_r"
+        ],
+        "charm0": [
+          "bead"
+        ],
+        "charm1": [
+          "knot"
+        ],
+        "charm2": [
+          "eye"
+        ],
+        "charm3": [
+          "lamp"
+        ]
+      },
+      "clips": 1,
+      "keys": 73,
+      "contact_mm": {},
+      "flask_lip_mm": 0.2383,
+      "forearm_to_head_mm": 181.08,
+      "pad_to_handle_mm": {
+        "flask": [
+          0.369,
+          0.087,
+          0.329,
+          0.015,
+          0.027
+        ]
+      }
+    },
+    "kandelaptes": {
+      "meshes": 29,
+      "triangles": 21298,
+      "wearables": 28,
+      "items": {
+        "staff0": [],
+        "staff1": [
+          "arm_1"
+        ],
+        "staff2": [
+          "arm_1",
+          "arm_2"
+        ],
+        "staff3": [
+          "arm_1",
+          "arm_2",
+          "arm_3"
+        ],
+        "head0": [],
+        "head1": [
+          "coif"
+        ],
+        "head2": [
+          "coif",
+          "lion"
+        ],
+        "head3": [
+          "coif",
+          "crown"
+        ],
+        "body0": [],
+        "body1": [
+          "scales_l",
+          "scales_r"
+        ],
+        "body2": [
+          "scales_l",
+          "porphyry_l",
+          "scales_r",
+          "porphyry_r"
+        ],
+        "body3": [
+          "scales_l",
+          "porphyry_l",
+          "sun_l",
+          "scales_r",
+          "porphyry_r",
+          "sun_r"
+        ],
+        "hands0": [],
+        "hands1": [
+          "rivet_l",
+          "rivet_r"
+        ],
+        "hands2": [
+          "rivet_l",
+          "bronze_l",
+          "rivet_r",
+          "bronze_r"
+        ],
+        "hands3": [
+          "rivet_l",
+          "bronze_l",
+          "george_l",
+          "rivet_r",
+          "bronze_r",
+          "george_r"
+        ],
+        "feet0": [],
+        "feet1": [
+          "march_l",
+          "march_r"
+        ],
+        "feet2": [
+          "march_l",
+          "greaves_l",
+          "march_r",
+          "greaves_r"
+        ],
+        "feet3": [
+          "march_l",
+          "greaves_l",
+          "mercury_l",
+          "march_r",
+          "greaves_r",
+          "mercury_r"
+        ],
+        "charm0": [
+          "bead"
+        ],
+        "charm1": [
+          "knot"
+        ],
+        "charm2": [
+          "eye"
+        ],
+        "charm3": [
+          "lamp"
+        ]
+      },
+      "clips": 1,
+      "keys": 73,
+      "contact_mm": {},
+      "flask_lip_mm": 0.1958,
+      "forearm_to_head_mm": 183.57,
+      "pad_to_handle_mm": {
+        "flask": [
+          0.743,
+          0.077,
+          0.006,
+          0.062,
+          0.088
+        ]
+      }
+    },
+    "varangian": {
+      "meshes": 31,
+      "triangles": 80806,
+      "wearables": 28,
+      "items": {
+        "axe0": [],
+        "axe1": [
+          "arm_1"
+        ],
+        "axe2": [
+          "arm_1",
+          "arm_2"
+        ],
+        "axe3": [
+          "arm_1",
+          "arm_2",
+          "arm_3"
+        ],
+        "head0": [],
+        "head1": [
+          "coif"
+        ],
+        "head2": [
+          "coif",
+          "lion"
+        ],
+        "head3": [
+          "coif",
+          "crown"
+        ],
+        "body0": [],
+        "body1": [
+          "scales_l",
+          "scales_r"
+        ],
+        "body2": [
+          "scales_l",
+          "porphyry_l",
+          "scales_r",
+          "porphyry_r"
+        ],
+        "body3": [
+          "scales_l",
+          "porphyry_l",
+          "sun_l",
+          "scales_r",
+          "porphyry_r",
+          "sun_r"
+        ],
+        "hands0": [],
+        "hands1": [
+          "rivet_l",
+          "rivet_r"
+        ],
+        "hands2": [
+          "rivet_l",
+          "bronze_l",
+          "rivet_r",
+          "bronze_r"
+        ],
+        "hands3": [
+          "rivet_l",
+          "bronze_l",
+          "george_l",
+          "rivet_r",
+          "bronze_r",
+          "george_r"
+        ],
+        "feet0": [],
+        "feet1": [
+          "march_l",
+          "march_r"
+        ],
+        "feet2": [
+          "march_l",
+          "greaves_l",
+          "march_r",
+          "greaves_r"
+        ],
+        "feet3": [
+          "march_l",
+          "greaves_l",
+          "mercury_l",
+          "march_r",
+          "greaves_r",
+          "mercury_r"
+        ],
+        "charm0": [
+          "bead"
+        ],
+        "charm1": [
+          "knot"
+        ],
+        "charm2": [
+          "eye"
+        ],
+        "charm3": [
+          "lamp"
+        ]
+      },
+      "clips": 58,
+      "keys": 4212,
+      "contact_mm": {
+        "axe_1": [
+          894.9,
+          1340.8,
+          1052.0
+        ],
+        "axe_2": [
+          -698.7,
+          1446.0,
+          1321.8
+        ],
+        "axe_3": [
+          256.6,
+          1304.3,
+          1472.0
+        ],
+        "axe_heavy": [
+          850.8,
+          1879.9,
+          665.0
+        ],
+        "haft_check": [
+          884.6,
+          1322.1,
+          1001.4
+        ],
+        "keel_splitter": [
+          670.8,
+          532.6,
+          1115.0
+        ],
+        "iron_oath": [
+          886.4,
+          1430.5,
+          607.5
+        ],
+        "shipbreaker": [
+          204.9,
+          289.4,
+          1551.1
+        ]
+      },
+      "flask_lip_mm": 0.2249,
+      "forearm_to_head_mm": 201.92,
+      "pad_to_handle_mm": {
+        "flask": [
+          0.818,
+          0.085,
+          0.007,
+          0.069,
+          0.097
+        ],
+        "primary": [
+          1.204,
+          0.108,
+          0.063,
+          0.057,
+          0.076
+        ],
+        "support": [
+          1.104,
+          0.274,
+          0.01,
+          0.027,
+          0.024
+        ]
+      },
+      "loop_joint_mm": {
+        "samples": 110,
+        "peak": 0.3929,
+        "p95": 0.0006,
+        "worst": "charge"
+      },
+      "support_mm": {
+        "samples": 4139,
+        "peak": 0.0001,
+        "p95": 0.0,
+        "worst": "haft_check"
+      },
+      "support_half_key_mm": {
+        "samples": 4082,
+        "peak": 2.8083,
+        "p95": 0.3804,
+        "worst": "axe_1"
+      },
+      "support_tilt_deg": {
+        "samples": 8221,
+        "peak": 0.597,
+        "p95": 0.0275,
+        "worst": "axe_1"
+      },
+      "support_wrap_mm": {
+        "span": [
+          273.0,
+          543.0
+        ],
+        "samples": 8221,
+        "closest_edge": 2.3796,
+        "worst": "axe_1"
+      }
+    },
+    "spatharios": {
+      "meshes": 32,
+      "triangles": 69078,
+      "wearables": 28,
+      "items": {
+        "sabre0": [],
+        "sabre1": [
+          "arm_1"
+        ],
+        "sabre2": [
+          "arm_1",
+          "arm_2"
+        ],
+        "sabre3": [
+          "arm_1",
+          "arm_2",
+          "arm_3"
+        ],
+        "head0": [],
+        "head1": [
+          "coif"
+        ],
+        "head2": [
+          "coif",
+          "lion"
+        ],
+        "head3": [
+          "coif",
+          "crown"
+        ],
+        "body0": [],
+        "body1": [
+          "scales_l",
+          "scales_r"
+        ],
+        "body2": [
+          "scales_l",
+          "porphyry_l",
+          "scales_r",
+          "porphyry_r"
+        ],
+        "body3": [
+          "scales_l",
+          "porphyry_l",
+          "sun_l",
+          "scales_r",
+          "porphyry_r",
+          "sun_r"
+        ],
+        "hands0": [],
+        "hands1": [
+          "rivet_l",
+          "rivet_r"
+        ],
+        "hands2": [
+          "rivet_l",
+          "bronze_l",
+          "rivet_r",
+          "bronze_r"
+        ],
+        "hands3": [
+          "rivet_l",
+          "bronze_l",
+          "george_l",
+          "rivet_r",
+          "bronze_r",
+          "george_r"
+        ],
+        "feet0": [],
+        "feet1": [
+          "march_l",
+          "march_r"
+        ],
+        "feet2": [
+          "march_l",
+          "greaves_l",
+          "march_r",
+          "greaves_r"
+        ],
+        "feet3": [
+          "march_l",
+          "greaves_l",
+          "mercury_l",
+          "march_r",
+          "greaves_r",
+          "mercury_r"
+        ],
+        "charm0": [
+          "bead"
+        ],
+        "charm1": [
+          "knot"
+        ],
+        "charm2": [
+          "eye"
+        ],
+        "charm3": [
+          "lamp"
+        ]
+      },
+      "clips": 61,
+      "keys": 3336,
+      "contact_mm": {
+        "sabre_1": [
+          -1234.7,
+          1502.2,
+          747.2
+        ],
+        "sabre_2": [
+          945.6,
+          871.5,
+          1003.2
+        ],
+        "sabre_3": [
+          -1167.3,
+          521.5,
+          639.6
+        ],
+        "sabre_heavy": [
+          -203.1,
+          1479.1,
+          1680.0
+        ],
+        "buckler_check": [
+          -498.9,
+          2052.9,
+          622.5
+        ],
+        "needle_step": [
+          -490.2,
+          1095.1,
+          1505.7
+        ],
+        "mirror_guard": [
+          -141.8,
+          2029.7,
+          844.1
+        ],
+        "silk_cut": [
+          -1222.8,
+          1477.8,
+          772.8
+        ]
+      },
+      "flask_lip_mm": 0.1772,
+      "forearm_to_head_mm": 216.68,
+      "pad_to_handle_mm": {
+        "flask": [
+          0.656,
+          0.082,
+          0.006,
+          0.065,
+          0.094
+        ],
+        "primary": [
+          1.007,
+          0.084,
+          0.036,
+          0.073,
+          0.119
+        ],
+        "secondary": [
+          0.941,
+          0.256,
+          0.01,
+          0.021,
+          0.006
+        ]
+      },
+      "loop_joint_mm": {
+        "samples": 115,
+        "peak": 0.3194,
+        "p95": 0.0006,
+        "worst": "charge"
+      }
+    },
+    "melodos": {
+      "meshes": 32,
+      "triangles": 56680,
+      "wearables": 28,
+      "items": {
+        "mace0": [],
+        "mace1": [
+          "arm_1"
+        ],
+        "mace2": [
+          "arm_1",
+          "arm_2"
+        ],
+        "mace3": [
+          "arm_1",
+          "arm_2",
+          "arm_3"
+        ],
+        "head0": [],
+        "head1": [
+          "coif"
+        ],
+        "head2": [
+          "coif",
+          "lion"
+        ],
+        "head3": [
+          "coif",
+          "crown"
+        ],
+        "body0": [],
+        "body1": [
+          "scales_l",
+          "scales_r"
+        ],
+        "body2": [
+          "scales_l",
+          "porphyry_l",
+          "scales_r",
+          "porphyry_r"
+        ],
+        "body3": [
+          "scales_l",
+          "porphyry_l",
+          "sun_l",
+          "scales_r",
+          "porphyry_r",
+          "sun_r"
+        ],
+        "hands0": [],
+        "hands1": [
+          "rivet_l",
+          "rivet_r"
+        ],
+        "hands2": [
+          "rivet_l",
+          "bronze_l",
+          "rivet_r",
+          "bronze_r"
+        ],
+        "hands3": [
+          "rivet_l",
+          "bronze_l",
+          "george_l",
+          "rivet_r",
+          "bronze_r",
+          "george_r"
+        ],
+        "feet0": [],
+        "feet1": [
+          "march_l",
+          "march_r"
+        ],
+        "feet2": [
+          "march_l",
+          "greaves_l",
+          "march_r",
+          "greaves_r"
+        ],
+        "feet3": [
+          "march_l",
+          "greaves_l",
+          "mercury_l",
+          "march_r",
+          "greaves_r",
+          "mercury_r"
+        ],
+        "charm0": [
+          "bead"
+        ],
+        "charm1": [
+          "knot"
+        ],
+        "charm2": [
+          "eye"
+        ],
+        "charm3": [
+          "lamp"
+        ]
+      },
+      "clips": 58,
+      "keys": 3244,
+      "contact_mm": {
+        "mace_1": [
+          -1003.9,
+          1431.9,
+          858.6
+        ],
+        "mace_2": [
+          699.0,
+          935.6,
+          1052.4
+        ],
+        "mace_3": [
+          -381.0,
+          1290.1,
+          1369.1
+        ],
+        "mace_heavy": [
+          -65.0,
+          211.1,
+          1282.3
+        ],
+        "bell_check": [
+          -351.8,
+          1866.7,
+          415.1
+        ],
+        "peal": [
+          -385.3,
+          1860.8,
+          353.6
+        ],
+        "vespers": [
+          -401.0,
+          1660.7,
+          774.6
+        ],
+        "great_bell": [
+          273.5,
+          1245.2,
+          734.4
+        ]
+      },
+      "flask_lip_mm": 0.2413,
+      "forearm_to_head_mm": 175.65,
+      "pad_to_handle_mm": {
+        "flask": [
+          0.358,
+          0.085,
+          0.319,
+          0.014,
+          0.027
+        ],
+        "primary": [
+          0.261,
+          0.245,
+          0.242,
+          0.073,
+          0.054
+        ],
+        "secondary": [
+          0.058,
+          0.173,
+          0.032,
+          0.004,
+          0.043
+        ]
+      },
+      "loop_joint_mm": {
+        "samples": 110,
+        "peak": 0.4111,
+        "p95": 0.0006,
+        "worst": "charge"
+      }
+    },
+    "alchemist": {
+      "meshes": 31,
+      "triangles": 58922,
+      "wearables": 28,
+      "items": {
+        "siphon0": [],
+        "siphon1": [
+          "arm_1"
+        ],
+        "siphon2": [
+          "arm_1",
+          "arm_2"
+        ],
+        "siphon3": [
+          "arm_1",
+          "arm_2",
+          "arm_3"
+        ],
+        "head0": [],
+        "head1": [
+          "coif"
+        ],
+        "head2": [
+          "coif",
+          "lion"
+        ],
+        "head3": [
+          "coif",
+          "crown"
+        ],
+        "body0": [],
+        "body1": [
+          "scales_l",
+          "scales_r"
+        ],
+        "body2": [
+          "scales_l",
+          "porphyry_l",
+          "scales_r",
+          "porphyry_r"
+        ],
+        "body3": [
+          "scales_l",
+          "porphyry_l",
+          "sun_l",
+          "scales_r",
+          "porphyry_r",
+          "sun_r"
+        ],
+        "hands0": [],
+        "hands1": [
+          "rivet_l",
+          "rivet_r"
+        ],
+        "hands2": [
+          "rivet_l",
+          "bronze_l",
+          "rivet_r",
+          "bronze_r"
+        ],
+        "hands3": [
+          "rivet_l",
+          "bronze_l",
+          "george_l",
+          "rivet_r",
+          "bronze_r",
+          "george_r"
+        ],
+        "feet0": [],
+        "feet1": [
+          "march_l",
+          "march_r"
+        ],
+        "feet2": [
+          "march_l",
+          "greaves_l",
+          "march_r",
+          "greaves_r"
+        ],
+        "feet3": [
+          "march_l",
+          "greaves_l",
+          "mercury_l",
+          "march_r",
+          "greaves_r",
+          "mercury_r"
+        ],
+        "charm0": [
+          "bead"
+        ],
+        "charm1": [
+          "knot"
+        ],
+        "charm2": [
+          "eye"
+        ],
+        "charm3": [
+          "lamp"
+        ]
+      },
+      "clips": 61,
+      "keys": 4332,
+      "contact_mm": {
+        "jet_1": [
+          -44.7,
+          1164.1,
+          1475.9
+        ],
+        "jet_2": [
+          -50.3,
+          1172.4,
+          1475.0
+        ],
+        "jet_3": [
+          -42.9,
+          1169.1,
+          1483.0
+        ],
+        "fire_pot": [
+          -114.1,
+          1489.3,
+          1421.7
+        ],
+        "stock_check": [
+          990.9,
+          1293.0,
+          260.0
+        ],
+        "brine": [
+          -428.9,
+          1069.5,
+          1439.9
+        ],
+        "flashpoint": [
+          38.1,
+          2159.3,
+          909.3
+        ],
+        "wildfire": [
+          -46.2,
+          1171.6,
+          1482.2
+        ]
+      },
+      "flask_lip_mm": 0.1755,
+      "forearm_to_head_mm": 214.54,
+      "pad_to_handle_mm": {
+        "flask": [
+          0.65,
+          0.082,
+          0.006,
+          0.064,
+          0.093
+        ],
+        "primary": [
+          0.543,
+          0.082,
+          0.047,
+          0.1,
+          0.093
+        ],
+        "support": [
+          0.009,
+          0.155,
+          0.127,
+          0.281,
+          0.064
+        ]
+      },
+      "loop_joint_mm": {
+        "samples": 115,
+        "peak": 0.2356,
+        "p95": 0.0006,
+        "worst": "charge"
+      },
+      "support_mm": {
+        "samples": 4259,
+        "peak": 0.0001,
+        "p95": 0.0,
+        "worst": "brine"
+      },
+      "support_half_key_mm": {
+        "samples": 4199,
+        "peak": 4.1608,
+        "p95": 0.232,
+        "worst": "hit_light"
+      },
+      "support_tilt_deg": {
+        "samples": 8458,
+        "peak": 0.4083,
+        "p95": 0.0207,
+        "worst": "hit_light"
+      },
+      "support_wrap_mm": {
+        "span": [
+          359.0,
+          553.0
+        ],
+        "samples": 8458,
+        "closest_edge": 1.3932,
+        "worst": "jet_1"
+      }
+    }
+  }
+}

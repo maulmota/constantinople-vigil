@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "head-profile-left",
+    "group": "Head",
+    "guide": "Camera on the character's left. Nose points toward screen left. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+    "references": [
+      "head-front"
+    ],
+    "target": {
+      "azimuth_deg": -90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-profile-left.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "6d109f1df0e3ca4e12b5c5bf9705b05d4e03312565fad1140989fe2b110b65be",
+  "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE LEFT PROFILE, nose pointing horizontally to the LEFT edge of the picture. The camera sees the anatomical left ear, the ear shown on our right in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Keep her paired narrow side braids and a much larger, heavy single braid emerging low at back of head and falling down the back. Keep a single small brass hoop through her visible anatomical left earlobe. A single photographic image, no text, no retouching.",
+  "source": null,
+  "inputs": {
+    "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8"
+  },
+  "note": "Only this side has a hoop. One more narrow plait appears here than in the opposite view. Keep the heavier lower side plait as the primary silhouette."
+}

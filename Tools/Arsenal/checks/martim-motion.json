@@ -1,0 +1,19 @@
+{
+  "idle": {
+    "hand_r_miss": 0.0,
+    "hand_r_bend": 18.739416,
+    "hand_l_miss": 0.0,
+    "hand_l_bend": 30.962758,
+    "delta_r": 0.105,
+    "delta_l": 0.113
+  },
+  "flask": {
+    "hand_r_miss": 0.0,
+    "hand_r_bend": 66.969675,
+    "hand_l_miss": 0.0,
+    "hand_l_bend": 56.465993,
+    "lip_miss": 0.0,
+    "delta_r": 11.338,
+    "delta_l": 6.726
+  }
+}

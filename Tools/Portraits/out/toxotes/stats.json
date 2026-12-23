@@ -1,0 +1,26 @@
+{
+  "Cornea": {
+    "vertices": 354,
+    "triangles": 649
+  },
+  "Madder": {
+    "vertices": 3493,
+    "triangles": 5552
+  },
+  "Skin": {
+    "vertices": 8213,
+    "triangles": 15393
+  },
+  "Hair": {
+    "vertices": 22854,
+    "triangles": 29767
+  },
+  "Lashes": {
+    "vertices": 560,
+    "triangles": 280
+  },
+  "Iris": {
+    "vertices": 360,
+    "triangles": 650
+  }
+}

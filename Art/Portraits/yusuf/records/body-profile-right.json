@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-profile-right",
+    "group": "Body",
+    "guide": "Strict right-side profile. Nose and toes point screen right. Match neutral stance and head level.",
+    "references": [
+      "head-front",
+      "body-front",
+      "head-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-profile-right.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "fcb2340c64f322f79434d6067315296b7cf0a070b280e12e4d8ab06000d74294",
+  "prompt": "Make a single new photoreal studio view. Preserve exactly the FIRST input's face and identity, the SECOND's complete body, garments and stance, and the THIRD's profile and hairstyle. Move the camera around the motionless subject to their true anatomical RIGHT profile. The nose, the eyes, the toes and the chest all point horizontally to SCREEN RIGHT, the right ear is visible. The side of the head is exactly as in input 3. No looking at camera, no three-quarter angle. Show single full length figure including whole head, hands, both boots on the same flat floor, hands empty in a relaxed low A-pose. Keep garment lengths, shoulder pieces, silhouette, fabric texture, collar, belt, and the attachment sides of every accessory as in reference 2. High resolution tall vertical photograph, level waist-height long lens, diffuse natural light, plain grey studio floor and background as in image 2. Neutral expression, neutral pose, studio wardrobe fidelity. No weapons, no writing, no multiple images.",
+  "source": null,
+  "inputs": {
+    "head-front": "b34ad8ed37eac9c2645f7eee529ae7b70a1d37d71d7ef74eaf2b286133a49d71",
+    "body-front": "b1a6d202f137e0ed6905c7715e5dab42191d4ad12871a6797f3568324f99a509",
+    "head-profile-right": "f1037bf773f5c808048615e30cd3410f74986903d7d31084b8856fc5b0a6afd3"
+  },
+  "note": "Watch the right hand crossing the pouch and the short distance from pouch to belt ring. The arm hangs straighter than in the front view."
+}

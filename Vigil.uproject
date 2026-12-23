@@ -1,0 +1,28 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Games",
+    "Description": "Constantinople: Vigil — a night beneath the Great Church",
+    "Modules": [
+        { "Name": "Vigil", "Type": "Runtime", "LoadingPhase": "Default" }
+    ],
+    "DisableEnginePluginsByDefault": true,
+    "Plugins": [
+        { "Name": "Cascade", "Enabled": true },
+        { "Name": "ACLPlugin", "Enabled": true },
+        { "Name": "SequencerScripting", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "XInputDevice", "Enabled": true, "PlatformAllowList": ["Win64"] },
+        { "Name": "WindowsDeviceProfileSelector", "Enabled": true, "PlatformAllowList": ["Win64"] },
+        { "Name": "OnlineSubsystem", "Enabled": true },
+        { "Name": "OnlineSubsystemNull", "Enabled": true },
+        { "Name": "OnlineSubsystemUtils", "Enabled": true },
+        { "Name": "EngineAssetDefinitions", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "ContentBrowserAssetDataSource", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "ContentBrowserFileDataSource", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "PropertyAccessNode", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "EnhancedInput", "Enabled": true },
+        { "Name": "ProceduralMeshComponent", "Enabled": true },
+        { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"] }
+    ]
+}

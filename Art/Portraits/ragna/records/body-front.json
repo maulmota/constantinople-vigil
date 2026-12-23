@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "body-front",
+    "group": "Body",
+    "guide": "Front, balanced low A stance, relaxed separate fingers, level hips and both soles flat.",
+    "references": [
+      "head-front"
+    ],
+    "target": {
+      "azimuth_deg": 0,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-front.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+  "prompt": "Use this original portrait as the exact identity, build and wardrobe reference for one new full-length photograph. Ragna, a powerfully built 40-year-old Scandinavian woman fighting for the Varangian guard in Constantinople in the year 1150. Square jaw, broad nose with a small healed bump high up, unplucked low russet brows, blue-grey eyes, ruddy fair skin scattered with cinnamon freckles and short smile creases. Long thick dark copper hair drawn back into one substantial braid down the back, narrow side braids sweeping back immediately above both ears, flyaway hairs on temples. One small brass ring through the lobe of her left ear. Worn oxblood wool over a dark iron mail shirt, black fur edging the red shoulders, bronze disc brooch, battered leather cuffs. Stout belt, wrapped shins and leather shoes. Make a highly realistic full-body wardrobe reference, an evenly lit studio photograph on a warm grey seamless backdrop, showing that exact actor from crown through both boot soles. Standing in a relaxed low A-pose, arms 25 degrees clear of the body, fingers relaxed separated, empty hands, no weapons, feet planted a shoulder width apart on one level grey floor, looking straight ahead, head neutral and jaw relaxed. Camera at waist height centered directly in front, long lens, undistorted proportions, high-resolution tall vertical single photograph, small and equal space above and below. Show each garment's real weight and edge seams, natural historical fibers, realistic hands, dignified working posture. No text, no props in hands, no scene dressing, no illustration.",
+  "source": null,
+  "inputs": {
+    "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8"
+  },
+  "note": "The off-centre bronze clasp sits on her left. The long divided cloak gives both elbows room. Use the close portrait for the hoop position."
+}

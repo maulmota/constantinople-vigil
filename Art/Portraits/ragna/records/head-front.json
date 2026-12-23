@@ -1,0 +1,21 @@
+{
+  "shot": {
+    "id": "head-front",
+    "group": "Head",
+    "guide": "Front, neutral jaw, level eyes, straight gaze. Read both ears, hairline and chin.",
+    "references": [],
+    "target": {
+      "azimuth_deg": 0,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-front.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+  "prompt": "Generate a single ultra-realistic studio photograph as a sculptor's reference, vertical 3:4, high resolution. Exactly one real-looking original person. Ragna, a powerfully built 40-year-old Scandinavian woman fighting for the Varangian guard in Constantinople in the year 1150. Square jaw, broad nose with a small healed bump high up, unplucked low russet brows, blue-grey eyes, ruddy fair skin scattered with cinnamon freckles and short smile creases. Long thick dark copper hair drawn back into one substantial braid down the back, narrow side braids sweeping back immediately above both ears, flyaway hairs on temples. One small brass ring through the lobe of her left ear. Worn oxblood wool over a dark iron mail shirt, black fur edging the red shoulders, bronze disc brooch, battered leather cuffs. Stout belt, wrapped shins and leather shoes. Tight frontal head portrait, complete crown and chin and top of shoulders within the frame, face large and centered with just a handbreadth of neutral space above and either side. Level eye-height long lens, perfectly straight ahead, the camera square to the face. Level pupils looking directly into camera, mouth at rest closed and no smile, neutral eyebrows and jaw. Show ears, neck, hairline and realistic eye texture, natural blemishes, pores and fine hairs. Use balanced bright diffuse daylight illuminating both cheeks equally as a texture reference, soft neutral mid-grey seamless background. No dramatic rim light or cast shadows, no props, no airbrushing, no beauty makeup, no lettering or watermark.",
+  "source": null,
+  "inputs": {},
+  "note": "Small brass hoop on anatomical left, braid just visible behind the other ear. The slight bump and shallow depression on the nose are useful landmarks."
+}

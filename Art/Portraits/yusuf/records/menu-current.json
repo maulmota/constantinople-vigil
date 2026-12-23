@@ -1,0 +1,21 @@
+{
+  "shot": {
+    "id": "menu-current",
+    "group": "Expression",
+    "guide": "Menu portrait in the final costume. The earlier head and body studies establish the facial features.",
+    "references": [
+      "menu"
+    ]
+  },
+  "file": "images/menu-current.png",
+  "format": "png",
+  "width": 1122,
+  "height": 1402,
+  "sha256": "80d26e5f4fb1d4ebe79bd7e1375251416abc02900464569547aa54c6ecc0a577",
+  "prompt": "Update the costume and beard only within this existing oil-painted menu portrait of Yusuf. It is the same original fictional, 56-year-old Egyptian glassworker and siphon keeper of the medieval Byzantine city of Constantinople, seen by lamplight. Preserve his face and expression, his gaze almost to our left, head angle, broad high cheekbones, dark warm umber skin with the exact cheek freckles, pronounced brow, tired brown eyes, heavy eyelids and broad nose, the deep petrol green tunic, dark leather apron straps, framing, background and brushwork of the supplied image. Remove every trace of the brass goggles, lenses and leather headband. Instead his cropped curls are mostly covered by an unadorned, tightly wrapped artisan's linen headcloth in faded flax with heavy, natural irregular charcoal-black soot smudges above the brow and on the crown. It is shaped like a low close skull cap, a few broad flat angular overlapping folds, tied out of sight at the back. Very dark grey and brown from work at the fire, a thin exposed strip of cleaner buff fabric along one fold. No jewelry, nothing decorative on the head. Frayed edge, small grey curls visible in front of his ears, forehead and eyebrows unobstructed. Thicken his beard into a substantial, slightly squared grey full beard of closely curled ash-grey hair, extending to a rounded end about 2.5 cm below his chin. Moustache and narrow centre lock a deeper charcoal, both visibly flecked with silver. Lower face is fully framed by the textured beard, keep his lips visible. Same dramatic golden rim along his right temple on the left of the picture. Same portrait orientation as reference, textured dark background, no words, no logos, no borders, a single realistic character portrait.",
+  "source": null,
+  "inputs": {
+    "menu": "f807e3d00a85ee956b1865f5196871d0d5706575b866a784f53730f7649a20d9"
+  },
+  "note": "The wrap and full silver beard read clearly in profile against the amber rim. The crease in his brow, marks on the cheeks, apron and half-lowered gaze remain in place."
+}

@@ -1,0 +1,17 @@
+{
+  "shot": {
+    "id": "icon-style",
+    "group": "Source",
+    "guide": "The first browser game's menu portrait supplies the paint technique, background and lighting. Use the new head for identity.",
+    "references": []
+  },
+  "file": "images/icon-style.webp",
+  "format": "webp",
+  "width": 512,
+  "height": 512,
+  "sha256": "994fdb2ddbdfcab77a541e9f3e47e8a02cf87398c1790fe6dc97431ea7e3dc68",
+  "prompt": null,
+  "source": "Original project art, Builds/Threejs/public/ui/portraits/martim.webp. Used for color, lighting and composition only.",
+  "inputs": {},
+  "note": "Keep the warm rim light and textured dark field of the original menu art. The face belongs to a different character."
+}

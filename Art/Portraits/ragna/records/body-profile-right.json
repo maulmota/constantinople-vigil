@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-profile-right",
+    "group": "Body",
+    "guide": "Strict right-side profile. Nose and toes point screen right. Match neutral stance and head level.",
+    "references": [
+      "head-front",
+      "body-front",
+      "head-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-profile-right.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "dca1836a11e4da4b989ee38b9921a7302f615a9d5da7acc1f21db1c20ad1b825",
+  "prompt": "Make a single new photoreal studio view. Preserve exactly the FIRST input's face and identity, the SECOND's complete body, garments and stance, and the THIRD's profile and hairstyle. Move the camera around the motionless subject to their true anatomical RIGHT profile. The nose, the eyes, the toes and the chest all point horizontally to SCREEN RIGHT, the right ear is visible. The side of the head is exactly as in input 3. No looking at camera, no three-quarter angle. Show single full length figure including whole head, hands, both boots on the same flat floor, hands empty in a relaxed low A-pose. Keep garment lengths, shoulder pieces, silhouette, fabric texture, collar, belt, and the attachment sides of every accessory as in reference 2. High resolution tall vertical photograph, level waist-height long lens, diffuse natural light, plain grey studio floor and background as in image 2. Neutral expression, neutral pose, studio wardrobe fidelity. No weapons, no writing, no multiple images.",
+  "source": null,
+  "inputs": {
+    "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+    "body-front": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+    "head-profile-right": "a1eac25bdc1173e6d986a8c696496a37c2765cdc4abfa74ca02d3677c7dad54e"
+  },
+  "note": "The heavy braid rests over the cloak and ends above the belt. Side material layering is legible, although the arm is closer to the body than in the front view."
+}

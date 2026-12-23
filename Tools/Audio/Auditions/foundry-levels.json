@@ -1,0 +1,20 @@
+{
+  "PracticePost": {
+    "seconds": 14.4,
+    "LUFS": -26.55,
+    "dBFS": -6.96,
+    "estimated_dBTP_4x": -6.96
+  },
+  "Bellfounder": {
+    "seconds": 19.6,
+    "LUFS": -21.9,
+    "dBFS": -6.09,
+    "estimated_dBTP_4x": -6.09
+  },
+  "FoundryScore": {
+    "seconds": 9.8,
+    "LUFS": -22.43,
+    "dBFS": -11.1,
+    "estimated_dBTP_4x": -11.1
+  }
+}

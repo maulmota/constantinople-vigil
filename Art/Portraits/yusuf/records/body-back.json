@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-back",
+    "group": "Body",
+    "guide": "Straight rear, same low A, same heel spacing. Show seams, fasteners and heel shapes.",
+    "references": [
+      "head-front",
+      "body-front",
+      "body-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 180,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-back.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "63948bede7d24d945f24b5f1fec167abee466b13587d7c10ebd1787f9cf0597e",
+  "prompt": "Generate a single new, highly realistic full-length studio photograph, EXACT 180 DEGREE BACK VIEW of the same person standing still as in image two. The camera is DIRECTLY BEHIND and looking at the BACK of the head and both heels. Neither eye nor nose nor sides of face are visible; both shoulder blades, elbows, backs of knees and two heel counters visible. Keep the first image's identity and age. Keep the full costume and stance exactly as in the second image, arms about twenty degrees out, hands away from clothing. Use the third image to see the nape and garment construction. Same left and right sides, left now appears on viewer left, no extra accessories. One actor head to toe on a level neutral grey studio floor, both boots grounded. Visible space above the full head and below both boots, high resolution tall vertical composition, waist-height long portrait lens, diffuse daylight. No lettering, no poses, no weaponry, no other subjects. The brown leather apron is open at back, two narrow crossed leather straps over the green tunic. The belt purse on his right (viewer right) hip. Keep all vials on the front of his belt. Show the narrow dark brown horizontal goggle strap on his hair around the back of head joining the lenses worn on the forehead. Back of waist belt is plain brown unbroken leather, NO metal buckle or belt fasteners on centre back, the only buckle is at front.",
+  "source": null,
+  "inputs": {
+    "head-front": "b34ad8ed37eac9c2645f7eee529ae7b70a1d37d71d7ef74eaf2b286133a49d71",
+    "body-front": "b1a6d202f137e0ed6905c7715e5dab42191d4ad12871a6797f3568324f99a509",
+    "body-profile-right": "fcb2340c64f322f79434d6067315296b7cf0a070b280e12e4d8ab06000d74294"
+  },
+  "note": "The thin band circles his head at the top of the ears. Note the narrow crossed apron straps attaching behind the hips. The leather pouch sits on his right."
+}

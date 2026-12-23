@@ -1,0 +1,75 @@
+{
+  "clips": {
+    "thrust_1": {
+      "duration": 0.52,
+      "loop": false,
+      "contact": 0.18,
+      "activeEnd": 0.26
+    },
+    "thrust_2": {
+      "duration": 0.51,
+      "loop": false,
+      "contact": 0.17,
+      "activeEnd": 0.25
+    },
+    "guard_thrust": {
+      "duration": 0.52,
+      "loop": false,
+      "contact": 0.18,
+      "activeEnd": 0.26
+    },
+    "heavy": {
+      "duration": 1.02,
+      "loop": false,
+      "contact": 0.42,
+      "activeEnd": 0.54
+    },
+    "execute": {
+      "duration": 1.02,
+      "loop": false,
+      "contact": 0.42,
+      "activeEnd": 0.54
+    },
+    "sweep_3": {
+      "duration": 0.75,
+      "loop": false,
+      "contact": 0.26,
+      "activeEnd": 0.37
+    },
+    "thrust_1_close": {
+      "duration": 0.52,
+      "loop": false,
+      "contact": 0.18,
+      "activeEnd": 0.26
+    },
+    "thrust_2_close": {
+      "duration": 0.51,
+      "loop": false,
+      "contact": 0.17,
+      "activeEnd": 0.25
+    },
+    "execute_close": {
+      "duration": 1.02,
+      "loop": false,
+      "contact": 0.42,
+      "activeEnd": 0.54
+    },
+    "guard_thrust_close": {
+      "duration": 0.52,
+      "loop": false,
+      "contact": 0.18,
+      "activeEnd": 0.26
+    },
+    "heavy_close": {
+      "duration": 1.02,
+      "loop": false,
+      "contact": 0.42,
+      "activeEnd": 0.54
+    },
+    "idle": {
+      "duration": 4.3,
+      "loop": true
+    }
+  },
+  "source": "Martim, recalibrated long spear"
+}

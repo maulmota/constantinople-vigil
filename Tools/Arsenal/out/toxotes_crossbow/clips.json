@@ -1,0 +1,727 @@
+{
+  "clips": {
+    "bolt_1": {
+      "duration": 0.8,
+      "contact": 0.2,
+      "activeEnd": 0.23333333333333334,
+      "loop": false
+    },
+    "bolt_2": {
+      "duration": 0.7666666666666667,
+      "contact": 0.18333333333333332,
+      "activeEnd": 0.21666666666666667,
+      "loop": false
+    },
+    "bolt_3": {
+      "duration": 0.8833333333333333,
+      "contact": 0.25,
+      "activeEnd": 0.2833333333333333,
+      "loop": false
+    },
+    "quarrel": {
+      "duration": 1.15,
+      "contact": 0.4,
+      "activeEnd": 0.45,
+      "loop": false
+    },
+    "stock_strike": {
+      "duration": 0.5666666666666667,
+      "contact": 0.16666666666666666,
+      "activeEnd": 0.26666666666666666,
+      "loop": false
+    },
+    "pinning_roll": {
+      "duration": 1.05,
+      "contact": 0.45,
+      "activeEnd": 0.48333333333333334,
+      "loop": false,
+      "travel": [
+        0.0,
+        4.0
+      ]
+    },
+    "pinning_roll_l": {
+      "duration": 1.05,
+      "contact": 0.45,
+      "activeEnd": 0.48333333333333334,
+      "loop": false,
+      "travel": [
+        4.0,
+        0.0
+      ]
+    },
+    "pinning_roll_r": {
+      "duration": 1.05,
+      "contact": 0.45,
+      "activeEnd": 0.48333333333333334,
+      "loop": false,
+      "travel": [
+        -4.0,
+        0.0
+      ]
+    },
+    "pinning_roll_b": {
+      "duration": 1.05,
+      "contact": 0.45,
+      "activeEnd": 0.48333333333333334,
+      "loop": false,
+      "travel": [
+        0.0,
+        -4.0
+      ]
+    },
+    "execute": {
+      "duration": 1.02,
+      "contact": 0.42,
+      "activeEnd": 0.54,
+      "loop": false
+    },
+    "mark": {
+      "duration": 0.61,
+      "contact": 0.24,
+      "activeEnd": 0.32,
+      "loop": false
+    },
+    "rain": {
+      "duration": 1.54,
+      "contact": 0.7,
+      "activeEnd": 0.76,
+      "loop": false
+    },
+    "idle": {
+      "duration": 4.2,
+      "loop": true,
+      "footL": [],
+      "footR": []
+    },
+    "idle_combat": {
+      "duration": 3.466666666666667,
+      "loop": true,
+      "footL": [],
+      "footR": []
+    },
+    "walk_f": {
+      "duration": 0.8,
+      "loop": true,
+      "footL": [
+        0.06666666666666667
+      ],
+      "footR": [
+        0.4666666666666667
+      ],
+      "travel": [
+        0.0,
+        1.92
+      ],
+      "speed": 2.4
+    },
+    "walk_b": {
+      "duration": 0.8,
+      "loop": true,
+      "footL": [
+        0.13333333333333333
+      ],
+      "footR": [
+        0.5333333333333333
+      ],
+      "travel": [
+        0.0,
+        -1.6128
+      ],
+      "speed": 2.016
+    },
+    "walk_l": {
+      "duration": 0.8666666666666667,
+      "loop": true,
+      "footL": [
+        0.5333333333333333
+      ],
+      "footR": [
+        0.1
+      ],
+      "travel": [
+        1.5599999999999998,
+        0.0
+      ],
+      "speed": 1.7999999999999998
+    },
+    "walk_r": {
+      "duration": 0.8666666666666667,
+      "loop": true,
+      "footL": [
+        0.1
+      ],
+      "footR": [
+        0.5333333333333333
+      ],
+      "travel": [
+        -1.5599999999999998,
+        0.0
+      ],
+      "speed": 1.7999999999999998
+    },
+    "walk_fl": {
+      "duration": 0.8333333333333334,
+      "loop": true,
+      "footL": [
+        0.5
+      ],
+      "footR": [
+        0.08333333333333333
+      ],
+      "travel": [
+        1.164213562373095,
+        1.164213562373095
+      ],
+      "speed": 1.9757359312880711
+    },
+    "walk_fr": {
+      "duration": 0.8333333333333334,
+      "loop": true,
+      "footL": [
+        0.08333333333333333
+      ],
+      "footR": [
+        0.5
+      ],
+      "travel": [
+        -1.164213562373095,
+        1.164213562373095
+      ],
+      "speed": 1.9757359312880711
+    },
+    "walk_bl": {
+      "duration": 0.8333333333333334,
+      "loop": true,
+      "footL": [
+        0.2
+      ],
+      "footR": [
+        0.6166666666666667
+      ],
+      "travel": [
+        1.004213562373095,
+        -1.004213562373095
+      ],
+      "speed": 1.7042069273124372
+    },
+    "walk_br": {
+      "duration": 0.8333333333333334,
+      "loop": true,
+      "footL": [
+        0.06666666666666667
+      ],
+      "footR": [
+        0.48333333333333334
+      ],
+      "travel": [
+        -1.004213562373095,
+        -1.004213562373095
+      ],
+      "speed": 1.7042069273124372
+    },
+    "run_f": {
+      "duration": 0.5666666666666667,
+      "loop": true,
+      "footL": [
+        0.11666666666666667
+      ],
+      "footR": [
+        0.4
+      ],
+      "travel": [
+        0.0,
+        3.2866666666666666
+      ],
+      "speed": 5.8
+    },
+    "run_b": {
+      "duration": 0.5666666666666667,
+      "loop": true,
+      "footL": [
+        0.08333333333333333
+      ],
+      "footR": [
+        0.36666666666666664
+      ],
+      "travel": [
+        0.0,
+        -2.7607999999999997
+      ],
+      "speed": 4.872
+    },
+    "run_l": {
+      "duration": 0.6333333333333333,
+      "loop": true,
+      "footL": [
+        0.13333333333333333
+      ],
+      "footR": [
+        0.45
+      ],
+      "travel": [
+        2.7549999999999994,
+        0.0
+      ],
+      "speed": 4.35
+    },
+    "run_r": {
+      "duration": 0.6333333333333333,
+      "loop": true,
+      "footL": [
+        0.13333333333333333
+      ],
+      "footR": [
+        0.45
+      ],
+      "travel": [
+        -2.7549999999999994,
+        0.0
+      ],
+      "speed": 4.35
+    },
+    "run_fl": {
+      "duration": 0.6,
+      "loop": true,
+      "footL": [
+        0.11666666666666667
+      ],
+      "footR": [
+        0.4166666666666667
+      ],
+      "travel": [
+        2.025731598529185,
+        2.025731598529185
+      ],
+      "speed": 4.774695167279505
+    },
+    "run_fr": {
+      "duration": 0.6,
+      "loop": true,
+      "footL": [
+        0.4166666666666667
+      ],
+      "footR": [
+        0.11666666666666667
+      ],
+      "travel": [
+        -2.025731598529185,
+        2.025731598529185
+      ],
+      "speed": 4.774695167279505
+    },
+    "run_bl": {
+      "duration": 0.6,
+      "loop": true,
+      "footL": [
+        0.4
+      ],
+      "footR": [
+        0.1
+      ],
+      "travel": [
+        1.7473315985291855,
+        -1.7473315985291855
+      ],
+      "speed": 4.118500074338391
+    },
+    "run_br": {
+      "duration": 0.6,
+      "loop": true,
+      "footL": [
+        0.1
+      ],
+      "footR": [
+        0.4
+      ],
+      "travel": [
+        -1.7473315985291855,
+        -1.7473315985291855
+      ],
+      "speed": 4.118500074338391
+    },
+    "sprint": {
+      "duration": 0.5,
+      "loop": true,
+      "footL": [
+        0.1
+      ],
+      "footR": [
+        0.35
+      ],
+      "travel": [
+        0.0,
+        3.393
+      ],
+      "speed": 6.786
+    },
+    "start_f": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [
+        0.36666666666666664
+      ],
+      "footR": [
+        0.21666666666666667
+      ],
+      "travel": [
+        0.0,
+        0.6354393058734317
+      ],
+      "speed": 1.7330162887457228
+    },
+    "start_l": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [
+        0.21666666666666667
+      ],
+      "footR": [
+        0.36666666666666664
+      ],
+      "travel": [
+        0.6354393058734317,
+        0.0
+      ],
+      "speed": 1.7330162887457228
+    },
+    "start_r": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [
+        0.36666666666666664
+      ],
+      "footR": [
+        0.21666666666666667
+      ],
+      "travel": [
+        -0.6354393058734317,
+        0.0
+      ],
+      "speed": 1.7330162887457228
+    },
+    "start_b": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [
+        0.36666666666666664
+      ],
+      "footR": [
+        0.21666666666666667
+      ],
+      "travel": [
+        0.0,
+        -0.6354393058734317
+      ],
+      "speed": 1.7330162887457228
+    },
+    "stop_l": {
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "footL": [
+        0.26666666666666666
+      ],
+      "footR": [
+        0.4666666666666667
+      ],
+      "travel": [
+        0.0,
+        0.6354393058734317
+      ],
+      "speed": 1.3616556554430679
+    },
+    "stop_r": {
+      "duration": 0.4666666666666667,
+      "loop": false,
+      "footL": [
+        0.4666666666666667
+      ],
+      "footR": [
+        0.26666666666666666
+      ],
+      "travel": [
+        0.0,
+        0.6354393058734317
+      ],
+      "speed": 1.3616556554430679
+    },
+    "pivot_l": {
+      "duration": 0.38333333333333336,
+      "loop": false,
+      "footL": [
+        0.21666666666666667
+      ],
+      "footR": [
+        0.38333333333333336
+      ]
+    },
+    "pivot_r": {
+      "duration": 0.38333333333333336,
+      "loop": false,
+      "footL": [
+        0.38333333333333336
+      ],
+      "footR": [
+        0.21666666666666667
+      ]
+    },
+    "turn_l": {
+      "duration": 0.48333333333333334,
+      "loop": false,
+      "footL": [
+        0.2833333333333333
+      ],
+      "footR": [
+        0.48333333333333334
+      ]
+    },
+    "turn_r": {
+      "duration": 0.48333333333333334,
+      "loop": false,
+      "footL": [
+        0.48333333333333334
+      ],
+      "footR": [
+        0.2833333333333333
+      ]
+    },
+    "hit_light_f": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [],
+      "footR": [
+        0.3
+      ]
+    },
+    "hit_light_b": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [
+        0.3
+      ],
+      "footR": []
+    },
+    "hit_light_l": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [],
+      "footR": [
+        0.3
+      ]
+    },
+    "hit_light_r": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [
+        0.3
+      ],
+      "footR": []
+    },
+    "hit_heavy_f": {
+      "duration": 0.8,
+      "loop": false,
+      "footL": [
+        0.6
+      ],
+      "footR": [
+        0.3333333333333333
+      ],
+      "travel": [
+        -0.0,
+        -0.5161691522473459
+      ],
+      "speed": 0.6452114403091824
+    },
+    "hit_heavy_b": {
+      "duration": 0.8,
+      "loop": false,
+      "footL": [
+        0.3333333333333333
+      ],
+      "footR": [
+        0.6
+      ],
+      "travel": [
+        0.0,
+        0.5161691522473459
+      ],
+      "speed": 0.6452114403091824
+    },
+    "hit_heavy_l": {
+      "duration": 0.8,
+      "loop": false,
+      "footL": [
+        0.6
+      ],
+      "footR": [
+        0.3333333333333333
+      ],
+      "travel": [
+        -0.5161691522473459,
+        -0.0
+      ],
+      "speed": 0.6452114403091824
+    },
+    "hit_heavy_r": {
+      "duration": 0.8,
+      "loop": false,
+      "footL": [
+        0.3333333333333333
+      ],
+      "footR": [
+        0.6
+      ],
+      "travel": [
+        0.5161691522473459,
+        0.0
+      ],
+      "speed": 0.6452114403091824
+    },
+    "knockdown": {
+      "duration": 0.8833333333333333,
+      "loop": false,
+      "footL": [],
+      "footR": [],
+      "travel": [
+        -0.0,
+        -0.8318842647869847
+      ],
+      "speed": 0.9417557714569639
+    },
+    "get_up": {
+      "duration": 1.55,
+      "loop": false,
+      "footL": [
+        0.95
+      ],
+      "footR": [
+        0.75
+      ]
+    },
+    "staggered": {
+      "duration": 1.9,
+      "loop": true,
+      "footL": [],
+      "footR": []
+    },
+    "guard_hit": {
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "footL": [],
+      "footR": [
+        0.3
+      ]
+    },
+    "guard_break": {
+      "duration": 0.8666666666666667,
+      "loop": false,
+      "footL": [
+        0.65
+      ],
+      "footR": [
+        0.35
+      ],
+      "travel": [
+        -0.0,
+        -0.5662826621742727
+      ],
+      "speed": 0.6534030717395454
+    },
+    "death_front": {
+      "duration": 1.2666666666666666,
+      "loop": false,
+      "footL": [],
+      "footR": []
+    },
+    "death_back": {
+      "duration": 1.2666666666666666,
+      "loop": false,
+      "footL": [],
+      "footR": []
+    },
+    "death_left": {
+      "duration": 1.2666666666666666,
+      "loop": false,
+      "footL": [],
+      "footR": []
+    },
+    "death_right": {
+      "duration": 1.2666666666666666,
+      "loop": false,
+      "footL": [],
+      "footR": []
+    },
+    "charge": {
+      "duration": 2.5,
+      "loop": true
+    },
+    "guard": {
+      "duration": 2.6,
+      "loop": true
+    },
+    "dodge_f": {
+      "duration": 0.5,
+      "loop": false,
+      "travel": [
+        0.0,
+        3.8
+      ]
+    },
+    "dodge_b": {
+      "duration": 0.5,
+      "loop": false,
+      "travel": [
+        0.0,
+        -3.8
+      ]
+    },
+    "dodge_l": {
+      "duration": 0.5,
+      "loop": false,
+      "travel": [
+        3.8,
+        0.0
+      ]
+    },
+    "dodge_r": {
+      "duration": 0.5,
+      "loop": false,
+      "travel": [
+        -3.8,
+        0.0
+      ]
+    },
+    "dodge": {
+      "duration": 0.5,
+      "loop": false,
+      "travel": [
+        0.0,
+        3.8
+      ]
+    },
+    "down": {
+      "duration": 2.37,
+      "loop": true
+    },
+    "revive": {
+      "duration": 3,
+      "loop": false
+    },
+    "taunt": {
+      "duration": 1.67,
+      "loop": false
+    },
+    "rise": {
+      "duration": 0.45,
+      "loop": false
+    },
+    "perfect_guard": {
+      "duration": 0.42,
+      "contact": 0.125,
+      "activeEnd": 0.186,
+      "loop": false
+    }
+  },
+  "fps": 60,
+  "source": "Vigil Armoury"
+}

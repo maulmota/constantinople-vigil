@@ -1,0 +1,154 @@
+{
+  "ragna": {
+    "class": "varangian",
+    "base": "kandelaptes",
+    "vertices": 45751,
+    "triangles": 69867,
+    "materials": 14,
+    "joints": 86,
+    "glb_bytes": 4258404,
+    "sha256": "e4804a903d1ad8ecda098df01258d2fcd7adb8e716d60129fd3ff93d5e0e2ce6",
+    "rig_sha256": "6ea71feee0da3e0d23b2d4b54ad435c294a6cf178f4651699abae6c35e88d8d2",
+    "portrait_sha256": "3079e5051c91e648f013f420cbe12f365d738013778766a1266040f6a419b5fd",
+    "iris_filtered_luma": 31.53,
+    "textures": 13,
+    "hands_unchanged": true,
+    "nails_unchanged": true,
+    "motion_sources": {
+      "Arsenal/out/varangian/clips.glb": "04ddc58fbb692c33317826d5cd7b7d35d956b4bcbac4f2ee4ae200e0617fda43"
+    },
+    "samples_per_clip": 33,
+    "peak_stretch": {
+      "action": "dodge_l",
+      "fraction": 0.5,
+      "below_eye_cm": 4.97
+    },
+    "clips": 58,
+    "frames": 1914,
+    "headgear_error_mm": 0.0,
+    "braid_segment_length_ratio": [
+      0.7228,
+      1.3714
+    ]
+  },
+  "niketas": {
+    "class": "spatharios",
+    "base": "martim",
+    "vertices": 42121,
+    "triangles": 62955,
+    "materials": 17,
+    "joints": 65,
+    "glb_bytes": 4236048,
+    "sha256": "a513084bcaed54495c52dd9d5a377cfb50feb9d2a775629e668a0634ed0a47a2",
+    "rig_sha256": "2dda50763dc45621698c127d7e7165ad7fe477f467cd2a77a3c650acc634334f",
+    "portrait_sha256": "670050c0dd841bfb7c98a3498d89af526ad308332446808997ec23bdc4010663",
+    "textures": 13,
+    "hands_unchanged": true,
+    "nails_unchanged": true,
+    "motion_sources": {
+      "Arsenal/out/spatharios/clips.glb": "2beea5fc23f2326ed1a0b9f08bdd3590a41733dce92d1d3907f5b5f16b981ef3"
+    },
+    "samples_per_clip": 33,
+    "clips": 61,
+    "frames": 2013,
+    "headgear_error_mm": 0.0
+  },
+  "irene": {
+    "class": "melodos",
+    "base": "toxotes",
+    "vertices": 36958,
+    "triangles": 58626,
+    "materials": 15,
+    "joints": 81,
+    "glb_bytes": 3942520,
+    "sha256": "8ef54b7bbc8c988c8714ee9c888d119197651181abb375abc60a927816d569b1",
+    "rig_sha256": "21e78349373d8ec3536cc58ca09a5ed525a654775ca14c3a765ec2e7d8c1d010",
+    "portrait_sha256": "04492154f8a4285bc8bba118c44f899f18bf74d5965f783756a45cd25af3c4a0",
+    "iris_filtered_luma": 34.4,
+    "textures": 15,
+    "hands_unchanged": true,
+    "nails_unchanged": true,
+    "motion_sources": {
+      "Arsenal/out/melodos/clips.glb": "7c254aa5f3d6d5c4d4e3ddfdad915f8c02f8b725456738ceec04b5b27eaf5269"
+    },
+    "samples_per_clip": 33,
+    "clips": 58,
+    "frames": 1914,
+    "headgear_error_mm": 0.0
+  },
+  "yusuf": {
+    "class": "alchemist",
+    "base": "martim",
+    "vertices": 59188,
+    "triangles": 77459,
+    "materials": 19,
+    "joints": 65,
+    "glb_bytes": 5982188,
+    "sha256": "898421105f91a650b4d9242d8fbb328abddfb7b0c340ac7ac1ba138df701421d",
+    "rig_sha256": "2dda50763dc45621698c127d7e7165ad7fe477f467cd2a77a3c650acc634334f",
+    "portrait_sha256": "80d26e5f4fb1d4ebe79bd7e1375251416abc02900464569547aa54c6ecc0a577",
+    "textures": 17,
+    "hands_unchanged": true,
+    "nails_unchanged": true,
+    "motion_sources": {
+      "Arsenal/out/alchemist/clips.glb": "adeb74e9ffba7fee9c4719368f0b99bbca4ca3e9888492c7b3a684a3d6eb6f97"
+    },
+    "samples_per_clip": 33,
+    "clips": 61,
+    "frames": 2013,
+    "headgear_error_mm": 0.0
+  },
+  "thekla": {
+    "class": "kandelaptes",
+    "base": "kandelaptes",
+    "vertices": 41627,
+    "triangles": 59111,
+    "materials": 13,
+    "joints": 86,
+    "glb_bytes": 4063248,
+    "sha256": "c3e33367b61aa18ca0675a311ad06b294c6248a56cc44428905bf7b3f544c3bd",
+    "rig_sha256": "6ea71feee0da3e0d23b2d4b54ad435c294a6cf178f4651699abae6c35e88d8d2",
+    "portrait_sha256": "0bcb8bac73a730d9c94629f419a5f3c99d4226eb19e75b9d1db3c631eac88d40",
+    "textures": 11,
+    "hands_unchanged": true,
+    "nails_unchanged": true,
+    "motion_sources": {
+      "Actors/Decoded/kandelaptes/moves.glb": "b2957592e04d38c8e2162bfe72fa9b390672b66c282926765459cfe8cc5d7b0c",
+      "Actors/Decoded/kandelaptes/clips.glb": "efca83a01d02f13d7de455e50ea47dc30e489d29f84681bb026219e9e1fe1f96",
+      "Arsenal/out/kandelaptes/clips.glb": "4567ab71a8d0489f989ca216719b303dd40fc901471c7b653606a90c50c74935"
+    },
+    "samples_per_clip": 33,
+    "clips": 68,
+    "frames": 2244,
+    "headgear_error_mm": 0.0
+  },
+  "eudokia": {
+    "class": "toxotes",
+    "base": "toxotes",
+    "vertices": 12060,
+    "triangles": 21594,
+    "materials": 3,
+    "joints": 81,
+    "glb_bytes": 3305376,
+    "sha256": "7f5be90566abc9ec00597d73ddcc2cec46082f59ffffdca10edd07f38ba915ac",
+    "rig_sha256": "21e78349373d8ec3536cc58ca09a5ed525a654775ca14c3a765ec2e7d8c1d010",
+    "portrait_sha256": "676917d4a2901faeec98abc4052c32ab66405829ca8f2344307f33da95940235",
+    "wrap_projected_gaps_mm": {
+      "Skin": 2.407,
+      "Hair": 6.554
+    },
+    "max_face_shift_mm": 3.446,
+    "textures": 6,
+    "hands_unchanged": true,
+    "nails_unchanged": true,
+    "motion_sources": {
+      "Actors/Decoded/toxotes/moves.glb": "844f347801c7b4313691831a4eeaea4af499d63c2bb680d25b6c15e55eb8ebd4",
+      "Actors/Decoded/toxotes/clips.glb": "875a906d42485caa3de7cf3f74367bd5ec53931a7655f9a4b4e8c8f26a47bdaa",
+      "Arsenal/out/toxotes/clips.glb": "9d5ba40aef529804c773db11baf0e3d78839a024365f524c2ca1e352a733532f"
+    },
+    "samples_per_clip": 33,
+    "clips": 70,
+    "frames": 2310,
+    "headgear_error_mm": 0.0
+  }
+}

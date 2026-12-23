@@ -1,0 +1,25 @@
+{
+  "distinct_images": 94,
+  "archer_luma_0_to_255": {
+    "Baseline": {
+      "right": {
+        "pupil": 101.27,
+        "white": 127.39
+      },
+      "left": {
+        "pupil": 97.57,
+        "white": 119.87
+      }
+    },
+    "Film": {
+      "right": {
+        "pupil": 44.57,
+        "white": 126.52
+      },
+      "left": {
+        "pupil": 40.21,
+        "white": 117.39
+      }
+    }
+  }
+}

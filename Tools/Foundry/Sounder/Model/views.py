@@ -1,0 +1,44 @@
+"""Orthographic model, face and combat studies."""
+ANGLES=[('front',0),('right_three',-45),('right',-90),('rear_right',-135),
+        ('back',180),('rear_left',135),('left',90),('left_three',45)]
+BODY=[(key,deg,0,'body','idle',0.) for key,deg in ANGLES]
+BODY+=[('body_high',0,25,'body','idle',0.),('body_low',0,-10,'body','idle',0.),
+       ('body_rear_high',180,25,'body','idle',0.)]
+HEAD=[('mask_'+key,deg,0,'mask','idle',0.) for key,deg in ANGLES]
+HEAD+=[('mask_high',0,35,'mask','idle',0.),('mask_low',0,-25,'mask','idle',0.),
+       ('mask_crown',0,89.99,'mask','idle',0.)]
+DETAIL=[
+    ('eyes',-15,7,'mask','idle',0.),
+    ('bow',27,12,'prow','idle',0.),
+    ('galley',-67,12,'deck','idle',0.),
+    ('grasp',-15,22,'grip','idle',0.),
+    ('lock',-19,4,'thole','idle',0.),
+    ('blade',9,9,'blade','idle',0.),
+    ('work_well',25,54,'deck','sounder_breaker',1.216666667),
+    ('brace',-10,12,'chest','sounder_scull',1.05),
+    ('arrival',-18,11,'body','spawn',.616666667),
+    ('catch',-65,17,'body','walk',.2),
+    ('pull',14,5,'body','walk',.75),
+    ('hit',15,9,'body','hit_heavy',.1166666667),
+    ('broken',-10,12,'body','staggered',.65),
+    ('fallen',23,12,'body','death',1.50),
+]
+COMBAT=[
+    ('early',0,7,'body','sounder_port',.30),
+    ('port_raise',0,6,'body','sounder_port',.85),
+    ('port',0,6,'body','sounder_port',1.25),
+    ('swap_from',0,6,'body','sounder_port',1.50),
+    ('swap_to',0,6,'body','sounder_starboard_end',0.),
+    ('starboard',0,6,'body','sounder_starboard',1.25),
+    ('signal',0,6,'vane','sounder_port',1.15),
+    ('recovery',-20,9,'body','sounder_port_end',1.933333333),
+    ('breaker_lift',0,6,'body','sounder_breaker',1.066666667),
+    ('breaker',0,6,'body','sounder_breaker',1.40),
+    ('kick',-31,3,'body','sounder_breaker',1.466666667),
+    ('scull_raise',16,12,'body','sounder_scull',.80),
+    ('scull_catch',-9,16,'body','sounder_scull',1.05),
+    ('scull_drive',0,16,'body','sounder_scull',1.30),
+    ('scull_feather',-12,16,'body','sounder_scull',1.55),
+    ('scull_plan',0,89.99,'plan','sounder_scull',1.30),
+]
+STUDIES={'body':BODY,'head':HEAD,'detail':DETAIL,'combat':COMBAT}

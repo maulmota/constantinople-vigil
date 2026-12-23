@@ -1,0 +1,406 @@
+{
+  "model_sha256": "4703d666c6c210367ece15bf5ca797c4a4fea6ac4182a940d777efd24ea2cff5",
+  "metadata_sha256": "f157093f2eb5236fa6b6017d512064890d7fab52483e11910b9e3f45abb7a240",
+  "geometry": {
+    "triangles": 108035,
+    "joints": 25,
+    "materials": 11,
+    "maps": {
+      "hull_albedo": "a9fd6163642be4079da3d380234de2327873189e7934f96a5b88731ac3a22776",
+      "hull_orm": "be09db2c61c4409f1dd5c00a43f98e9599fac8fa442091a0ddee20432c675811",
+      "hull_normal": "a7044da16cd786f4caae56d06fd36ffc86b217de407e0cc19af0f9f02edc105b",
+      "carving_albedo": "09f600e89ea34f6c85f3e0bce8c0fad048fe2749dc946b8775ce0eceff60fb47",
+      "carving_orm": "5b492e7e598f139b02183126c233b43111f66fff42405fadf803458eef695920",
+      "carving_normal": "f75ac590278af82908aa753e432c710eef0069aa29e9d00b0c866fc27f2dcafc",
+      "tar_albedo": "28f2dd6e0784a736229bb2cea66b89c0361afff5de7955a256871ecc749fb4a1",
+      "tar_orm": "1ae663885f45b5e6b0863995af0bbbd1133cf93e073d99842aaed616debdf674",
+      "tar_normal": "39f0c51a9bdec9ddf875bd1d36faecfd38c711b6758db5a75ddde9b7d88a0b34",
+      "sail_albedo": "b5d598c2ad40aa2cfcca46dcf9fa0d28868d4f483295d97ab99be25cfae59aae",
+      "sail_orm": "3afcd968b172357068b36650c84e1984c2875047c906a97351ebd86f73fedad1",
+      "sail_normal": "f8d3e873fcc4d66dea80450e1663839ae67c0dfaaa3080dbe80bac091f5c02ea",
+      "rivets_albedo": "076ea27b479769c2176a8e0a3e94ed100157ee4e34c3d70421cf824c1c75d55c",
+      "rivets_orm": "36db0569721b6d90e96848684412551a95a6ce39b56cfffd7aa0a3099eb5852f",
+      "rivets_normal": "7f1d44272dee1b8a3e086a07fd294a3cf2f89fd69feb0a6df5f50ec86bcb1fcf",
+      "ironwork_albedo": "d871414ae1df8f82f02fc2aedb0ef8b4deae0fa375c779aabe2c16491b5d56ad",
+      "ironwork_orm": "868bfc82439918265d6984559bf34c10101e287b819a2eef2bbd6a339f376542",
+      "ironwork_normal": "900f890f0e34aa1fc9b9f70ae594b92ac5725d28e3bfd6154567766b2ba9403c",
+      "glasswork_albedo": "1a5be8a4b609e56c3206abe98de2af0186360aaa7b0721cf0e2d7a5002ce0b8c",
+      "glasswork_orm": "a891c84d280d0aa781e6f4d02c9f1369829973ae21aa11d44956e4c35f020e5b",
+      "glasswork_normal": "38562b2d8d03ca3937647d668c6f6e0d3a5e240fd3a06bf74c9e57aaf7f407df"
+    },
+    "marker_to_blade_vertex_mm": {
+      "bladeR": 9.9e-05,
+      "heelR": 0.000102,
+      "ridgeR": 6.6e-05,
+      "topR": 0.000109,
+      "bladeL": 9.9e-05,
+      "heelL": 0.000102,
+      "ridgeL": 6.6e-05,
+      "topL": 0.000109
+    },
+    "grip_core_seating_mm": {
+      "R": [
+        -1.329547,
+        -1.86163,
+        -0.823415,
+        2.275247
+      ],
+      "L": [
+        -2.542476,
+        -3.536061,
+        -2.007535,
+        1.596654
+      ]
+    }
+  },
+  "samples": 3248,
+  "seams": {
+    "idle": {
+      "translation_mm": 0.0,
+      "matrix_delta": 0.0
+    },
+    "walk": {
+      "translation_mm": 0.0,
+      "matrix_delta": 0.0
+    },
+    "staggered": {
+      "translation_mm": 0.0,
+      "matrix_delta": 0.0
+    },
+    "port_then_starboard": {
+      "translation_mm": 0.0,
+      "matrix_delta": 0.0
+    },
+    "starboard_then_port": {
+      "translation_mm": 0.0,
+      "matrix_delta": 0.0
+    }
+  },
+  "clips": {
+    "idle": {
+      "samples": 433,
+      "floor_mm": -2e-06,
+      "arms": {
+        "R": {
+          "key_error_mm": 8e-06,
+          "raw_half_key_error_mm": 0.001156,
+          "forearm_clearance_mm": 37.688596,
+          "wrist_angle_deg": 69.593896,
+          "palm_deck_margin_mm": 186.504235
+        },
+        "L": {
+          "key_error_mm": 8e-06,
+          "raw_half_key_error_mm": 0.000973,
+          "forearm_clearance_mm": 36.257262,
+          "wrist_angle_deg": 67.648059,
+          "palm_deck_margin_mm": 189.396642
+        }
+      },
+      "max_degrees_per_key": 0.6921
+    },
+    "walk": {
+      "samples": 181,
+      "floor_mm": -0.000194,
+      "arms": {
+        "R": {
+          "key_error_mm": 4.9e-05,
+          "raw_half_key_error_mm": 0.950536,
+          "forearm_clearance_mm": 13.585902,
+          "wrist_angle_deg": 49.37306,
+          "palm_deck_margin_mm": 116.975834
+        },
+        "L": {
+          "key_error_mm": 4.9e-05,
+          "raw_half_key_error_mm": 0.950536,
+          "forearm_clearance_mm": 13.585902,
+          "wrist_angle_deg": 49.37306,
+          "palm_deck_margin_mm": 118.193506
+        }
+      },
+      "max_degrees_per_key": 12.554833,
+      "drive_slip_mm": 0.000138
+    },
+    "spawn": {
+      "samples": 181,
+      "floor_mm": -0.000104,
+      "arms": {
+        "R": {
+          "key_error_mm": 4.5e-05,
+          "raw_half_key_error_mm": 0.187135,
+          "forearm_clearance_mm": 32.202377,
+          "wrist_angle_deg": 62.803441,
+          "palm_deck_margin_mm": 81.10864
+        },
+        "L": {
+          "key_error_mm": 3.1e-05,
+          "raw_half_key_error_mm": 0.269213,
+          "forearm_clearance_mm": 33.777692,
+          "wrist_angle_deg": 64.603618,
+          "palm_deck_margin_mm": 81.169489
+        }
+      },
+      "max_degrees_per_key": 2.927866
+    },
+    "hit_light": {
+      "samples": 37,
+      "floor_mm": -0.000138,
+      "arms": {
+        "R": {
+          "key_error_mm": 6e-06,
+          "raw_half_key_error_mm": 0.087728,
+          "forearm_clearance_mm": 38.585537,
+          "wrist_angle_deg": 70.837434,
+          "palm_deck_margin_mm": 161.733532
+        },
+        "L": {
+          "key_error_mm": 4e-06,
+          "raw_half_key_error_mm": 0.235047,
+          "forearm_clearance_mm": 38.961023,
+          "wrist_angle_deg": 71.389048,
+          "palm_deck_margin_mm": 217.842724
+        }
+      },
+      "max_degrees_per_key": 8.407215
+    },
+    "hit_heavy": {
+      "samples": 67,
+      "floor_mm": -0.000193,
+      "arms": {
+        "R": {
+          "key_error_mm": 5e-06,
+          "raw_half_key_error_mm": 0.110244,
+          "forearm_clearance_mm": 38.38044,
+          "wrist_angle_deg": 70.577737,
+          "palm_deck_margin_mm": 131.083554
+        },
+        "L": {
+          "key_error_mm": 1.3e-05,
+          "raw_half_key_error_mm": 0.320204,
+          "forearm_clearance_mm": 38.749,
+          "wrist_angle_deg": 71.065521,
+          "palm_deck_margin_mm": 213.874993
+        }
+      },
+      "max_degrees_per_key": 7.941679
+    },
+    "staggered": {
+      "samples": 265,
+      "floor_mm": -0.000117,
+      "arms": {
+        "R": {
+          "key_error_mm": 4.2e-05,
+          "raw_half_key_error_mm": 0.022187,
+          "forearm_clearance_mm": 41.032311,
+          "wrist_angle_deg": 74.694855,
+          "palm_deck_margin_mm": 342.108095
+        },
+        "L": {
+          "key_error_mm": 4.4e-05,
+          "raw_half_key_error_mm": 0.001923,
+          "forearm_clearance_mm": 43.788333,
+          "wrist_angle_deg": 83.439969,
+          "palm_deck_margin_mm": 343.94741
+        }
+      },
+      "max_degrees_per_key": 0.999354
+    },
+    "death": {
+      "samples": 181,
+      "floor_mm": -0.000127,
+      "arms": {
+        "R": {
+          "key_error_mm": 5.4e-05,
+          "raw_half_key_error_mm": 0.593119,
+          "forearm_clearance_mm": 31.375437,
+          "wrist_angle_deg": 61.968109,
+          "palm_deck_margin_mm": 124.974593
+        },
+        "L": {
+          "key_error_mm": 4.4e-05,
+          "raw_half_key_error_mm": 0.43323,
+          "forearm_clearance_mm": 9.324688,
+          "wrist_angle_deg": 47.30157,
+          "palm_deck_margin_mm": 138.629788
+        }
+      },
+      "max_degrees_per_key": 3.997019
+    },
+    "executed": {
+      "samples": 157,
+      "floor_mm": -0.000127,
+      "arms": {
+        "R": {
+          "key_error_mm": 4.5e-05,
+          "raw_half_key_error_mm": 0.951889,
+          "forearm_clearance_mm": 31.369604,
+          "wrist_angle_deg": 61.961822,
+          "palm_deck_margin_mm": 73.932698
+        },
+        "L": {
+          "key_error_mm": 4.3e-05,
+          "raw_half_key_error_mm": 0.710332,
+          "forearm_clearance_mm": 9.315888,
+          "wrist_angle_deg": 47.297642,
+          "palm_deck_margin_mm": 86.917502
+        }
+      },
+      "max_degrees_per_key": 5.638917
+    },
+    "sounder_port": {
+      "samples": 181,
+      "floor_mm": -0.000104,
+      "arms": {
+        "R": {
+          "key_error_mm": 2.7e-05,
+          "raw_half_key_error_mm": 0.619477,
+          "forearm_clearance_mm": 32.820453,
+          "wrist_angle_deg": 63.534523,
+          "palm_deck_margin_mm": 85.700224
+        },
+        "L": {
+          "key_error_mm": 3.5e-05,
+          "raw_half_key_error_mm": 0.451465,
+          "forearm_clearance_mm": 34.636714,
+          "wrist_angle_deg": 65.693956,
+          "palm_deck_margin_mm": 45.94953
+        }
+      },
+      "max_degrees_per_key": 6.391718,
+      "signal": {
+        "safe": "L",
+        "minimum_flag_above_m": 1.004898,
+        "minimum_tip_above_m": 0.587642,
+        "lifted_blade_y_m": 1.707436
+      },
+      "surface_error_mm": 6.9e-05
+    },
+    "sounder_starboard": {
+      "samples": 181,
+      "floor_mm": -0.000104,
+      "arms": {
+        "R": {
+          "key_error_mm": 3.5e-05,
+          "raw_half_key_error_mm": 0.451465,
+          "forearm_clearance_mm": 34.636714,
+          "wrist_angle_deg": 65.693956,
+          "palm_deck_margin_mm": 44.844611
+        },
+        "L": {
+          "key_error_mm": 2.7e-05,
+          "raw_half_key_error_mm": 0.619477,
+          "forearm_clearance_mm": 32.820453,
+          "wrist_angle_deg": 63.534523,
+          "palm_deck_margin_mm": 85.700224
+        }
+      },
+      "max_degrees_per_key": 6.391718,
+      "signal": {
+        "safe": "R",
+        "minimum_flag_above_m": 1.004898,
+        "minimum_tip_above_m": 0.587642,
+        "lifted_blade_y_m": 1.707436
+      },
+      "surface_error_mm": 6.9e-05
+    },
+    "sounder_port_end": {
+      "samples": 361,
+      "floor_mm": -0.000104,
+      "arms": {
+        "R": {
+          "key_error_mm": 3.1e-05,
+          "raw_half_key_error_mm": 0.619477,
+          "forearm_clearance_mm": 32.746832,
+          "wrist_angle_deg": 63.437507,
+          "palm_deck_margin_mm": 96.769018
+        },
+        "L": {
+          "key_error_mm": 3.5e-05,
+          "raw_half_key_error_mm": 0.652086,
+          "forearm_clearance_mm": 34.636714,
+          "wrist_angle_deg": 65.693956,
+          "palm_deck_margin_mm": 45.94953
+        }
+      },
+      "max_degrees_per_key": 11.856279,
+      "signal": {
+        "safe": "L",
+        "minimum_flag_above_m": 1.033123,
+        "minimum_tip_above_m": 0.587642,
+        "lifted_blade_y_m": 1.707436
+      },
+      "surface_error_mm": 6.9e-05
+    },
+    "sounder_starboard_end": {
+      "samples": 361,
+      "floor_mm": -0.000104,
+      "arms": {
+        "R": {
+          "key_error_mm": 3.5e-05,
+          "raw_half_key_error_mm": 0.652086,
+          "forearm_clearance_mm": 34.636714,
+          "wrist_angle_deg": 65.693956,
+          "palm_deck_margin_mm": 44.844611
+        },
+        "L": {
+          "key_error_mm": 3.1e-05,
+          "raw_half_key_error_mm": 0.619477,
+          "forearm_clearance_mm": 32.746832,
+          "wrist_angle_deg": 63.437507,
+          "palm_deck_margin_mm": 97.323777
+        }
+      },
+      "max_degrees_per_key": 11.856279,
+      "signal": {
+        "safe": "R",
+        "minimum_flag_above_m": 1.033123,
+        "minimum_tip_above_m": 0.587642,
+        "lifted_blade_y_m": 1.707436
+      },
+      "surface_error_mm": 6.9e-05
+    },
+    "sounder_breaker": {
+      "samples": 331,
+      "floor_mm": -0.000104,
+      "arms": {
+        "R": {
+          "key_error_mm": 2.7e-05,
+          "raw_half_key_error_mm": 1.250712,
+          "forearm_clearance_mm": 25.08201,
+          "wrist_angle_deg": 56.226783,
+          "palm_deck_margin_mm": 42.517525
+        },
+        "L": {
+          "key_error_mm": 2.7e-05,
+          "raw_half_key_error_mm": 1.250712,
+          "forearm_clearance_mm": 25.08201,
+          "wrist_angle_deg": 56.226783,
+          "palm_deck_margin_mm": 42.517525
+        }
+      },
+      "max_degrees_per_key": 8.108977,
+      "surface_error_mm": 6.9e-05
+    },
+    "sounder_scull": {
+      "samples": 331,
+      "floor_mm": -9e-06,
+      "arms": {
+        "R": {
+          "key_error_mm": 5.7e-05,
+          "raw_half_key_error_mm": 0.638665,
+          "forearm_clearance_mm": 10.361119,
+          "wrist_angle_deg": 47.890438,
+          "palm_deck_margin_mm": 105.835972
+        },
+        "L": {
+          "key_error_mm": 5.7e-05,
+          "raw_half_key_error_mm": 0.638665,
+          "forearm_clearance_mm": 10.361119,
+          "wrist_angle_deg": 47.890438,
+          "palm_deck_margin_mm": 105.835972
+        }
+      },
+      "max_degrees_per_key": 8.843462,
+      "surface_error_mm": 0.000253
+    }
+  }
+}

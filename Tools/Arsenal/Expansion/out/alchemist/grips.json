@@ -1,0 +1,77 @@
+{
+  "two_tanks": {
+    "bone": "V_P_primary",
+    "offset": [
+      0.0,
+      0.714,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0348995,
+      0.0,
+      0.99939083
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "tank_fire": {
+    "bone": "V_P_two_tanks",
+    "offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "tank_brine": {
+    "bone": "V_P_two_tanks",
+    "offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "sockets": {
+    "tankFire": {
+      "bone": "V_P_two_tanks",
+      "offset": [
+        0.103,
+        0.0,
+        0.073
+      ]
+    },
+    "tankBrine": {
+      "bone": "V_P_two_tanks",
+      "offset": [
+        -0.103,
+        0.0,
+        0.073
+      ]
+    }
+  }
+}

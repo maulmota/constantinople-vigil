@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "head-profile-left",
+    "group": "Head",
+    "guide": "Camera on the character's left. Nose points toward screen left. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+    "references": [
+      "head-front"
+    ],
+    "target": {
+      "azimuth_deg": -90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-profile-left.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "50362d3e36d58da0106312a4b1ac3e23e955fb8b50ec628750717253209858fc",
+  "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE LEFT PROFILE, nose pointing horizontally to the LEFT edge of the picture. The camera sees the anatomical left ear, the ear shown on our right in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Leave his eyes exposed, the two brass-rimmed lenses held up on his high forehead. Retain his receding pepper-grey hairline, black moustache and grey beard. A single photographic image, no text, no retouching.",
+  "source": null,
+  "inputs": {
+    "head-front": "b34ad8ed37eac9c2645f7eee529ae7b70a1d37d71d7ef74eaf2b286133a49d71"
+  },
+  "note": "The green lens is visible on the far side and the bridge stands slightly away from the brow. The beard line climbs to the temple."
+}

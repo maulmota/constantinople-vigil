@@ -1,0 +1,141 @@
+{
+  "origin": "top left",
+  "size_px": 1024,
+  "edge_px": 5,
+  "colorspace": {
+    "albedo": "sRGB",
+    "normal": "OpenGL linear",
+    "orm": "linear AO roughness metallic",
+    "emissive": "sRGB"
+  },
+  "factors": {
+    "baseColorFactor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "normalScale": 0.7,
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0,
+    "emissiveFactor": [
+      0.65,
+      0.65,
+      0.65
+    ]
+  },
+  "regions": {
+    "folio_left": {
+      "extent": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "uv": [
+        0.00537109375,
+        0.00537109375,
+        0.49462890625,
+        0.49462890625
+      ],
+      "average_metallic": 0.078
+    },
+    "folio_right": {
+      "extent": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "uv": [
+        0.50537109375,
+        0.00537109375,
+        0.99462890625,
+        0.49462890625
+      ],
+      "average_metallic": 0.0868
+    },
+    "cover": {
+      "extent": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "uv": [
+        0.00537109375,
+        0.50537109375,
+        0.49462890625,
+        0.99462890625
+      ],
+      "average_metallic": 0.3209
+    },
+    "stock_inlay": {
+      "extent": [
+        512,
+        512,
+        1024,
+        640
+      ],
+      "uv": [
+        0.50537109375,
+        0.50537109375,
+        0.99462890625,
+        0.61962890625
+      ],
+      "average_metallic": 0.2892
+    },
+    "mattock_inlay": {
+      "extent": [
+        512,
+        640,
+        1024,
+        768
+      ],
+      "uv": [
+        0.50537109375,
+        0.63037109375,
+        0.99462890625,
+        0.74462890625
+      ],
+      "average_metallic": 0.4984
+    },
+    "hammered_steel": {
+      "extent": [
+        512,
+        768,
+        1024,
+        896
+      ],
+      "uv": [
+        0.50537109375,
+        0.75537109375,
+        0.99462890625,
+        0.86962890625
+      ],
+      "average_metallic": 0.868
+    },
+    "olive_wood": {
+      "extent": [
+        512,
+        896,
+        1024,
+        1024
+      ],
+      "uv": [
+        0.50537109375,
+        0.88037109375,
+        0.99462890625,
+        0.99462890625
+      ],
+      "average_metallic": 0.0
+    }
+  },
+  "normals_max_abs_error": 0.006279,
+  "sha256": {
+    "albedo.png": "7defe87879b5b2f9d12b0236cd16a9fcc93b9e9de625eefa9f0b96340329eeeb",
+    "orm.png": "b23d976ae58cc4601aca6cd8840151e9525d33ae171a7a61b6e4e9f8dca2e3d4",
+    "normal.png": "204dac1b90fc5c368be6e11bd4d16f50be5a5d6f5f73d960d2de41a0e9013af0",
+    "emissive.png": "2e5ca60a0a904d570da66f458902fa271f7b94426bb75b4843c4d4343e02007c"
+  }
+}

@@ -1,0 +1,13 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.suo
+*.VC.db
+*.blend[0-9]
+__pycache__/
+Playtest/
+# Build logs that change on every package
+Build/Windows/FileOpenOrder/

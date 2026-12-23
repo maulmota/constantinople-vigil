@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "head-profile-right",
+    "group": "Head",
+    "guide": "Camera on the character's right. Nose points toward screen right. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+    "references": [
+      "head-front"
+    ],
+    "target": {
+      "azimuth_deg": 90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-profile-right.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "e3ccd83f55344858cbdd13c13d3265879d7da22514a43305262fdfa2f35b6f8f",
+  "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE RIGHT PROFILE, nose pointing horizontally to the RIGHT edge of the picture. The camera sees the anatomical right ear, the ear shown on our left in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Ivory cloth and a single fine gold band over centre-parted dark grey and black hair. The single small cheek mole is on her anatomical right cheek and appears on this side low and near the jawline. A single photographic image, no text, no retouching.",
+  "source": null,
+  "inputs": {
+    "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08"
+  },
+  "note": "The mole falls between jaw and mouth, behind the corner of the lips. A dark low bun sits below the silk."
+}

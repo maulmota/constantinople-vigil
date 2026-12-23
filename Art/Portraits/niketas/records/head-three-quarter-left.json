@@ -1,0 +1,27 @@
+{
+  "shot": {
+    "id": "head-three-quarter-left",
+    "group": "Head",
+    "guide": "Camera on the character's left. Nose points toward screen left. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+    "references": [
+      "head-front",
+      "head-profile-left"
+    ],
+    "target": {
+      "azimuth_deg": -45,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-three-quarter-left.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "693f1a5b9857038e6c561cd7ab525869c8d0e00afe3d98d51feb9482dcaccb91",
+  "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical LEFT cheek, near ear on SCREEN RIGHT. Nose points halfway to SCREEN LEFT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. One curl just over his brow, very faint stubble. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+  "source": null,
+  "inputs": {
+    "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+    "head-profile-left": "5c5f481fbc7933ccf53f38987b193b863de730ced9942848e242fee4c3e22d12"
+  },
+  "note": "Near cheek mark visible as well as the leading curl, temple and facial stubble. Use front marks to place individual moles."
+}

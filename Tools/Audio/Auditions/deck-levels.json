@@ -1,0 +1,26 @@
+{
+  "FiveChords": {
+    "seconds": 13.0,
+    "LUFS": -24.32,
+    "dBFS": -11.5,
+    "estimated_dBTP_4x": -11.49
+  },
+  "TwinTanks": {
+    "seconds": 10.817,
+    "LUFS": -26.81,
+    "dBFS": -6.7,
+    "estimated_dBTP_4x": -6.69
+  },
+  "Signatures": {
+    "seconds": 13.167,
+    "LUFS": -26.34,
+    "dBFS": -4.38,
+    "estimated_dBTP_4x": -4.38
+  },
+  "ThreeTerms": {
+    "seconds": 10.55,
+    "LUFS": -25.83,
+    "dBFS": -12.13,
+    "estimated_dBTP_4x": -12.12
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "menu",
+    "group": "Expression",
+    "guide": "A painted character icon for the character selection screen.",
+    "references": [
+      "head-front",
+      "body-front",
+      "icon-style"
+    ]
+  },
+  "file": "images/menu.png",
+  "format": "png",
+  "width": 1122,
+  "height": 1402,
+  "sha256": "f807e3d00a85ee956b1865f5196871d0d5706575b866a784f53730f7649a20d9",
+  "prompt": "Create a new professional RPG painted character portrait icon. FIRST TWO REFERENCES define the subject and clothing, keep the exact individual and age from the first reference. THIRD REFERENCE is a DIFFERENT individual from the same game, supplied solely for its oil paint technique, canvas, palette, light and dramatic tightly framed composition; do not borrow any of that person's anatomy, hair, expression or costume. Yusuf angles his head very slightly toward viewer’s right. Tired, thoughtful eyes darting sideways low, his head tipped slightly forward. Tiny glints of orange reflect in the green glass of his lifted brass goggles on his forehead and in his silver beard. Portrait of one character from the upper shoulders through the crown. Reproduce the third image's rough, brilliantly lit, layered warm oil paint, sculpted brushwork on the face, naturalistically imperfect lived-in skin, a few visible brush streaks and fine stray hairs rimlit by glowing gold lamplight from upper left, strong sculptural shadow. A muted umber near-black background with subtle burnt sienna oil glazes and umber brush marks. Single, very high quality 4:5 portrait, head fills a centered square with face readable in a tiny icon, eyes a little above the middle, a sliver of room above the crown, upper shoulders at bottom. Edge-to-edge art. No text or frame, no UI, no extra characters, no weapons, no typography, no VFX.",
+  "source": null,
+  "inputs": {
+    "head-front": "b34ad8ed37eac9c2645f7eee529ae7b70a1d37d71d7ef74eaf2b286133a49d71",
+    "body-front": "b1a6d202f137e0ed6905c7715e5dab42191d4ad12871a6797f3568324f99a509",
+    "icon-style": "994fdb2ddbdfcab77a541e9f3e47e8a02cf87398c1790fe6dc97431ea7e3dc68"
+  },
+  "note": "Preserve room above both lenses when cropping. His dark gaze and mixed silver beard stay readable in this light."
+}

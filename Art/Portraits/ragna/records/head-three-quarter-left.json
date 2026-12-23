@@ -1,0 +1,27 @@
+{
+  "shot": {
+    "id": "head-three-quarter-left",
+    "group": "Head",
+    "guide": "Camera on the character's left. Nose points toward screen left. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+    "references": [
+      "head-front",
+      "head-profile-left"
+    ],
+    "target": {
+      "azimuth_deg": -45,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-three-quarter-left.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "841cdd5255e530a75e3990722aac5589e9806363c460ec5267097aaa60e9f69e",
+  "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical LEFT cheek, near ear on SCREEN RIGHT. Nose points halfway to SCREEN LEFT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. One brass hoop on the near visible ear. Copper braid behind, russet brows and freckles. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+  "source": null,
+  "inputs": {
+    "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+    "head-profile-left": "6d109f1df0e3ca4e12b5c5bf9705b05d4e03312565fad1140989fe2b110b65be"
+  },
+  "note": "Near brass hoop and two narrow side plaits visible, freckles, bent bridge and heavy main braid align."
+}

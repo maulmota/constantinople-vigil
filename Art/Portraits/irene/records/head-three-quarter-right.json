@@ -1,0 +1,27 @@
+{
+  "shot": {
+    "id": "head-three-quarter-right",
+    "group": "Head",
+    "guide": "Camera on the character's right. Nose points toward screen right. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+    "references": [
+      "head-front",
+      "head-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 45,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-three-quarter-right.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "ccecb0409b6f09b7316ff298b32c9974dd68a54ed2faa3f3d1f983a38f64a2ed",
+  "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical RIGHT cheek, near ear on SCREEN LEFT. Nose points halfway to SCREEN RIGHT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. A tiny mole low on the visible right cheek, gold circlet around pale silk. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+  "source": null,
+  "inputs": {
+    "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+    "head-profile-right": "e3ccd83f55344858cbdd13c13d3265879d7da22514a43305262fdfa2f35b6f8f"
+  },
+  "note": "Near temple silver and mole at jaw visible. Clear reading for the cloth edge and bun."
+}

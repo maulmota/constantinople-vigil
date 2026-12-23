@@ -1,0 +1,52 @@
+{
+  "settings": {
+    "source": "Player",
+    "muted": false,
+    "ResX": "1920",
+    "ResY": "1080",
+    "VigilQuality": "high",
+    "VigilState": "gilded",
+    "VigilHero": "",
+    "VigilSeed": "117",
+    "VigilDifficulty": "lamplight",
+    "VigilSeconds": "20"
+  },
+  "receiptMatched": true,
+  "full": {
+    "label": "AllFullV5",
+    "mode": "full",
+    "frames": 1790,
+    "frameMedianMs": 9.27,
+    "frameP95Ms": 11.24,
+    "warmWindows": 10,
+    "actors": 22,
+    "levels": [
+      22,
+      0,
+      0
+    ],
+    "triangles": 993184,
+    "full": 993184,
+    "actorMedianMsAcrossWindows": 0.569,
+    "actorP95MsAcrossWindows": 0.908
+  },
+  "adaptive": {
+    "label": "AllLODV5",
+    "mode": "adaptive",
+    "frames": 1854,
+    "frameMedianMs": 8.94,
+    "frameP95Ms": 10.74,
+    "warmWindows": 11,
+    "actors": 22,
+    "levels": [
+      8.636,
+      7.195,
+      6.169
+    ],
+    "triangles": 859487.273,
+    "full": 993184,
+    "actorMedianMsAcrossWindows": 0.512,
+    "actorP95MsAcrossWindows": 0.746
+  },
+  "estimatedTriangleReductionPct": 13.461
+}

@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "brief": {
+    "name": "Ragna",
+    "description": "Ragna, a powerfully built 40-year-old Scandinavian woman fighting for the Varangian guard in Constantinople in the year 1150. Square jaw, broad nose with a small healed bump high up, unplucked low russet brows, blue-grey eyes, ruddy fair skin scattered with cinnamon freckles and short smile creases. Long thick dark copper hair drawn back into one substantial braid down the back, narrow side braids sweeping back immediately above both ears, flyaway hairs on temples. One small brass ring through the lobe of her left ear. Worn oxblood wool over a dark iron mail shirt, black fur edging the red shoulders, bronze disc brooch, battered leather cuffs. Stout belt, wrapped shins and leather shoes.",
+    "style": {
+      "kind": "ultra-realistic",
+      "direction": "Soft studio portrait photographs in natural colour for sculpt and fabric reference. The menu icon uses the first game's painted finish."
+    },
+    "identity": [
+      "Square chin, bent nose, freckled cheeks and low russet brows",
+      "Blue-grey eyes and copper-red hair, thick braid down the back",
+      "Small brass hoop on her left ear, iron mail under oxblood wool and black fur"
+    ],
+    "generator": "OpenAI built-in image generator",
+    "height_cm": 183,
+    "height_basis": "Design scale selected for the in-game rig. Accessories and hair add height.",
+    "assumptions": [
+      "A fictional fighter in Vigil's interpretation of Constantinople in 1150. The name, personal features, costume details and tools are creative design choices."
+    ],
+    "limitations": [
+      "The neutral body views outline the intended layers. The playable costume has been tailored for the existing combat rig and may differ. The requested camera targets are approximate."
+    ]
+  },
+  "views": [
+    {
+      "shot": {
+        "id": "icon-style",
+        "group": "Source",
+        "guide": "The first browser game's menu portrait supplies the paint technique, background and lighting. Use the new head for identity.",
+        "references": []
+      },
+      "file": "images/icon-style.webp",
+      "format": "webp",
+      "width": 512,
+      "height": 512,
+      "sha256": "0bcb8bac73a730d9c94629f419a5f3c99d4226eb19e75b9d1db3c631eac88d40",
+      "prompt": null,
+      "source": "Original project art, Builds/Threejs/public/ui/portraits/thekla.webp. Used for color, lighting and composition only.",
+      "inputs": {},
+      "note": "Keep the warm rim light and textured dark field of the original menu art. The face belongs to a different character."
+    },
+    {
+      "shot": {
+        "id": "head-front",
+        "group": "Head",
+        "guide": "Front, neutral jaw, level eyes, straight gaze. Read both ears, hairline and chin.",
+        "references": [],
+        "target": {
+          "azimuth_deg": 0,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-front.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+      "prompt": "Generate a single ultra-realistic studio photograph as a sculptor's reference, vertical 3:4, high resolution. Exactly one real-looking original person. Ragna, a powerfully built 40-year-old Scandinavian woman fighting for the Varangian guard in Constantinople in the year 1150. Square jaw, broad nose with a small healed bump high up, unplucked low russet brows, blue-grey eyes, ruddy fair skin scattered with cinnamon freckles and short smile creases. Long thick dark copper hair drawn back into one substantial braid down the back, narrow side braids sweeping back immediately above both ears, flyaway hairs on temples. One small brass ring through the lobe of her left ear. Worn oxblood wool over a dark iron mail shirt, black fur edging the red shoulders, bronze disc brooch, battered leather cuffs. Stout belt, wrapped shins and leather shoes. Tight frontal head portrait, complete crown and chin and top of shoulders within the frame, face large and centered with just a handbreadth of neutral space above and either side. Level eye-height long lens, perfectly straight ahead, the camera square to the face. Level pupils looking directly into camera, mouth at rest closed and no smile, neutral eyebrows and jaw. Show ears, neck, hairline and realistic eye texture, natural blemishes, pores and fine hairs. Use balanced bright diffuse daylight illuminating both cheeks equally as a texture reference, soft neutral mid-grey seamless background. No dramatic rim light or cast shadows, no props, no airbrushing, no beauty makeup, no lettering or watermark.",
+      "source": null,
+      "inputs": {},
+      "note": "Small brass hoop on anatomical left, braid just visible behind the other ear. The slight bump and shallow depression on the nose are useful landmarks."
+    },
+    {
+      "shot": {
+        "id": "body-front",
+        "group": "Body",
+        "guide": "Front, balanced low A stance, relaxed separate fingers, level hips and both soles flat.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": 0,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-front.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+      "prompt": "Use this original portrait as the exact identity, build and wardrobe reference for one new full-length photograph. Ragna, a powerfully built 40-year-old Scandinavian woman fighting for the Varangian guard in Constantinople in the year 1150. Square jaw, broad nose with a small healed bump high up, unplucked low russet brows, blue-grey eyes, ruddy fair skin scattered with cinnamon freckles and short smile creases. Long thick dark copper hair drawn back into one substantial braid down the back, narrow side braids sweeping back immediately above both ears, flyaway hairs on temples. One small brass ring through the lobe of her left ear. Worn oxblood wool over a dark iron mail shirt, black fur edging the red shoulders, bronze disc brooch, battered leather cuffs. Stout belt, wrapped shins and leather shoes. Make a highly realistic full-body wardrobe reference, an evenly lit studio photograph on a warm grey seamless backdrop, showing that exact actor from crown through both boot soles. Standing in a relaxed low A-pose, arms 25 degrees clear of the body, fingers relaxed separated, empty hands, no weapons, feet planted a shoulder width apart on one level grey floor, looking straight ahead, head neutral and jaw relaxed. Camera at waist height centered directly in front, long lens, undistorted proportions, high-resolution tall vertical single photograph, small and equal space above and below. Show each garment's real weight and edge seams, natural historical fibers, realistic hands, dignified working posture. No text, no props in hands, no scene dressing, no illustration.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8"
+      },
+      "note": "The off-centre bronze clasp sits on her left. The long divided cloak gives both elbows room. Use the close portrait for the hoop position."
+    },
+    {
+      "shot": {
+        "id": "head-profile-right",
+        "group": "Head",
+        "guide": "Camera on the character's right. Nose points toward screen right. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": 90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-profile-right.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "a1eac25bdc1173e6d986a8c696496a37c2765cdc4abfa74ca02d3677c7dad54e",
+      "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE RIGHT PROFILE, nose pointing horizontally to the RIGHT edge of the picture. The camera sees the anatomical right ear, the ear shown on our left in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Keep her paired narrow side braids and a much larger, heavy single braid emerging low at back of head and falling down the back. Her only hoop is in the opposite, unseen ear. This visible right earlobe is bare. A single photographic image, no text, no retouching.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8"
+      },
+      "note": "A narrow braid passes above the bare right ear and meets the heavy plait low at the nape. The nostril and lower lip project past the chin."
+    },
+    {
+      "shot": {
+        "id": "head-profile-left",
+        "group": "Head",
+        "guide": "Camera on the character's left. Nose points toward screen left. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+        "references": [
+          "head-front"
+        ],
+        "target": {
+          "azimuth_deg": -90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-profile-left.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "6d109f1df0e3ca4e12b5c5bf9705b05d4e03312565fad1140989fe2b110b65be",
+      "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE LEFT PROFILE, nose pointing horizontally to the LEFT edge of the picture. The camera sees the anatomical left ear, the ear shown on our right in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Keep her paired narrow side braids and a much larger, heavy single braid emerging low at back of head and falling down the back. Keep a single small brass hoop through her visible anatomical left earlobe. A single photographic image, no text, no retouching.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8"
+      },
+      "note": "Only this side has a hoop. One more narrow plait appears here than in the opposite view. Keep the heavier lower side plait as the primary silhouette."
+    },
+    {
+      "shot": {
+        "id": "head-three-quarter-right",
+        "group": "Head",
+        "guide": "Camera on the character's right. Nose points toward screen right. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+        "references": [
+          "head-front",
+          "head-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 45,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-three-quarter-right.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "45f2caa5db49af5c3b43e43f9399c9383938a221f538b15a3f7b139e6ec6594b",
+      "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical RIGHT cheek, near ear on SCREEN LEFT. Nose points halfway to SCREEN RIGHT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. The near visible ear is bare, no hoop. Copper braid behind, russet brows and freckles. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+        "head-profile-right": "a1eac25bdc1173e6d986a8c696496a37c2765cdc4abfa74ca02d3677c7dad54e"
+      },
+      "note": "Near ear bare, right swept braid and brow clear, far cheek silhouette visible."
+    },
+    {
+      "shot": {
+        "id": "head-three-quarter-left",
+        "group": "Head",
+        "guide": "Camera on the character's left. Nose points toward screen left. Halfway between front and profile. Keep both eyes visible. Show cheek projection.",
+        "references": [
+          "head-front",
+          "head-profile-left"
+        ],
+        "target": {
+          "azimuth_deg": -45,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/head-three-quarter-left.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "841cdd5255e530a75e3990722aac5589e9806363c460ec5267097aaa60e9f69e",
+      "prompt": "Make one ultra-real studio photo of the same original actor in the two references for a 3D sculptor. Camera exactly halfway around the head between these two views, at eye level and a forty-five degree azimuth. See the subject’s anatomical LEFT cheek, near ear on SCREEN RIGHT. Nose points halfway to SCREEN LEFT. See BOTH eyes, the distant eye is foreshortened but clearly visible; only one ear is clearly visible. Subject holds the exact same upright head position, eyes looking straight ahead along the nose, no glance towards lens, relaxed closed mouth and still shoulders. Preserve face identity, age, nose, brow, jaw, ears, hair construction, clothing and fine skin detail exactly. One brass hoop on the near visible ear. Copper braid behind, russet brows and freckles. Single high resolution vertical 3:4 photo. Complete head from crown to top of shoulders with a clear border of plain grey behind, bright diffuse light and long portrait lens matching both inputs exactly. No cut off hair, no retouching, no text or other subjects.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+        "head-profile-left": "6d109f1df0e3ca4e12b5c5bf9705b05d4e03312565fad1140989fe2b110b65be"
+      },
+      "note": "Near brass hoop and two narrow side plaits visible, freckles, bent bridge and heavy main braid align."
+    },
+    {
+      "shot": {
+        "id": "body-profile-right",
+        "group": "Body",
+        "guide": "Strict right-side profile. Nose and toes point screen right. Match neutral stance and head level.",
+        "references": [
+          "head-front",
+          "body-front",
+          "head-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 90,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-profile-right.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "dca1836a11e4da4b989ee38b9921a7302f615a9d5da7acc1f21db1c20ad1b825",
+      "prompt": "Make a single new photoreal studio view. Preserve exactly the FIRST input's face and identity, the SECOND's complete body, garments and stance, and the THIRD's profile and hairstyle. Move the camera around the motionless subject to their true anatomical RIGHT profile. The nose, the eyes, the toes and the chest all point horizontally to SCREEN RIGHT, the right ear is visible. The side of the head is exactly as in input 3. No looking at camera, no three-quarter angle. Show single full length figure including whole head, hands, both boots on the same flat floor, hands empty in a relaxed low A-pose. Keep garment lengths, shoulder pieces, silhouette, fabric texture, collar, belt, and the attachment sides of every accessory as in reference 2. High resolution tall vertical photograph, level waist-height long lens, diffuse natural light, plain grey studio floor and background as in image 2. Neutral expression, neutral pose, studio wardrobe fidelity. No weapons, no writing, no multiple images.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+        "body-front": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+        "head-profile-right": "a1eac25bdc1173e6d986a8c696496a37c2765cdc4abfa74ca02d3677c7dad54e"
+      },
+      "note": "The heavy braid rests over the cloak and ends above the belt. Side material layering is legible, although the arm is closer to the body than in the front view."
+    },
+    {
+      "shot": {
+        "id": "body-back",
+        "group": "Body",
+        "guide": "Straight rear, same low A, same heel spacing. Show seams, fasteners and heel shapes.",
+        "references": [
+          "head-front",
+          "body-front",
+          "body-profile-right"
+        ],
+        "target": {
+          "azimuth_deg": 180,
+          "elevation_deg": 0
+        }
+      },
+      "file": "images/body-back.png",
+      "format": "png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "5d910d7bda2fe571a4e40b9db870299889343841d3f9fff4f5b8000b1a654c8a",
+      "prompt": "Generate a single new, highly realistic full-length studio photograph, EXACT 180 DEGREE BACK VIEW of the same person standing still as in image two. The camera is DIRECTLY BEHIND and looking at the BACK of the head and both heels. Neither eye nor nose nor sides of face are visible; both shoulder blades, elbows, backs of knees and two heel counters visible. Keep the first image's identity and age. Keep the full costume and stance exactly as in the second image, arms about twenty degrees out, hands away from clothing. Use the third image to see the nape and garment construction. Same left and right sides, left now appears on viewer left, no extra accessories. One actor head to toe on a level neutral grey studio floor, both boots grounded. Visible space above the full head and below both boots, high resolution tall vertical composition, waist-height long portrait lens, diffuse daylight. No lettering, no poses, no weaponry, no other subjects. One thick copper braid ending just above the belt line at the middle of her back on top of the full uninterrupted red cloak. The heavy red wool mantle with black fur at top covers her back right down to mid-calf. Important asymmetry: single brass hoop in left earlobe (screen left) only. Her right earlobe on the screen RIGHT is completely bare, no earring.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+        "body-front": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+        "body-profile-right": "dca1836a11e4da4b989ee38b9921a7302f615a9d5da7acc1f21db1c20ad1b825"
+      },
+      "note": "The single hoop is on the left and the unpierced right ear remains bare. A woven side braid from each temple joins a single larger central plait tapering over the black fur."
+    },
+    {
+      "shot": {
+        "id": "menu",
+        "group": "Expression",
+        "guide": "A painted character icon for the character selection screen.",
+        "references": [
+          "head-front",
+          "body-front",
+          "icon-style"
+        ]
+      },
+      "file": "images/menu.png",
+      "format": "png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "3079e5051c91e648f013f420cbe12f365d738013778766a1266040f6a419b5fd",
+      "prompt": "Create a new professional RPG painted character portrait icon. FIRST TWO REFERENCES define the subject and clothing, keep the exact individual and age from the first reference. THIRD REFERENCE is a DIFFERENT individual from the same game, supplied solely for its oil paint technique, canvas, palette, light and dramatic tightly framed composition; do not borrow any of that person's anatomy, hair, expression or costume. IMPORTANT: Ragna faces to the LEFT of the image, looking left. See her nose pointing screen LEFT and one small brass hoop on her visible anatomical left ear (viewer’s right). Only ONE earring, the other ear is bare and largely hidden. Chin slightly lowered, the strong jaw, freckles and copper braids catching the light. Watchful, lips pressed together as she spots an approaching enemy. Portrait of one character from the upper shoulders through the crown. Reproduce the third image's rough, brilliantly lit, layered warm oil paint, sculpted brushwork on the face, naturalistically imperfect lived-in skin, a few visible brush streaks and fine stray hairs rimlit by glowing gold lamplight from upper left, strong sculptural shadow. A muted umber near-black background with subtle burnt sienna oil glazes and umber brush marks. Single, very high quality 4:5 portrait, head fills a centered square with face readable in a tiny icon, eyes a little above the middle, a sliver of room above the crown, upper shoulders at bottom. Edge-to-edge art. No text or frame, no UI, no extra characters, no weapons, no typography, no VFX.",
+      "source": null,
+      "inputs": {
+        "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+        "body-front": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+        "icon-style": "0bcb8bac73a730d9c94629f419a5f3c99d4226eb19e75b9d1db3c631eac88d40"
+      },
+      "note": "Her left hoop, side braid, old nose break and fur edging are visible. The brighter cheek marks on this painting are brushwork, not additional scars."
+    }
+  ],
+  "missing": [],
+  "camera_convention": {
+    "basis": "Intended camera directions, not calibrated measurements.",
+    "azimuth": "0 front, +90 character right, -90 character left, 180 back.",
+    "elevation": "0 level, positive above, negative below.",
+    "blender": "Subject faces -Y, +Z up. Right profile camera on -X. Overhead image has forehead at bottom."
+  },
+  "coverage": {
+    "Head": {
+      "camera_frames": [
+        "head-front",
+        "head-three-quarter-right",
+        "head-profile-right",
+        "head-profile-left",
+        "head-three-quarter-left"
+      ],
+      "level_ids": [
+        "head-front",
+        "head-three-quarter-right",
+        "head-profile-right",
+        "head-profile-left",
+        "head-three-quarter-left"
+      ],
+      "missing_45deg": [
+        135,
+        180,
+        -135
+      ],
+      "other_elevations": []
+    },
+    "Body": {
+      "camera_frames": [
+        "body-front",
+        "body-profile-right",
+        "body-back"
+      ],
+      "level_ids": [
+        "body-front",
+        "body-profile-right",
+        "body-back"
+      ],
+      "missing_45deg": [
+        45,
+        135,
+        -135,
+        -90,
+        -45
+      ],
+      "other_elevations": []
+    }
+  }
+}

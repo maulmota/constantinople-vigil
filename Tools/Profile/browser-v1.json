@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "active": 0,
+  "roster": [
+    {
+      "hero": "martim",
+      "name": "Martim Anes",
+      "level": 20,
+      "xp": 0,
+      "bag": [
+        {
+          "id": "weapon0",
+          "uid": 1,
+          "rank": 0
+        },
+        {
+          "id": "body0",
+          "uid": 2,
+          "rank": 0
+        },
+        {
+          "id": "hands0",
+          "rank": 0,
+          "uid": 7
+        },
+        {
+          "id": "bow1",
+          "rank": 0,
+          "uid": 8
+        },
+        {
+          "id": "head0",
+          "rank": 0,
+          "uid": 9
+        },
+        {
+          "uid": 10,
+          "id": "weapon3",
+          "rank": 0
+        },
+        {
+          "uid": 11,
+          "id": "head2",
+          "rank": 0
+        },
+        {
+          "uid": 12,
+          "id": "body1",
+          "rank": 0
+        },
+        {
+          "uid": 13,
+          "id": "hands3",
+          "rank": 0
+        },
+        {
+          "uid": 14,
+          "id": "feet2",
+          "rank": 0
+        },
+        {
+          "uid": 15,
+          "id": "charm3",
+          "rank": 0
+        }
+      ],
+      "equipped": {
+        "weapon": 10,
+        "body": 12,
+        "head": 11,
+        "hands": 13,
+        "feet": 14,
+        "charm": 15
+      },
+      "tiles": [
+        5,
+        5,
+        0
+      ],
+      "look": {
+        "face": "Martim",
+        "build": "Stout",
+        "skin": "Olive",
+        "hair": "Silver braid",
+        "voice": "Gravel",
+        "dye": "Peacock"
+      },
+      "builds": [
+        {
+          "tiles": [
+            5,
+            5,
+            0
+          ],
+          "equipped": {
+            "weapon": 1,
+            "body": 2
+          }
+        },
+        {
+          "tiles": [
+            5,
+            5,
+            0
+          ],
+          "equipped": {
+            "weapon": 10,
+            "body": 12,
+            "head": 11,
+            "hands": 13,
+            "feet": 14,
+            "charm": 15
+          }
+        },
+        {
+          "tiles": [
+            0,
+            0,
+            0
+          ],
+          "equipped": {
+            "weapon": 1,
+            "body": 2,
+            "hands": 3
+          }
+        }
+      ]
+    },
+    {
+      "hero": "toxotes",
+      "name": "Anna",
+      "level": 1,
+      "xp": 0,
+      "bag": [
+        {
+          "id": "bow0",
+          "uid": 5,
+          "rank": 0
+        },
+        {
+          "id": "body0",
+          "uid": 6,
+          "rank": 0
+        }
+      ],
+      "equipped": {
+        "weapon": 5,
+        "body": 6
+      },
+      "tiles": [
+        0,
+        0,
+        0
+      ],
+      "look": {
+        "face": "Eudokia",
+        "build": "Lean",
+        "skin": "Olive",
+        "hair": "Red headcloth",
+        "voice": "Clear",
+        "dye": "Indigo"
+      },
+      "builds": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "hero": "kandelaptes",
+      "name": "Thekla",
+      "level": 1,
+      "xp": 0,
+      "bag": [
+        {
+          "id": "staff0",
+          "uid": 16,
+          "rank": 0
+        },
+        {
+          "id": "body0",
+          "uid": 17,
+          "rank": 0
+        }
+      ],
+      "equipped": {
+        "weapon": 16,
+        "body": 17
+      },
+      "tiles": [
+        0,
+        0,
+        0
+      ],
+      "look": {
+        "face": "Thekla",
+        "build": "Stout",
+        "skin": "Bronze",
+        "hair": "Silver braid",
+        "voice": "Low",
+        "dye": "Ochre"
+      },
+      "builds": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "stash": [
+    {
+      "uid": 4,
+      "id": "hands0",
+      "rank": 0
+    }
+  ],
+  "tesserae": 3372,
+  "nextId": 18,
+  "dyes": [
+    "Madder",
+    "Ochre",
+    "Pine",
+    "Indigo",
+    "Peacock"
+  ],
+  "settings": {
+    "sensitivity": 1,
+    "invert": false,
+    "master": 0.85,
+    "music": 0.65,
+    "effects": 1,
+    "shake": 1,
+    "flash": 1,
+    "freeze": 1,
+    "damageNumbers": true,
+    "enemyBars": true,
+    "uiScale": 1.15,
+    "reducedMotion": true,
+    "motionBlur": 0.17,
+    "colourBlind": true,
+    "quality": "high",
+    "toggleGuard": false,
+    "keys": {
+      "forward": "KeyW",
+      "left": "KeyA",
+      "back": "KeyS",
+      "right": "KeyD",
+      "sprint": "ShiftLeft",
+      "attack": "Mouse0",
+      "guard": "Mouse2",
+      "dodge": "Digit2",
+      "lock": "Tab",
+      "q": "KeyQ",
+      "e": "KeyE",
+      "r": "KeyR",
+      "flask": "KeyF",
+      "interact": "KeyG"
+    }
+  },
+  "receipts": [
+    "one",
+    "two"
+  ],
+  "last": {
+    "id": "two",
+    "outcome": "rang_out",
+    "banked": 5000,
+    "lost": 0,
+    "xp": 2147483647,
+    "watch": 3,
+    "drops": [
+      "bow1",
+      "head0"
+    ]
+  },
+  "revision": 27
+}

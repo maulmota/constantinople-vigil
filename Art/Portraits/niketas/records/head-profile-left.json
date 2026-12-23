@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "head-profile-left",
+    "group": "Head",
+    "guide": "Camera on the character's left. Nose points toward screen left. Strict profile. One eye visible. Read brow, lips, jaw and back of skull. Do not mirror markings.",
+    "references": [
+      "head-front"
+    ],
+    "target": {
+      "azimuth_deg": -90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/head-profile-left.png",
+  "format": "png",
+  "width": 1086,
+  "height": 1448,
+  "sha256": "5c5f481fbc7933ccf53f38987b193b863de730ced9942848e242fee4c3e22d12",
+  "prompt": "Use the supplied original studio front portrait as the sole identity source. A new photographic head reference of this exact same actor in a TRUE 90 DEGREE LEFT PROFILE, nose pointing horizontally to the LEFT edge of the picture. The camera sees the anatomical left ear, the ear shown on our right in the reference. No turn back towards viewer. Only the near eye and eyebrow are visible, no far cheek, no other nostril or eyebrow peeking around the nose. Camera at eye height around the still subject, head upright, relaxed expression and neutral mouth, looking forward toward the side edge. Show the full silhouette of face from tip of nose to back of skull, entire hairline, near ear and nape ending at the top of the shoulders. High resolution vertical 3:4 portrait with clear grey margins. Preserve the forehead slope, nasal structure, cheek, lips, jaw, exact age, skin tone, fine features and clothing, same soft evenly lit natural photographic texture and mid-grey plain background as the input. Short, thick, unruly curls, one stray lock over the brow, heavy eyebrows and very faint stubble on a long clean-shaven chin. A single photographic image, no text, no retouching.",
+  "source": null,
+  "inputs": {
+    "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a"
+  },
+  "note": "The cheek mole is lower than on the other side. His hair clears the ear before curling back to the nape."
+}

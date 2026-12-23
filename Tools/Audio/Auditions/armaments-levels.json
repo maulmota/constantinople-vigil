@@ -1,0 +1,26 @@
+{
+  "WarMattock": {
+    "seconds": 9.4,
+    "LUFS": -23.15,
+    "dBFS": -4.4,
+    "estimated_dBTP_4x": -4.4
+  },
+  "Windlass": {
+    "seconds": 9.25,
+    "LUFS": -23.26,
+    "dBFS": -7.32,
+    "estimated_dBTP_4x": -7.27
+  },
+  "IlluminatedPage": {
+    "seconds": 8.5,
+    "LUFS": -22.8,
+    "dBFS": -6.86,
+    "estimated_dBTP_4x": -6.86
+  },
+  "InTheMirror": {
+    "seconds": 8.7,
+    "LUFS": -22.17,
+    "dBFS": -5.44,
+    "estimated_dBTP_4x": -5.43
+  }
+}

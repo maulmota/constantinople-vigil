@@ -1,0 +1,169 @@
+{
+  "model": "model.glb",
+  "height": 1.82,
+  "clips": {
+    "idle": {
+      "duration": 4.45,
+      "loop": true
+    },
+    "hit_light_f": {
+      "duration": 0.183333,
+      "loop": false
+    },
+    "hit_light_b": {
+      "duration": 0.183333,
+      "loop": false
+    },
+    "hit_light_r": {
+      "duration": 0.183333,
+      "loop": false
+    },
+    "hit_light_l": {
+      "duration": 0.183333,
+      "loop": false
+    },
+    "hit_heavy_f": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "hit_heavy_b": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "hit_heavy_r": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "hit_heavy_l": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "staggered_f": {
+      "duration": 3.2,
+      "loop": false
+    },
+    "staggered_b": {
+      "duration": 3.2,
+      "loop": false
+    },
+    "staggered_r": {
+      "duration": 3.2,
+      "loop": false
+    },
+    "staggered_l": {
+      "duration": 3.2,
+      "loop": false
+    },
+    "executed_f": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "executed_b": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "executed_r": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "executed_l": {
+      "duration": 0.333333,
+      "loop": false
+    },
+    "pin": {
+      "duration": 0.133333,
+      "loop": false
+    },
+    "post_ready": {
+      "duration": 4.45,
+      "loop": true
+    },
+    "post_sweep": {
+      "duration": 2.75,
+      "loop": false,
+      "contact": 1.2,
+      "activeEnd": 1.35
+    },
+    "post_overhead": {
+      "duration": 3.016667,
+      "loop": false,
+      "contact": 1.4,
+      "activeEnd": 1.416667
+    }
+  },
+  "sockets": {
+    "head": {
+      "bone": "hood",
+      "offset": [
+        0,
+        0.169,
+        0.073
+      ]
+    },
+    "chest": {
+      "bone": "board",
+      "offset": [
+        0,
+        0,
+        0.052
+      ]
+    },
+    "strike": {
+      "bone": "board",
+      "offset": [
+        0,
+        0,
+        0.137
+      ]
+    },
+    "footR": {
+      "bone": "root",
+      "offset": [
+        -0.19,
+        0,
+        0
+      ]
+    },
+    "footL": {
+      "bone": "root",
+      "offset": [
+        0.19,
+        0,
+        0
+      ]
+    },
+    "handR": {
+      "bone": "armR",
+      "offset": [
+        -0.067,
+        -0.344,
+        0.084
+      ]
+    },
+    "handL": {
+      "bone": "armL",
+      "offset": [
+        0.067,
+        -0.344,
+        0.084
+      ]
+    },
+    "drillAxle": {
+      "bone": "drill_pitch",
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "drillTip": {
+      "bone": "drill_pad",
+      "offset": [
+        0,
+        0,
+        1.0499999999999998
+      ]
+    }
+  },
+  "triangles": 81692
+}

@@ -1,0 +1,34 @@
+float sceneTime = NvDawn<0 ? NvTime : min(3.5,NvDawn);
+// Pull the quads along the crosswind on the GPU. All offsets are centimetres.
+float3 delta = 0;
+float3 toEye = NvCamera-NvWorld;
+if (NvKind.x < .5) {
+    float seed = NvPair.y;
+    float phase = frac(NvPair.x-sceneTime*(.39+seed)*(.003+.103*NvFire));
+    float buoy = NvMoon*(1-step(.007,seed));
+    float target = lerp(phase*(12+16*NvFire),NvLevel+.092,buoy);
+    delta = float3(cos(sceneTime*.42+14*NvPair.x),-.47*sin(sceneTime*.7+.01*NvWorld.x),target)*100;
+    delta.z -= NvWorld.z;
+    float size = 1.65+1.9*seed+2.8*NvFire+14*buoy;
+    size *= lerp(.36,1,smoothstep(98,420,length(toEye+float3(0,0,-delta.z))));
+    float2 right = normalize(float2(-toEye.y,toEye.x)+float2(.0001,0));
+    delta.xy += right * (NvUv.x-.5)*size;
+    delta.z += (NvUv.y-.5)*size*(1+3*NvFire+buoy);
+} else if (NvKind.x < 1.5) {
+    // Rays run along the key light, through the actual high gallery slits.
+    float3 axis = float3(.425,1,-.75);
+    float3 side = normalize(cross(toEye,axis)+float3(.0001,0,0));
+    delta = 3400*NvUv.y*axis + 100*side*NvPair.x*(2*NvUv.x-1)*(1+NvUv.y);
+} else if (NvKind.x > 5.5) {
+    // EastLight authored the final posture. Change only the vertical
+    // slope along the measured distance from this window, in metres.
+    delta.z = 100*NvPair.y*(.1945-NvSunSlope);
+} else if (NvKind.x > 3.5) {
+    float3 eye = normalize(toEye+float3(.001,0,0));
+    float3 right = normalize(float3(-eye.y,eye.x,0)+float3(.0001,0,0));
+    float3 up = normalize(cross(eye,right));
+    float width = NvKind.x > 4.5 ? 368 : (NvPair.x > 11.5 ? 56 : 87);
+    float height = NvKind.x > 4.5 ? 153 : width;
+    delta = eye*7.2 + right*((NvUv.x-.5)*width) + up*((NvUv.y-.5)*height);
+}
+return delta;

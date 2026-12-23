@@ -1,0 +1,26 @@
+{
+  "LostName": {
+    "seconds": 11.067,
+    "LUFS": -23.0,
+    "dBFS": -8.44,
+    "estimated_dBTP_4x": -8.44
+  },
+  "LampBearing": {
+    "seconds": 11.1,
+    "LUFS": -27.13,
+    "dBFS": -7.91,
+    "estimated_dBTP_4x": -7.91
+  },
+  "UnderTheHood": {
+    "seconds": 16.05,
+    "LUFS": -23.9,
+    "dBFS": -6.82,
+    "estimated_dBTP_4x": -6.82
+  },
+  "NamesAtDawn": {
+    "seconds": 22.667,
+    "LUFS": -21.3,
+    "dBFS": -4.72,
+    "estimated_dBTP_4x": -4.71
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "shot": {
+    "id": "menu",
+    "group": "Expression",
+    "guide": "A painted character icon for the character selection screen.",
+    "references": [
+      "head-front",
+      "body-front",
+      "icon-style"
+    ]
+  },
+  "file": "images/menu.png",
+  "format": "png",
+  "width": 1122,
+  "height": 1402,
+  "sha256": "3079e5051c91e648f013f420cbe12f365d738013778766a1266040f6a419b5fd",
+  "prompt": "Create a new professional RPG painted character portrait icon. FIRST TWO REFERENCES define the subject and clothing, keep the exact individual and age from the first reference. THIRD REFERENCE is a DIFFERENT individual from the same game, supplied solely for its oil paint technique, canvas, palette, light and dramatic tightly framed composition; do not borrow any of that person's anatomy, hair, expression or costume. IMPORTANT: Ragna faces to the LEFT of the image, looking left. See her nose pointing screen LEFT and one small brass hoop on her visible anatomical left ear (viewer’s right). Only ONE earring, the other ear is bare and largely hidden. Chin slightly lowered, the strong jaw, freckles and copper braids catching the light. Watchful, lips pressed together as she spots an approaching enemy. Portrait of one character from the upper shoulders through the crown. Reproduce the third image's rough, brilliantly lit, layered warm oil paint, sculpted brushwork on the face, naturalistically imperfect lived-in skin, a few visible brush streaks and fine stray hairs rimlit by glowing gold lamplight from upper left, strong sculptural shadow. A muted umber near-black background with subtle burnt sienna oil glazes and umber brush marks. Single, very high quality 4:5 portrait, head fills a centered square with face readable in a tiny icon, eyes a little above the middle, a sliver of room above the crown, upper shoulders at bottom. Edge-to-edge art. No text or frame, no UI, no extra characters, no weapons, no typography, no VFX.",
+  "source": null,
+  "inputs": {
+    "head-front": "43505969ec549b995543dc0ca68b64f4ce50902e753366797cef7983c36d9ab8",
+    "body-front": "832b8bbf4c757f4f60c13003e53b907daecc8f1de855a90dd944056179be1d0c",
+    "icon-style": "0bcb8bac73a730d9c94629f419a5f3c99d4226eb19e75b9d1db3c631eac88d40"
+  },
+  "note": "Her left hoop, side braid, old nose break and fur edging are visible. The brighter cheek marks on this painting are brushwork, not additional scars."
+}

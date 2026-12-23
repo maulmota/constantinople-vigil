@@ -1,0 +1,88 @@
+{
+  "model": "model.glb",
+  "height": 2.25,
+  "clips": {
+    "idle": {
+      "duration": 3.68,
+      "loop": true
+    },
+    "walk": {
+      "duration": 2.48,
+      "loop": true,
+      "speed": 3.1,
+      "travel": [
+        0,
+        7.688
+      ]
+    },
+    "spawn": {
+      "duration": 1.5,
+      "loop": false
+    },
+    "hit_light": {
+      "duration": 0.28,
+      "loop": false
+    },
+    "hit_heavy": {
+      "duration": 0.56,
+      "loop": false
+    },
+    "staggered": {
+      "duration": 2.7,
+      "loop": true
+    },
+    "death": {
+      "duration": 1.38,
+      "loop": false
+    },
+    "executed": {
+      "duration": 1.25,
+      "loop": false
+    },
+    "petrified": {
+      "duration": 3.0,
+      "loop": true
+    },
+    "lament": {
+      "duration": 2.2,
+      "loop": false,
+      "contact": 1.05,
+      "activeEnd": 1.24
+    }
+  },
+  "sockets": {
+    "handR": {
+      "bone": "handR",
+      "offset": [
+        0.0,
+        -0.06,
+        0.013499999999999998
+      ]
+    },
+    "handL": {
+      "bone": "handL",
+      "offset": [
+        0.0,
+        -0.06,
+        0.013499999999999998
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "offset": [
+        0.0,
+        0.16125,
+        0.063
+      ]
+    },
+    "chest": {
+      "bone": "chest",
+      "offset": [
+        0.0,
+        0.17250000000000001,
+        0.11549999999999999
+      ]
+    }
+  },
+  "triangles": 53627
+}

@@ -1,0 +1,23 @@
+{
+  "shot": {
+    "id": "menu-current",
+    "group": "Expression",
+    "guide": "Menu portrait in the final costume. The earlier head and body studies establish the facial features.",
+    "references": [
+      "menu",
+      "ivory-robe"
+    ]
+  },
+  "file": "images/menu-current.png",
+  "format": "png",
+  "width": 1122,
+  "height": 1402,
+  "sha256": "04492154f8a4285bc8bba118c44f899f18bf74d5965f783756a45cd25af3c4a0",
+  "prompt": "Repaint ONLY the clothing BELOW THE NECK in the FIRST reference, Irene's original fictional painted game portrait. All the face, the exact expression and gaze up and left, the dark mole on her right lower cheek, the hair, the ivory headcloth and its gold band and purple gem, the camera angle, background, framing and golden lamplight must be unchanged. Keep that first reference's exact textured oil painting style, realistic face with warm edges of light, dark textured umber ground and tight close portrait composition. Replace the high plum collar and dark purple robe across her upper chest and shoulders with the costume in the SECOND reference. The second reference is ONLY for the costume below her neck, never for style or facial anatomy. New clothes are a warm ivory woven robe with an unbroken narrow flat woven gold trim around a simple round neckline, a pair of wine-red vertical bands outlined narrowly with gold, one on each side of the chest running off the bottom of the frame, and one shorter wine-red tab exactly in the centre with a single tiny bronze bell sewn on. Her shoulders are now ivory, not purple. Show only what fits naturally in the first image framing. No weapons, no hands, no text, no frame, no logos. Single painted head and upper shoulders against the same dark background, vertical 4:5 crop identical to the first image.",
+  "source": null,
+  "inputs": {
+    "menu": "ffa1e113a51ed700567e29f7f30921ebd4c6e2260866a900c7792e58c2f0ea02",
+    "ivory-robe": "0d4a910cb0d979e08e57bee6d4ab62395f8a24d026afde8d16fb2145c0ac5630"
+  },
+  "note": "The two long wine-red bands frame a shorter bell tab. The ivory shoulder and gold collar match the robe. The facial mark and circlet remain in place."
+}

@@ -1,0 +1,14 @@
+{
+  "clips": {
+    "idle": {
+      "duration": 4.3,
+      "loop": true
+    },
+    "flask": {
+      "duration": 1.1,
+      "loop": false
+    }
+  },
+  "fps": 60,
+  "source": "Vigil Armoury"
+}

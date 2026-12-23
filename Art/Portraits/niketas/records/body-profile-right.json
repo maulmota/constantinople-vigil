@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-profile-right",
+    "group": "Body",
+    "guide": "Strict right-side profile. Nose and toes point screen right. Match neutral stance and head level.",
+    "references": [
+      "head-front",
+      "body-front",
+      "head-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-profile-right.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "1fc4009e44367f3d9cad8d57cb86ede2d6d16d97319f8ded804444caf365e4f0",
+  "prompt": "Make a single new photoreal studio view. Preserve exactly the FIRST input's face and identity, the SECOND's complete body, garments and stance, and the THIRD's profile and hairstyle. Move the camera around the motionless subject to their true anatomical RIGHT profile. The nose, the eyes, the toes and the chest all point horizontally to SCREEN RIGHT, the right ear is visible. The side of the head is exactly as in input 3. No looking at camera, no three-quarter angle. Show single full length figure including whole head, hands, both boots on the same flat floor, hands empty in a relaxed low A-pose. Keep garment lengths, shoulder pieces, silhouette, fabric texture, collar, belt, and the attachment sides of every accessory as in reference 2. High resolution tall vertical photograph, level waist-height long lens, diffuse natural light, plain grey studio floor and background as in image 2. Neutral expression, neutral pose, studio wardrobe fidelity. No weapons, no writing, no multiple images.",
+  "source": null,
+  "inputs": {
+    "head-front": "6389f9fcdd98cb51d66b51d2db6736fd12b21bff49f86253fa4636d8ec43c06a",
+    "body-front": "faa4608e246c515d3c34ea4c08171bc61e28affc7cc6258a039506002b66a2e6",
+    "head-profile-right": "38e3844068e512d04fefebb117e2a6fa1384ede1681b92ed8819ba97ae272481"
+  },
+  "note": "The lamellar shoulder flare covers the upper arm to mid-bicep. Use front for stance as the arms have relaxed."
+}

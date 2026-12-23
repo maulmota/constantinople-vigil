@@ -1,0 +1,92 @@
+{
+  "model": "model.glb",
+  "height": 4.8,
+  "clips": {
+    "idle": {
+      "duration": 3.84,
+      "loop": true
+    },
+    "walk": {
+      "duration": 2.550355,
+      "loop": true,
+      "speed": 3.05,
+      "travel": [
+        0,
+        7.778583
+      ]
+    },
+    "spawn": {
+      "duration": 1.68,
+      "loop": false
+    },
+    "staggered": {
+      "duration": 2.41,
+      "loop": true
+    },
+    "death": {
+      "duration": 1.56,
+      "loop": false
+    },
+    "executed": {
+      "duration": 1.24,
+      "loop": false
+    },
+    "hit_light": {
+      "duration": 0.31,
+      "loop": false
+    },
+    "hit_heavy": {
+      "duration": 0.53,
+      "loop": false
+    },
+    "chariot_charge": {
+      "duration": 3.6,
+      "loop": false,
+      "contact": 1.36,
+      "activeEnd": 2.34
+    },
+    "bite": {
+      "duration": 1.66,
+      "loop": false,
+      "contact": 0.72,
+      "activeEnd": 0.9
+    },
+    "furnace": {
+      "duration": 2.66,
+      "loop": false,
+      "contact": 1.18,
+      "activeEnd": 1.8
+    },
+    "scream": {
+      "duration": 2.02,
+      "loop": false,
+      "contact": 0.97,
+      "activeEnd": 1.22
+    },
+    "kick": {
+      "duration": 1.85,
+      "loop": false,
+      "contact": 0.8,
+      "activeEnd": 1.0
+    }
+  },
+  "sockets": {
+    "chest": {
+      "bone": "chest",
+      "offset": [
+        0,
+        0.08,
+        0.514
+      ]
+    },
+    "head": {
+      "bone": "chest",
+      "offset": [
+        0,
+        1.69,
+        1.184
+      ]
+    }
+  },
+  "triangles": 101888
+}

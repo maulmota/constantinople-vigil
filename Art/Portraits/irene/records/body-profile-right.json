@@ -1,0 +1,29 @@
+{
+  "shot": {
+    "id": "body-profile-right",
+    "group": "Body",
+    "guide": "Strict right-side profile. Nose and toes point screen right. Match neutral stance and head level.",
+    "references": [
+      "head-front",
+      "body-front",
+      "head-profile-right"
+    ],
+    "target": {
+      "azimuth_deg": 90,
+      "elevation_deg": 0
+    }
+  },
+  "file": "images/body-profile-right.png",
+  "format": "png",
+  "width": 887,
+  "height": 1774,
+  "sha256": "013bda40b38608c618e156d48a55e634452c05eb09df126cde39df9bb4b28f0d",
+  "prompt": "Make a single new photoreal studio view. Preserve exactly the FIRST input's face and identity, the SECOND's complete body, garments and stance, and the THIRD's profile and hairstyle. Move the camera around the motionless subject to their true anatomical RIGHT profile. The nose, the eyes, the toes and the chest all point horizontally to SCREEN RIGHT, the right ear is visible. The side of the head is exactly as in input 3. No looking at camera, no three-quarter angle. Show single full length figure including whole head, hands, both boots on the same flat floor, hands empty in a relaxed low A-pose. Keep garment lengths, shoulder pieces, silhouette, fabric texture, collar, belt, and the attachment sides of every accessory as in reference 2. High resolution tall vertical photograph, level waist-height long lens, diffuse natural light, plain grey studio floor and background as in image 2. Neutral expression, neutral pose, studio wardrobe fidelity. No weapons, no writing, no multiple images.",
+  "source": null,
+  "inputs": {
+    "head-front": "879451df0787343004fdba47379a5161b62e2378dca21742846eac02adf49e08",
+    "body-front": "c2976424dc0ee2047f464ad964715396a1a9b7f17aefaf06243007d268ffb807",
+    "head-profile-right": "e3ccd83f55344858cbdd13c13d3265879d7da22514a43305262fdfa2f35b6f8f"
+  },
+  "note": "View confirms the low bun and right cheek mark. Her purse is on the far side of the body. The near wrist is closer to the hip than in the front view."
+}

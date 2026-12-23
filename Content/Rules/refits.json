@@ -1,0 +1,14 @@
+[
+  {"id":"mattock0","name":"Miner’s Mattock","slot":"weapon","grade":"Plain","price":24,"stats":{"might":2},"hero":"martim","weaponSet":"mattock"},
+  {"id":"mattock1","name":"Quarry Pick","slot":"weapon","grade":"Worked","price":65,"stats":{"might":3,"fervour":2},"hero":"martim","weaponSet":"mattock"},
+  {"id":"mattock2","name":"Breaker of Walls","slot":"weapon","grade":"Gilded","price":160,"stats":{"might":5,"fervour":3},"trait":"stagger","hero":"martim","weaponSet":"mattock"},
+  {"id":"mattock3","name":"The Earthshaker","slot":"weapon","grade":"Imperial","price":400,"stats":{"might":7,"fervour":4},"trait":"execution","hero":"martim","weaponSet":"mattock"},
+  {"id":"crossbow0","name":"Horn Crossbow","slot":"weapon","grade":"Plain","price":24,"stats":{"might":2},"hero":"toxotes","weaponSet":"crossbow"},
+  {"id":"crossbow1","name":"Galata Arbalest","slot":"weapon","grade":"Worked","price":65,"stats":{"might":3,"grace":2},"hero":"toxotes","weaponSet":"crossbow"},
+  {"id":"crossbow2","name":"Bolt of the Straits","slot":"weapon","grade":"Gilded","price":160,"stats":{"might":5,"grace":3},"trait":"stagger","hero":"toxotes","weaponSet":"crossbow"},
+  {"id":"crossbow3","name":"The Silent Hunt","slot":"weapon","grade":"Imperial","price":400,"stats":{"might":7,"grace":4},"trait":"execution","hero":"toxotes","weaponSet":"crossbow"},
+  {"id":"codex0","name":"Waxed Codex","slot":"weapon","grade":"Plain","price":24,"stats":{"fervour":2},"hero":"kandelaptes","weaponSet":"codex"},
+  {"id":"codex1","name":"Book of Lamps","slot":"weapon","grade":"Worked","price":65,"stats":{"fervour":3,"might":2},"hero":"kandelaptes","weaponSet":"codex"},
+  {"id":"codex2","name":"Glass Psalter","slot":"weapon","grade":"Gilded","price":160,"stats":{"fervour":5,"might":3},"trait":"stagger","hero":"kandelaptes","weaponSet":"codex"},
+  {"id":"codex3","name":"The Unburnt Word","slot":"weapon","grade":"Imperial","price":400,"stats":{"fervour":7,"might":4},"trait":"execution","hero":"kandelaptes","weaponSet":"codex"}
+]

@@ -1,0 +1,4620 @@
+{
+  "summary": {
+    "actors": 24,
+    "triangles": 2356342,
+    "motions": 1215,
+    "poses": 17724,
+    "markers": 209,
+    "props": 320,
+    "loadouts": 40960,
+    "lodViews": 480,
+    "maxSilhouetteErrorPct": 2.27,
+    "distantTriangles": 775109,
+    "blinkViews": 60,
+    "maps": 220,
+    "pupilRays": 29760,
+    "obstructed": 0,
+    "nativePoses": 52969,
+    "supportSamples": 4799,
+    "materialSlots": 341,
+    "textureAssets": 223
+  },
+  "records": [
+    {
+      "id": "alchemist",
+      "base": "martim",
+      "bones": 101,
+      "vertices": 117650,
+      "triangles": 158439,
+      "materials": 25,
+      "props": 33,
+      "maps": 25,
+      "clips": 93,
+      "contacts": 22,
+      "keys": 228944,
+      "samples": 3229,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 159.14,
+      "head": 147.3,
+      "chest": 117.52,
+      "span": 149.7,
+      "grip": {
+        "primaryErrorMm": 0,
+        "tanks": {
+          "samples": 3120,
+          "minPalmCm": 24.59,
+          "minFaceCm": 30.28,
+          "peakSpanErrorMm": 0
+        },
+        "supportSamples": 3120,
+        "worstDriftClip": "hit_light",
+        "supportErrorMaxMm": 4.16,
+        "supportErrorP95Mm": 0.25
+      },
+      "blink": {
+        "weighted": 1571,
+        "views": 6,
+        "maxExposurePct": 0.11
+      },
+      "lods": [
+        {
+          "vertices": 61569,
+          "triangles": 73207,
+          "props": 33,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.339,
+          "peakSilhouetteErrorPct": 0.415
+        },
+        {
+          "vertices": 36332,
+          "triangles": 37779,
+          "props": 33,
+          "views": 6,
+          "meanSilhouetteErrorPct": 1.262,
+          "peakSilhouetteErrorPct": 1.687
+        }
+      ],
+      "framing": {
+        "yaw": -0.33,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 76
+      },
+      "degenerates": 0,
+      "reverseNormals": 471,
+      "native": {
+        "poses": 2456,
+        "contacts": 22,
+        "triangles": [
+          158439,
+          73207,
+          37779
+        ],
+        "skeletonSha256": "d593bf5b97306edc133e46a676a0868b6e112ac2557de738e3e86ce53082d2b5",
+        "skeletalMeshSha256": "d74ef64d47bd5637a07ac73e776b8e7369428b486a17c632fc04c56bd932972d",
+        "motionSha256": "1537b3e474f93911beb3b950f300cb3429c308cd0a69ea6e91eca4aa5203e68d",
+        "impact": {
+          "samples": 1372,
+          "contacts": 22,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "tanks": {
+          "cases": 96
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 367,
+          "rawMm": 0.397,
+          "correctedMm": 0.01
+        }
+      }
+    },
+    {
+      "id": "bellfounder",
+      "base": "bellfounder",
+      "bones": 30,
+      "vertices": 62626,
+      "triangles": 88544,
+      "materials": 10,
+      "props": 0,
+      "maps": 6,
+      "clips": 12,
+      "contacts": 4,
+      "keys": 35499,
+      "samples": 40,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 413.64,
+      "head": 334.98,
+      "chest": 225.6,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 52482,
+          "triangles": 71925,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.05,
+          "peakSilhouetteErrorPct": 0.096
+        },
+        {
+          "vertices": 38209,
+          "triangles": 47326,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.347,
+          "peakSilhouetteErrorPct": 0.432
+        }
+      ],
+      "foundry": {
+        "probes": 2520,
+        "gripErrorMm": 0,
+        "bulbErrorMm": 0,
+        "lipErrorMm": 0,
+        "crushErrorMm": 0,
+        "sweepReachErrorMm": 0,
+        "sweepYawErrorDeg": 0,
+        "pairSeamMm": 0
+      },
+      "degenerates": 0,
+      "reverseNormals": 14,
+      "native": {
+        "poses": 640,
+        "contacts": 4,
+        "triangles": [
+          88544,
+          71925,
+          47326
+        ],
+        "skeletonSha256": "498b13fac3301fcf01559df3dec93f1600e6b640372ea30d9357acda435615e2",
+        "skeletalMeshSha256": "1b80ad1e853590a2835f07235bc0a2cacd5a89ba47c8703184d1ee971a8b603c",
+        "motionSha256": "72dc6343b4a98cb62d6f7ae82d73a0f249b220b2d68014280a56140e57c5f465"
+      }
+    },
+    {
+      "id": "bronze_sentinel",
+      "base": "bronze_sentinel",
+      "bones": 16,
+      "vertices": 15757,
+      "triangles": 24920,
+      "materials": 1,
+      "props": 0,
+      "maps": 3,
+      "clips": 57,
+      "contacts": 4,
+      "keys": 93117,
+      "samples": 175,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 248.3,
+      "head": 233.81,
+      "chest": 188,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 10918,
+          "triangles": 17728,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.034,
+          "peakSilhouetteErrorPct": 0.096
+        },
+        {
+          "vertices": 6840,
+          "triangles": 10726,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.304,
+          "peakSilhouetteErrorPct": 0.362
+        }
+      ],
+      "degenerates": 0,
+      "reverseNormals": 0,
+      "native": {
+        "poses": 1972,
+        "contacts": 4,
+        "triangles": [
+          24920,
+          17728,
+          10726
+        ],
+        "skeletonSha256": "df1c83f607f8464a8a878c67e49b74e0fe5f84e7c6576cee4af804ec41caad72",
+        "skeletalMeshSha256": "62136771b9f599d13494022185b7d0b618423d971e2edb5442e78407681bb72d",
+        "motionSha256": "8608cf924ad99620496e860eabb4edf1b1e91171a905bc5835d0c10d797758ee",
+        "impact": {
+          "samples": 270,
+          "contacts": 4,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        }
+      }
+    },
+    {
+      "id": "chain_warden",
+      "base": "chain_warden",
+      "bones": 60,
+      "vertices": 61064,
+      "triangles": 103128,
+      "materials": 2,
+      "props": 0,
+      "maps": 3,
+      "clips": 61,
+      "contacts": 6,
+      "keys": 52683,
+      "samples": 189,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 391.89,
+      "head": 300.9,
+      "chest": 253.38,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 46158,
+          "triangles": 78621,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.022,
+          "peakSilhouetteErrorPct": 0.042
+        },
+        {
+          "vertices": 28402,
+          "triangles": 46598,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.237,
+          "peakSilhouetteErrorPct": 0.354
+        }
+      ],
+      "degenerates": 96,
+      "reverseNormals": 14,
+      "native": {
+        "poses": 2583,
+        "contacts": 6,
+        "triangles": [
+          103128,
+          78621,
+          46598
+        ],
+        "skeletonSha256": "20f4dc4e9f4fe8e2811caa4335dea88982115b082be6b43b7dd62ca8615162a5",
+        "skeletalMeshSha256": "23b28b833d96c23e38f187a13ded5bcd3dee68771cbc09222facafded84dee1f",
+        "motionSha256": "82739501e267a45b17df6344893062e2cbed176f5937dc913deb345336d9ab8a"
+      }
+    },
+    {
+      "id": "cinder_archer",
+      "base": "cinder_archer",
+      "bones": 139,
+      "vertices": 19053,
+      "triangles": 22498,
+      "materials": 1,
+      "props": 0,
+      "maps": 3,
+      "clips": 62,
+      "contacts": 1,
+      "keys": 220800,
+      "samples": 187,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 175.56,
+      "head": 152.7,
+      "chest": 124.56,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 13478,
+          "triangles": 16191,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.388,
+          "peakSilhouetteErrorPct": 0.756
+        },
+        {
+          "vertices": 11453,
+          "triangles": 13584,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.807,
+          "peakSilhouetteErrorPct": 1.437
+        }
+      ],
+      "degenerates": 0,
+      "reverseNormals": 74,
+      "native": {
+        "poses": 2023,
+        "contacts": 1,
+        "triangles": [
+          22498,
+          16191,
+          13584
+        ],
+        "skeletonSha256": "40061b16e1b03761138d15e930bd29fac7193720e40e1147c3fd0c3b1a926c57",
+        "skeletalMeshSha256": "6c398f9903805726634940ec9308a1b582cc3d1e262af0b68e63d3e6e8599243",
+        "motionSha256": "5b3f997b678992c7c383b2d0ec4d77e4191af4cb7c016ed820f32ffe793fc5e6",
+        "impact": {
+          "samples": 66,
+          "contacts": 1,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        }
+      }
+    },
+    {
+      "id": "drowned_oarsman",
+      "base": "drowned_oarsman",
+      "bones": 112,
+      "vertices": 18233,
+      "triangles": 24904,
+      "materials": 1,
+      "props": 0,
+      "maps": 3,
+      "clips": 62,
+      "contacts": 2,
+      "keys": 178821,
+      "samples": 188,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 175.32,
+      "head": 148,
+      "chest": 119.61,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 13452,
+          "triangles": 18567,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.218,
+          "peakSilhouetteErrorPct": 0.315
+        },
+        {
+          "vertices": 8960,
+          "triangles": 11665,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.949,
+          "peakSilhouetteErrorPct": 1.206
+        }
+      ],
+      "degenerates": 0,
+      "reverseNormals": 10,
+      "native": {
+        "poses": 2098,
+        "contacts": 2,
+        "triangles": [
+          24904,
+          18567,
+          11665
+        ],
+        "skeletonSha256": "bb06ddc81f32cce0b3dd500e3497d8809884f2bd4761b8677277c16f2b15e8d2",
+        "skeletalMeshSha256": "f044adfb34d981e98de8b2857a28d222abca962ec943f21232f332b6acee7e8b",
+        "motionSha256": "d0b16195196e62b0a0b195adcde251c2b29ea0602834f13f525d743206ca06fe",
+        "reaction": {
+          "ticks": 12,
+          "light": 23.709,
+          "heavy": 50.382,
+          "guarded": 4.434,
+          "perfect": 6.046,
+          "spine": 17.865
+        },
+        "formation": {
+          "walkers": 6,
+          "minStride": 0.0902,
+          "contactTick": 45
+        },
+        "impact": {
+          "samples": 144,
+          "contacts": 2,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0.3379
+        }
+      }
+    },
+    {
+      "id": "gilt_hound",
+      "base": "gilt_hound",
+      "bones": 29,
+      "vertices": 20103,
+      "triangles": 25206,
+      "materials": 1,
+      "props": 0,
+      "maps": 3,
+      "clips": 57,
+      "contacts": 1,
+      "keys": 141288,
+      "samples": 172,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 93.61,
+      "head": 77.01,
+      "chest": 53.83,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [],
+      "degenerates": 0,
+      "reverseNormals": 0,
+      "native": {
+        "poses": 1472,
+        "contacts": 1,
+        "triangles": [
+          25206
+        ],
+        "skeletonSha256": "1dbff61043681764abcd03d70eca84e4562f8f0f1507d16fa7818344a32e9b4f",
+        "skeletalMeshSha256": "f72ba9d734d911d3adef651af4558001781be15c72200e93879662284152aa6f",
+        "motionSha256": "5b370162ed19542896efe861998ccb32d13a8492796b543783df6239795073fe",
+        "impact": {
+          "samples": 96,
+          "contacts": 1,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        }
+      }
+    },
+    {
+      "id": "horologist",
+      "base": "horologist",
+      "bones": 56,
+      "vertices": 84373,
+      "triangles": 118990,
+      "materials": 13,
+      "props": 0,
+      "maps": 21,
+      "clips": 17,
+      "contacts": 7,
+      "keys": 100150,
+      "samples": 57,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 442,
+      "head": 256,
+      "chest": 181,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 63802,
+          "triangles": 85689,
+          "props": 0,
+          "views": 27,
+          "meanSilhouetteErrorPct": 0.046,
+          "peakSilhouetteErrorPct": 0.108
+        },
+        {
+          "vertices": 45632,
+          "triangles": 57564,
+          "props": 0,
+          "views": 27,
+          "meanSilhouetteErrorPct": 0.804,
+          "peakSilhouetteErrorPct": 1.088
+        }
+      ],
+      "hour": {
+        "samples": 6039,
+        "checks": 310,
+        "palmMm": 0,
+        "wristMm": 2.062,
+        "needleMm": 0.001,
+        "stopMm": 0,
+        "stowedCm": 100,
+        "jamHeightCm": 120.194,
+        "indexErrorDegrees": 0
+      },
+      "degenerates": 0,
+      "reverseNormals": 0,
+      "native": {
+        "poses": 6039,
+        "contacts": 7,
+        "triangles": [
+          118990,
+          85689,
+          57564
+        ],
+        "skeletonSha256": "4c14fe03e700e119e974fc9c0589758ecfb82003e4ac637c6c59b05b36f33ebf",
+        "skeletalMeshSha256": "7a81bcbe8904239ae4f6837673345cf3ce19be7c29469393afd4cecdcaa8f111",
+        "motionSha256": "6e8b4780cf2163d83ea19e85fa9d21608095ba629ac9d066e54a64665571e656",
+        "hour": {
+          "samples": 6039,
+          "needleMm": 0.008,
+          "crankMm": 0
+        }
+      }
+    },
+    {
+      "id": "kandelaptes",
+      "base": "kandelaptes",
+      "bones": 119,
+      "vertices": 82684,
+      "triangles": 123212,
+      "materials": 27,
+      "props": 30,
+      "maps": 21,
+      "clips": 68,
+      "contacts": 10,
+      "keys": 165377,
+      "samples": 214,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 181.68,
+      "head": 146.61,
+      "chest": 117.89,
+      "span": 175,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "blink": {
+        "weighted": 1436,
+        "views": 6,
+        "maxExposurePct": 0.11
+      },
+      "lods": [
+        {
+          "vertices": 42460,
+          "triangles": 58637,
+          "props": 30,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.248,
+          "peakSilhouetteErrorPct": 0.467
+        },
+        {
+          "vertices": 23775,
+          "triangles": 29981,
+          "props": 30,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.768,
+          "peakSilhouetteErrorPct": 1.145
+        }
+      ],
+      "framing": {
+        "yaw": 0.15,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 107,
+        "greeting": {
+          "rays": 648,
+          "obstructed": 0
+        }
+      },
+      "degenerates": 0,
+      "reverseNormals": 137,
+      "native": {
+        "poses": 1957,
+        "contacts": 10,
+        "triangles": [
+          123212,
+          58637,
+          29981
+        ],
+        "skeletonSha256": "21c6c2da4f41163b1ddca179f9c86e3d0b7a776a27b250e891b13e3c1fcc9b9f",
+        "skeletalMeshSha256": "a9aaa773602c7d13cd0ef4f59b028fd5bce7ccb5d5d7df96d69a769adca831fb",
+        "motionSha256": "7aea9e41e96c0bda57455c3b07e023dd3a23bdb0b98b17bc406aaddb536ea96b",
+        "impact": {
+          "samples": 512,
+          "contacts": 10,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 0,
+          "rawMm": 0,
+          "correctedMm": 0
+        }
+      }
+    },
+    {
+      "id": "kandelaptes_codex",
+      "base": "kandelaptes",
+      "bones": 125,
+      "vertices": 87877,
+      "triangles": 129788,
+      "materials": 27,
+      "props": 36,
+      "maps": 31,
+      "clips": 68,
+      "contacts": 10,
+      "keys": 307718,
+      "samples": 214,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 160.35,
+      "head": 146.61,
+      "chest": 117.89,
+      "span": 24.36,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "blink": {
+        "weighted": 1436,
+        "views": 6,
+        "maxExposurePct": 0.11
+      },
+      "lods": [
+        {
+          "vertices": 46316,
+          "triangles": 62495,
+          "props": 36,
+          "views": 15,
+          "meanSilhouetteErrorPct": 0.161,
+          "peakSilhouetteErrorPct": 0.274
+        },
+        {
+          "vertices": 27793,
+          "triangles": 34317,
+          "props": 36,
+          "views": 15,
+          "meanSilhouetteErrorPct": 0.552,
+          "peakSilhouetteErrorPct": 0.892
+        }
+      ],
+      "framing": {
+        "yaw": 0.15,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 107
+      },
+      "armament": {
+        "set": "codex",
+        "contacts": {
+          "glyph_1": [
+            62,
+            8.5,
+            130
+          ],
+          "glyph_2": [
+            62,
+            8.5,
+            130
+          ],
+          "glyph_3": [
+            62,
+            8.5,
+            130
+          ],
+          "palimpsest": [
+            62,
+            8.5,
+            130
+          ],
+          "folio_check": [
+            50.13,
+            -5.251,
+            122.805
+          ],
+          "illuminate": [
+            68,
+            11.2,
+            122
+          ]
+        },
+        "samples": 484,
+        "pageWidthCm": 41.569,
+        "active": {
+          "glyph_1": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 41.29,
+                "back": 7.089,
+                "left": -77.734,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.462,
+                "reach": 84.613
+              },
+              {
+                "front": 41.29,
+                "back": 7.089,
+                "left": -77.734,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.462,
+                "reach": 84.613
+              },
+              {
+                "front": 41.29,
+                "back": 7.089,
+                "left": -77.734,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.462,
+                "reach": 84.613
+              },
+              {
+                "front": 41.972,
+                "back": 7.089,
+                "left": -77.734,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.462,
+                "reach": 84.613
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  62,
+                  8.5,
+                  130
+                ],
+                "left": [
+                  32.2,
+                  -50.1,
+                  126.3
+                ],
+                "right": [
+                  55.645,
+                  12.889,
+                  126.156
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  63.963,
+                  9.406,
+                  130.596
+                ],
+                "left": [
+                  31.995,
+                  -51.665,
+                  127.503
+                ],
+                "right": [
+                  57.608,
+                  13.796,
+                  126.752
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  65.609,
+                  11.291,
+                  131.704
+                ],
+                "left": [
+                  31.853,
+                  -52.96,
+                  128.429
+                ],
+                "right": [
+                  59.254,
+                  15.68,
+                  127.86
+                ]
+              }
+            ]
+          },
+          "glyph_2": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 41.29,
+                "back": 6.589,
+                "left": -77.743,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.994,
+                "reach": 84.62
+              },
+              {
+                "front": 41.29,
+                "back": 6.589,
+                "left": -77.743,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.994,
+                "reach": 84.62
+              },
+              {
+                "front": 41.29,
+                "back": 6.589,
+                "left": -77.743,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.994,
+                "reach": 84.62
+              },
+              {
+                "front": 41.972,
+                "back": 6.589,
+                "left": -77.743,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.994,
+                "reach": 84.62
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  62,
+                  8.5,
+                  130
+                ],
+                "left": [
+                  32.2,
+                  -50.1,
+                  126.3
+                ],
+                "right": [
+                  55.645,
+                  12.889,
+                  126.156
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  63.99,
+                  10.381,
+                  130.596
+                ],
+                "left": [
+                  31.993,
+                  -51.682,
+                  127.515
+                ],
+                "right": [
+                  57.635,
+                  14.77,
+                  126.752
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  65.623,
+                  11.778,
+                  131.704
+                ],
+                "left": [
+                  31.852,
+                  -52.969,
+                  128.435
+                ],
+                "right": [
+                  59.268,
+                  16.167,
+                  127.86
+                ]
+              }
+            ]
+          },
+          "glyph_3": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 41.29,
+                "back": 6.119,
+                "left": -77.702,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 151.473,
+                "reach": 84.584
+              },
+              {
+                "front": 41.29,
+                "back": 6.119,
+                "left": -77.702,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 151.473,
+                "reach": 84.584
+              },
+              {
+                "front": 41.29,
+                "back": 6.119,
+                "left": -77.702,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 151.473,
+                "reach": 84.584
+              },
+              {
+                "front": 41.972,
+                "back": 6.119,
+                "left": -77.702,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 151.473,
+                "reach": 84.584
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  62,
+                  8.5,
+                  130
+                ],
+                "left": [
+                  32.2,
+                  -50.1,
+                  126.3
+                ],
+                "right": [
+                  55.645,
+                  12.889,
+                  126.156
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  63.858,
+                  9.434,
+                  130.596
+                ],
+                "left": [
+                  32.001,
+                  -51.594,
+                  127.455
+                ],
+                "right": [
+                  57.503,
+                  13.823,
+                  126.752
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  65.557,
+                  11.346,
+                  131.704
+                ],
+                "left": [
+                  31.856,
+                  -52.925,
+                  128.405
+                ],
+                "right": [
+                  59.202,
+                  15.735,
+                  127.86
+                ]
+              }
+            ]
+          },
+          "palimpsest": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 41.29,
+                "back": 5.183,
+                "left": -77.947,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 152.474,
+                "reach": 84.714
+              },
+              {
+                "front": 41.29,
+                "back": 5.183,
+                "left": -77.947,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 152.474,
+                "reach": 84.714
+              },
+              {
+                "front": 41.29,
+                "back": 5.183,
+                "left": -77.947,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 152.474,
+                "reach": 84.714
+              },
+              {
+                "front": 41.972,
+                "back": 5.183,
+                "left": -77.947,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 152.474,
+                "reach": 84.714
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  62,
+                  8.5,
+                  130
+                ],
+                "left": [
+                  32.2,
+                  -50.1,
+                  126.3
+                ],
+                "right": [
+                  55.645,
+                  12.889,
+                  126.156
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  63.343,
+                  9.065,
+                  130.359
+                ],
+                "left": [
+                  32.049,
+                  -51.189,
+                  127.156
+                ],
+                "right": [
+                  56.988,
+                  13.455,
+                  126.515
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  64.747,
+                  10.374,
+                  131.15
+                ],
+                "left": [
+                  31.921,
+                  -52.296,
+                  127.964
+                ],
+                "right": [
+                  58.391,
+                  14.764,
+                  127.306
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  65.852,
+                  11.846,
+                  131.941
+                ],
+                "left": [
+                  31.833,
+                  -53.155,
+                  128.565
+                ],
+                "right": [
+                  59.497,
+                  16.235,
+                  128.096
+                ]
+              }
+            ],
+            "early": 7
+          },
+          "folio_check": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 71.462,
+                "back": 30.005,
+                "left": -36.491,
+                "right": 6.173,
+                "low": 93.919,
+                "high": 137.492,
+                "reach": 72.652
+              },
+              {
+                "front": 71.462,
+                "back": 30.005,
+                "left": -36.491,
+                "right": 6.173,
+                "low": 93.919,
+                "high": 137.492,
+                "reach": 72.652
+              },
+              {
+                "front": 71.462,
+                "back": 30.005,
+                "left": -36.491,
+                "right": 6.173,
+                "low": 93.919,
+                "high": 137.492,
+                "reach": 72.652
+              },
+              {
+                "front": 71.462,
+                "back": 30.005,
+                "left": -36.491,
+                "right": 6.173,
+                "low": 93.919,
+                "high": 137.492,
+                "reach": 72.652
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  50.13,
+                  -5.251,
+                  122.805
+                ],
+                "left": [
+                  68.2,
+                  -6.6,
+                  111.9
+                ],
+                "right": [
+                  58.594,
+                  9.531,
+                  115.528
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  49.672,
+                  -5.151,
+                  123.595
+                ],
+                "left": [
+                  67.598,
+                  -6.845,
+                  112.461
+                ],
+                "right": [
+                  58.489,
+                  10.451,
+                  115.817
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  48.556,
+                  -4.939,
+                  124.658
+                ],
+                "left": [
+                  66.041,
+                  -7.501,
+                  113.009
+                ],
+                "right": [
+                  58.194,
+                  12.733,
+                  116.544
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  47.171,
+                  -4.752,
+                  125.733
+                ],
+                "left": [
+                  63.9,
+                  -8.451,
+                  113.556
+                ],
+                "right": [
+                  57.74,
+                  15.663,
+                  117.513
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  45.784,
+                  -4.734,
+                  126.616
+                ],
+                "left": [
+                  61.548,
+                  -9.579,
+                  114.112
+                ],
+                "right": [
+                  57.174,
+                  18.562,
+                  118.509
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  44.513,
+                  -4.995,
+                  127.257
+                ],
+                "left": [
+                  59.358,
+                  -10.768,
+                  114.69
+                ],
+                "right": [
+                  56.568,
+                  20.765,
+                  119.279
+                ]
+              }
+            ]
+          },
+          "illuminate": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 41.29,
+                "back": 5.889,
+                "left": -74.801,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.713,
+                "reach": 82.711
+              },
+              {
+                "front": 41.29,
+                "back": 5.889,
+                "left": -74.801,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.713,
+                "reach": 82.711
+              },
+              {
+                "front": 41.29,
+                "back": 5.889,
+                "left": -74.801,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.713,
+                "reach": 82.711
+              },
+              {
+                "front": 41.972,
+                "back": 5.889,
+                "left": -74.801,
+                "right": -28.572,
+                "low": 112.746,
+                "high": 150.713,
+                "reach": 82.711
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  68,
+                  11.2,
+                  122
+                ],
+                "left": [
+                  32.2,
+                  -50.1,
+                  126.3
+                ],
+                "right": [
+                  60.426,
+                  14.716,
+                  119.831
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "degenerates": 0,
+      "reverseNormals": 137,
+      "native": {
+        "poses": 1950,
+        "contacts": 10,
+        "triangles": [
+          129788,
+          62495,
+          34317
+        ],
+        "skeletonSha256": "ec4da28bc2003713c42d3ac065ebd5785c22e091fd67c1b20a4b51261ec6c532",
+        "skeletalMeshSha256": "8dc88f6a69bafd4d26130f0dda4f4c4d41ed4af960b981dc86164b94c6bf4199",
+        "motionSha256": "e265735323097d8ec466c72cffc3ed226115fb14a6fcc3a5259051722e1524e2",
+        "impact": {
+          "samples": 514,
+          "contacts": 10,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 0,
+          "rawMm": 0,
+          "correctedMm": 0
+        }
+      }
+    },
+    {
+      "id": "keeper",
+      "base": "keeper",
+      "bones": 48,
+      "vertices": 74700,
+      "triangles": 120332,
+      "materials": 14,
+      "props": 0,
+      "maps": 15,
+      "clips": 17,
+      "contacts": 6,
+      "keys": 95994,
+      "samples": 57,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 377.76,
+      "head": 299.79,
+      "chest": 235.62,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 48726,
+          "triangles": 75408,
+          "props": 0,
+          "views": 36,
+          "meanSilhouetteErrorPct": 0.16,
+          "peakSilhouetteErrorPct": 0.285
+        },
+        {
+          "vertices": 27601,
+          "triangles": 38749,
+          "props": 0,
+          "views": 36,
+          "meanSilhouetteErrorPct": 0.623,
+          "peakSilhouetteErrorPct": 1.003
+        }
+      ],
+      "keeper": {
+        "samples": 4609,
+        "marks": 76,
+        "steps": 196,
+        "gripMm": 0,
+        "braceMm": 0,
+        "cuffMm": 2.38,
+        "lengthErrorMm": 0,
+        "contactMm": 0.001,
+        "retreatSlideMm": 0.481,
+        "groundErrorMm": 0.476,
+        "joinMm": 0
+      },
+      "degenerates": 2,
+      "reverseNormals": 0,
+      "native": {
+        "poses": 4609,
+        "contacts": 6,
+        "triangles": [
+          120332,
+          75408,
+          38749
+        ],
+        "skeletonSha256": "da0aaa427a96b6e91cc9fc7277c8c3f7e0e306735872e56d170410927a2d5cdf",
+        "skeletalMeshSha256": "92d2dcefa704c81bd7fb822ea1d5dd61f26e69eff98f99bc063644da0346ba4d",
+        "motionSha256": "75579972758d43830aebd8f67cd36aa3cab91a1ed738aa3fa350eca8189613fe",
+        "keeper": {
+          "samples": 4609,
+          "contactMm": 0.008,
+          "gripMm": 0
+        }
+      }
+    },
+    {
+      "id": "lamp_moth",
+      "base": "lamp_moth",
+      "bones": 19,
+      "vertices": 23240,
+      "triangles": 33130,
+      "materials": 9,
+      "props": 0,
+      "maps": 6,
+      "clips": 11,
+      "contacts": 2,
+      "keys": 8190,
+      "samples": 35,
+      "loadouts": 0,
+      "floor": 20.11,
+      "top": 197.65,
+      "head": 154.89,
+      "chest": 133.59,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 17340,
+          "triangles": 23206,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.502,
+          "peakSilhouetteErrorPct": 0.644
+        },
+        {
+          "vertices": 14527,
+          "triangles": 18384,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 1.034,
+          "peakSilhouetteErrorPct": 1.274
+        }
+      ],
+      "degenerates": 0,
+      "reverseNormals": 6,
+      "native": {
+        "poses": 459,
+        "contacts": 2,
+        "triangles": [
+          33130,
+          23206,
+          18384
+        ],
+        "skeletonSha256": "edea52dda074ea3d98e51f209057dba04f01f64e183cde93cfa6a06fe696e0e9",
+        "skeletalMeshSha256": "7232b7bb93f99f2164fda0a92bdaa20f3f48b8eda4ec6f7f0b17ad51aeb76559",
+        "motionSha256": "acb520705ee6c1a2cbe83e75d8ef391ac98e7b18a30db839b3e16314a6853da1",
+        "impact": {
+          "samples": 148,
+          "contacts": 2,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        }
+      }
+    },
+    {
+      "id": "marble_mourner",
+      "base": "marble_mourner",
+      "bones": 14,
+      "vertices": 30765,
+      "triangles": 53627,
+      "materials": 5,
+      "props": 0,
+      "maps": 3,
+      "clips": 10,
+      "contacts": 1,
+      "keys": 8201,
+      "samples": 31,
+      "loadouts": 0,
+      "floor": 10.05,
+      "top": 217.18,
+      "head": 195,
+      "chest": 150,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 14485,
+          "triangles": 24116,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.085,
+          "peakSilhouetteErrorPct": 0.204
+        },
+        {
+          "vertices": 7423,
+          "triangles": 11729,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.582,
+          "peakSilhouetteErrorPct": 0.755
+        }
+      ],
+      "degenerates": 0,
+      "reverseNormals": 57,
+      "native": {
+        "poses": 584,
+        "contacts": 1,
+        "triangles": [
+          53627,
+          24116,
+          11729
+        ],
+        "skeletonSha256": "a3b371f92b008050dfc08c1287516cb4a94c2bab01a82e22a2d82c314f097db5",
+        "skeletalMeshSha256": "7c913ff10ff7620081e554d74115e1e95fee243b999c6ddc15178c8e16535d70",
+        "motionSha256": "096e51b10d8a0b2ae238073534bf76766811435100a4b2dbb4975fe57c893173",
+        "impact": {
+          "samples": 80,
+          "contacts": 1,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        }
+      }
+    },
+    {
+      "id": "martim",
+      "base": "martim",
+      "bones": 99,
+      "vertices": 98411,
+      "triangles": 123929,
+      "materials": 36,
+      "props": 31,
+      "maps": 32,
+      "clips": 87,
+      "contacts": 14,
+      "keys": 177018,
+      "samples": 275,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 169.2,
+      "head": 157.6,
+      "chest": 126.89,
+      "span": 260,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "blink": {
+        "weighted": 667,
+        "views": 6,
+        "maxExposurePct": 0.2
+      },
+      "lods": [
+        {
+          "vertices": 51606,
+          "triangles": 58228,
+          "props": 31,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.241,
+          "peakSilhouetteErrorPct": 0.364
+        },
+        {
+          "vertices": 29315,
+          "triangles": 29941,
+          "props": 31,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.626,
+          "peakSilhouetteErrorPct": 0.776
+        }
+      ],
+      "framing": {
+        "yaw": 0.35,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 76,
+        "silhouette": {
+          "poses": 48,
+          "aspects": 3,
+          "builds": 3,
+          "bounds": {
+            "fighters": {
+              "iron": [
+                569,
+                994,
+                251,
+                567
+              ],
+              "weapon": [
+                569,
+                994,
+                251,
+                643
+              ],
+              "inside": true
+            },
+            "customise": {
+              "iron": [
+                736,
+                1158,
+                251,
+                567
+              ],
+              "weapon": [
+                706,
+                1158,
+                251,
+                643
+              ],
+              "inside": true
+            },
+            "mirror": {
+              "iron": [
+                736,
+                1158,
+                251,
+                567
+              ],
+              "weapon": [
+                706,
+                1158,
+                251,
+                643
+              ],
+              "inside": true
+            },
+            "refit": {
+              "iron": [
+                278,
+                540,
+                144,
+                397
+              ],
+              "weapon": [
+                278,
+                540,
+                144,
+                542
+              ],
+              "inside": true
+            },
+            "practice": {
+              "iron": [
+                278,
+                540,
+                144,
+                397
+              ],
+              "weapon": [
+                278,
+                540,
+                144,
+                542
+              ],
+              "inside": true
+            }
+          }
+        },
+        "dawn": {
+          "duo": {
+            "nextFaceCm": 344,
+            "floorCm": 85,
+            "bounds": [
+              372,
+              897,
+              723,
+              838
+            ]
+          },
+          "party": {
+            "nextFaceCm": 156,
+            "floorCm": 85,
+            "bounds": [
+              281,
+              787,
+              723,
+              826
+            ]
+          }
+        }
+      },
+      "degenerates": 0,
+      "reverseNormals": 1092,
+      "native": {
+        "poses": 2264,
+        "contacts": 14,
+        "triangles": [
+          123929,
+          58228,
+          29941
+        ],
+        "skeletonSha256": "e6333a7b8c3ef9252b4b2875ec7e9bc7b3d8df6228a76fa12ad5644bf2984fd0",
+        "skeletalMeshSha256": "3a7c5ae8a940da2275d0bdf96a6b4d4542291725015104ef0e098c43f0e05848",
+        "motionSha256": "413e138813f4e7ec5e65789837e21ad39645dd074a1a7d36cb70a85392885434",
+        "impact": {
+          "samples": 730,
+          "contacts": 14,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "spear": {
+          "samples": 100,
+          "pointMm": 0.0008,
+          "radialMm": 0,
+          "tierMm": 0,
+          "closeMm": 12.87
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 0,
+          "rawMm": 0,
+          "correctedMm": 0
+        }
+      }
+    },
+    {
+      "id": "martim_mattock",
+      "base": "martim",
+      "bones": 98,
+      "vertices": 99838,
+      "triangles": 130210,
+      "materials": 24,
+      "props": 30,
+      "maps": 33,
+      "clips": 84,
+      "contacts": 12,
+      "keys": 217819,
+      "samples": 4443,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 163.16,
+      "head": 151.2,
+      "chest": 121.11,
+      "span": 137.26,
+      "grip": {
+        "primaryErrorMm": 0,
+        "supportSamples": 4440,
+        "worstDriftClip": "guard_raise",
+        "supportErrorMaxMm": 0.47,
+        "supportErrorP95Mm": 0.02
+      },
+      "blink": {
+        "weighted": 667,
+        "views": 6,
+        "maxExposurePct": 0.2
+      },
+      "lods": [
+        {
+          "vertices": 51619,
+          "triangles": 60128,
+          "props": 30,
+          "views": 15,
+          "meanSilhouetteErrorPct": 0.324,
+          "peakSilhouetteErrorPct": 0.41
+        },
+        {
+          "vertices": 28917,
+          "triangles": 30675,
+          "props": 30,
+          "views": 15,
+          "meanSilhouetteErrorPct": 0.913,
+          "peakSilhouetteErrorPct": 1.182
+        }
+      ],
+      "framing": {
+        "yaw": -0.1,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 3840,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 76,
+        "silhouette": {
+          "poses": 48,
+          "aspects": 3,
+          "builds": 3,
+          "bounds": {
+            "fighters": {
+              "iron": [
+                860,
+                1146,
+                153,
+                454
+              ],
+              "weapon": [
+                611,
+                1146,
+                153,
+                597
+              ],
+              "inside": true
+            },
+            "customise": {
+              "iron": [
+                1184,
+                1462,
+                153,
+                454
+              ],
+              "weapon": [
+                850,
+                1462,
+                153,
+                597
+              ],
+              "inside": true
+            },
+            "mirror": {
+              "iron": [
+                1184,
+                1462,
+                153,
+                454
+              ],
+              "weapon": [
+                850,
+                1462,
+                153,
+                597
+              ],
+              "inside": true
+            },
+            "refit": {
+              "iron": [
+                465,
+                697,
+                131,
+                374
+              ],
+              "weapon": [
+                243,
+                697,
+                131,
+                517
+              ],
+              "inside": true
+            },
+            "practice": {
+              "iron": [
+                465,
+                697,
+                131,
+                374
+              ],
+              "weapon": [
+                243,
+                697,
+                131,
+                517
+              ],
+              "inside": true
+            }
+          }
+        }
+      },
+      "armament": {
+        "set": "mattock",
+        "contacts": {
+          "execute": [
+            158.664,
+            3.231,
+            23.538
+          ],
+          "execute_close": [
+            131.114,
+            1.256,
+            15.158
+          ],
+          "mattock_1": [
+            79.591,
+            155.921,
+            111.255
+          ],
+          "mattock_2": [
+            53.491,
+            -169.197,
+            115.197
+          ],
+          "mattock_3": [
+            38.07,
+            179.754,
+            65.72
+          ],
+          "mattock_heavy": [
+            165,
+            0.002,
+            0.195
+          ],
+          "mattock_check": [
+            129.601,
+            -81.734,
+            107.743
+          ],
+          "shoulder_break": [
+            100.842,
+            -59.998,
+            146.835
+          ]
+        },
+        "samples": 598,
+        "keyErrorMm": 0,
+        "midpointErrorMm": 0,
+        "spanCm": [
+          30.7,
+          49.8
+        ],
+        "active": {
+          "mattock_1": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 184.19,
+                "back": 5.479,
+                "left": -158.117,
+                "right": 175.411,
+                "low": 77.384,
+                "high": 129.312,
+                "reach": 185.756
+              },
+              {
+                "front": 184.19,
+                "back": 5.479,
+                "left": -158.117,
+                "right": 175.411,
+                "low": 77.384,
+                "high": 129.312,
+                "reach": 185.756
+              },
+              {
+                "front": 184.19,
+                "back": 5.479,
+                "left": -158.117,
+                "right": 175.411,
+                "low": 77.384,
+                "high": 129.312,
+                "reach": 185.756
+              },
+              {
+                "front": 184.19,
+                "back": 5.479,
+                "left": -158.117,
+                "right": 175.411,
+                "low": 77.384,
+                "high": 129.312,
+                "reach": 185.756
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  79.591,
+                  155.921,
+                  111.255
+                ],
+                "left": [
+                  26.114,
+                  87.582,
+                  116.99
+                ],
+                "right": [
+                  13.504,
+                  55.306,
+                  115.174
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  119.123,
+                  129.046,
+                  108.397
+                ],
+                "left": [
+                  49.066,
+                  77.737,
+                  115.033
+                ],
+                "right": [
+                  28.236,
+                  50.185,
+                  113.6
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  149.635,
+                  91.797,
+                  105.613
+                ],
+                "left": [
+                  68.267,
+                  61.421,
+                  113.153
+                ],
+                "right": [
+                  40.805,
+                  40.607,
+                  112.1
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  168.889,
+                  47.691,
+                  102.83
+                ],
+                "left": [
+                  82.36,
+                  40.553,
+                  111.276
+                ],
+                "right": [
+                  50.323,
+                  27.991,
+                  110.6
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  175.371,
+                  0.067,
+                  100.048
+                ],
+                "left": [
+                  90.231,
+                  16.693,
+                  109.4
+                ],
+                "right": [
+                  56,
+                  13.3,
+                  109.1
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  168.642,
+                  -47.51,
+                  97.267
+                ],
+                "left": [
+                  91.335,
+                  -8.421,
+                  107.525
+                ],
+                "right": [
+                  57.449,
+                  -2.391,
+                  107.6
+                ]
+              },
+              {
+                "tick": 6,
+                "point": [
+                  149.408,
+                  -91.477,
+                  94.487
+                ],
+                "left": [
+                  85.77,
+                  -32.947,
+                  105.649
+                ],
+                "right": [
+                  54.745,
+                  -17.922,
+                  106.1
+                ]
+              },
+              {
+                "tick": 7,
+                "point": [
+                  118.807,
+                  -128.51,
+                  91.709
+                ],
+                "left": [
+                  73.611,
+                  -55.049,
+                  103.77
+                ],
+                "right": [
+                  47.764,
+                  -32.109,
+                  104.6
+                ]
+              },
+              {
+                "tick": 8,
+                "point": [
+                  79.403,
+                  -155.799,
+                  88.932
+                ],
+                "left": [
+                  55.988,
+                  -73.054,
+                  101.889
+                ],
+                "right": [
+                  37.274,
+                  -43.858,
+                  103.1
+                ]
+              }
+            ]
+          },
+          "mattock_2": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 181.28,
+                "back": -6.713,
+                "left": -178.579,
+                "right": 170.389,
+                "low": 99.898,
+                "high": 129.603,
+                "reach": 182.092
+              },
+              {
+                "front": 181.28,
+                "back": -6.713,
+                "left": -178.579,
+                "right": 170.389,
+                "low": 99.898,
+                "high": 129.603,
+                "reach": 182.092
+              },
+              {
+                "front": 181.28,
+                "back": -6.713,
+                "left": -178.579,
+                "right": 170.389,
+                "low": 99.898,
+                "high": 129.603,
+                "reach": 182.092
+              },
+              {
+                "front": 181.28,
+                "back": -6.713,
+                "left": -178.579,
+                "right": 170.389,
+                "low": 99.898,
+                "high": 130.823,
+                "reach": 182.092
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  53.491,
+                  -169.197,
+                  115.197
+                ],
+                "left": [
+                  29.48,
+                  -85.772,
+                  110.028
+                ],
+                "right": [
+                  30.186,
+                  -51.507,
+                  104.6
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  103.485,
+                  -144.294,
+                  115.131
+                ],
+                "left": [
+                  54.659,
+                  -72.306,
+                  110.848
+                ],
+                "right": [
+                  44.691,
+                  -39.591,
+                  105.812
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  143.354,
+                  -104.989,
+                  115.064
+                ],
+                "left": [
+                  74.478,
+                  -51.651,
+                  111.674
+                ],
+                "right": [
+                  54.851,
+                  -23.693,
+                  107.025
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  168.936,
+                  -55.229,
+                  114.995
+                ],
+                "left": [
+                  86.815,
+                  -25.911,
+                  112.507
+                ],
+                "right": [
+                  59.47,
+                  -5.451,
+                  108.237
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  177.783,
+                  0.025,
+                  114.926
+                ],
+                "left": [
+                  90.578,
+                  2.353,
+                  113.344
+                ],
+                "right": [
+                  58.2,
+                  13.3,
+                  109.45
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  169.061,
+                  55.314,
+                  114.856
+                ],
+                "left": [
+                  85.464,
+                  30.398,
+                  114.185
+                ],
+                "right": [
+                  51.229,
+                  30.73,
+                  110.662
+                ]
+              },
+              {
+                "tick": 6,
+                "point": [
+                  143.455,
+                  105.188,
+                  114.785
+                ],
+                "left": [
+                  71.81,
+                  55.519,
+                  115.03
+                ],
+                "right": [
+                  39.081,
+                  45.155,
+                  111.875
+                ]
+              },
+              {
+                "tick": 7,
+                "point": [
+                  103.614,
+                  144.674,
+                  114.715
+                ],
+                "left": [
+                  51.058,
+                  75.24,
+                  115.875
+                ],
+                "right": [
+                  23.074,
+                  55.136,
+                  113.087
+                ]
+              },
+              {
+                "tick": 8,
+                "point": [
+                  53.512,
+                  169.665,
+                  114.644
+                ],
+                "left": [
+                  25.251,
+                  87.446,
+                  116.721
+                ],
+                "right": [
+                  4.817,
+                  59.506,
+                  114.3
+                ]
+              }
+            ]
+          },
+          "mattock_3": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 194.166,
+                "back": -3.607,
+                "left": -185.644,
+                "right": 194.51,
+                "low": 40.327,
+                "high": 90.946,
+                "reach": 195.844
+              },
+              {
+                "front": 194.166,
+                "back": -3.607,
+                "left": -185.644,
+                "right": 194.51,
+                "low": 40.327,
+                "high": 90.946,
+                "reach": 195.844
+              },
+              {
+                "front": 194.166,
+                "back": -3.607,
+                "left": -185.644,
+                "right": 194.51,
+                "low": 40.327,
+                "high": 90.946,
+                "reach": 195.844
+              },
+              {
+                "front": 194.166,
+                "back": -3.607,
+                "left": -185.644,
+                "right": 194.51,
+                "low": 40.327,
+                "high": 90.946,
+                "reach": 195.844
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  38.07,
+                  179.754,
+                  65.72
+                ],
+                "left": [
+                  4.514,
+                  97.745,
+                  84.078
+                ],
+                "right": [
+                  0.65,
+                  67.03,
+                  85.7
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  85.022,
+                  162.89,
+                  64.184
+                ],
+                "left": [
+                  30.669,
+                  92.976,
+                  83.294
+                ],
+                "right": [
+                  18.735,
+                  64.545,
+                  85.18
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  125.701,
+                  134.009,
+                  62.65
+                ],
+                "left": [
+                  54.603,
+                  81.355,
+                  82.511
+                ],
+                "right": [
+                  35.526,
+                  57.26,
+                  84.66
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  157.103,
+                  95.247,
+                  61.117
+                ],
+                "left": [
+                  74.559,
+                  63.721,
+                  81.728
+                ],
+                "right": [
+                  49.77,
+                  45.69,
+                  84.14
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  176.911,
+                  49.467,
+                  59.586
+                ],
+                "left": [
+                  89.067,
+                  41.351,
+                  80.943
+                ],
+                "right": [
+                  60.397,
+                  30.672,
+                  83.62
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  183.663,
+                  0.052,
+                  58.057
+                ],
+                "left": [
+                  97.05,
+                  15.873,
+                  80.158
+                ],
+                "right": [
+                  66.6,
+                  13.3,
+                  83.1
+                ]
+              },
+              {
+                "tick": 6,
+                "point": [
+                  176.865,
+                  -49.347,
+                  56.53
+                ],
+                "left": [
+                  97.902,
+                  -10.856,
+                  79.37
+                ],
+                "right": [
+                  67.897,
+                  -5.148,
+                  82.58
+                ]
+              },
+              {
+                "tick": 7,
+                "point": [
+                  157.026,
+                  -95.083,
+                  55.004
+                ],
+                "left": [
+                  91.536,
+                  -36.88,
+                  78.579
+                ],
+                "right": [
+                  64.165,
+                  -23.311,
+                  82.06
+                ]
+              },
+              {
+                "tick": 8,
+                "point": [
+                  125.616,
+                  -133.778,
+                  53.481
+                ],
+                "left": [
+                  78.391,
+                  -60.287,
+                  77.785
+                ],
+                "right": [
+                  55.656,
+                  -39.838,
+                  81.54
+                ]
+              },
+              {
+                "tick": 9,
+                "point": [
+                  84.963,
+                  -162.58,
+                  51.96
+                ],
+                "left": [
+                  59.4,
+                  -79.349,
+                  76.988
+                ],
+                "right": [
+                  42.976,
+                  -53.497,
+                  81.02
+                ]
+              },
+              {
+                "tick": 10,
+                "point": [
+                  38.075,
+                  -179.368,
+                  50.441
+                ],
+                "left": [
+                  35.932,
+                  -92.643,
+                  76.186
+                ],
+                "right": [
+                  27.043,
+                  -63.26,
+                  80.5
+                ]
+              }
+            ]
+          },
+          "mattock_heavy": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 184.754,
+                "back": 37.185,
+                "left": -13.89,
+                "right": 36.434,
+                "low": 0.171,
+                "high": 82.978,
+                "reach": 184.791
+              },
+              {
+                "front": 184.754,
+                "back": 37.185,
+                "left": -13.89,
+                "right": 36.434,
+                "low": 0.171,
+                "high": 82.978,
+                "reach": 184.791
+              },
+              {
+                "front": 184.754,
+                "back": 37.185,
+                "left": -13.89,
+                "right": 36.434,
+                "low": 0.171,
+                "high": 82.978,
+                "reach": 184.791
+              },
+              {
+                "front": 184.754,
+                "back": 37.185,
+                "left": -13.89,
+                "right": 36.434,
+                "low": 0.171,
+                "high": 82.978,
+                "reach": 184.791
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  165,
+                  0.002,
+                  0.195
+                ],
+                "left": [
+                  95.149,
+                  17.417,
+                  55.024
+                ],
+                "right": [
+                  66.884,
+                  24.465,
+                  65.626
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  165,
+                  0.002,
+                  0.195
+                ],
+                "left": [
+                  95.149,
+                  17.417,
+                  55.024
+                ],
+                "right": [
+                  66.884,
+                  24.465,
+                  65.626
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  164.825,
+                  0.375,
+                  0.527
+                ],
+                "left": [
+                  94.874,
+                  17.655,
+                  55.27
+                ],
+                "right": [
+                  66.573,
+                  24.606,
+                  65.839
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  163.248,
+                  3.98,
+                  3.668
+                ],
+                "left": [
+                  92.344,
+                  19.898,
+                  57.592
+                ],
+                "right": [
+                  63.711,
+                  25.917,
+                  67.837
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  160.961,
+                  9.967,
+                  8.679
+                ],
+                "left": [
+                  88.548,
+                  23.46,
+                  61.242
+                ],
+                "right": [
+                  59.453,
+                  27.908,
+                  70.974
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  159.151,
+                  16.447,
+                  13.698
+                ],
+                "left": [
+                  85.243,
+                  27.017,
+                  64.83
+                ],
+                "right": [
+                  55.77,
+                  29.719,
+                  74.053
+                ]
+              },
+              {
+                "tick": 6,
+                "point": [
+                  158.722,
+                  22.295,
+                  17.279
+                ],
+                "left": [
+                  83.797,
+                  29.729,
+                  67.33
+                ],
+                "right": [
+                  54.03,
+                  30.775,
+                  76.221
+                ]
+              }
+            ],
+            "early": 7
+          },
+          "mattock_check": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 130.921,
+                "back": 59.694,
+                "left": -104.753,
+                "right": 38.305,
+                "low": 95.729,
+                "high": 130.333,
+                "reach": 154.126
+              },
+              {
+                "front": 130.921,
+                "back": 59.694,
+                "left": -104.753,
+                "right": 38.305,
+                "low": 95.729,
+                "high": 130.333,
+                "reach": 154.126
+              },
+              {
+                "front": 130.921,
+                "back": 59.694,
+                "left": -104.753,
+                "right": 38.305,
+                "low": 95.729,
+                "high": 130.333,
+                "reach": 154.126
+              },
+              {
+                "front": 130.921,
+                "back": 59.694,
+                "left": -104.753,
+                "right": 38.305,
+                "low": 95.729,
+                "high": 130.346,
+                "reach": 154.126
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  129.601,
+                  -81.734,
+                  107.743
+                ],
+                "left": [
+                  82.023,
+                  -22.14,
+                  112.302
+                ],
+                "right": [
+                  67.1,
+                  21.2,
+                  109.9
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  125.941,
+                  -83.874,
+                  108.008
+                ],
+                "left": [
+                  80.512,
+                  -22.62,
+                  112.489
+                ],
+                "right": [
+                  67.1,
+                  21.2,
+                  109.9
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  121.472,
+                  -86.264,
+                  108.697
+                ],
+                "left": [
+                  78.717,
+                  -23.1,
+                  112.958
+                ],
+                "right": [
+                  67.1,
+                  21.2,
+                  109.9
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  117.03,
+                  -88.405,
+                  109.655
+                ],
+                "left": [
+                  76.973,
+                  -23.475,
+                  113.573
+                ],
+                "right": [
+                  67.1,
+                  21.2,
+                  109.9
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  113.532,
+                  -89.929,
+                  110.719
+                ],
+                "left": [
+                  75.626,
+                  -23.696,
+                  114.198
+                ],
+                "right": [
+                  67.1,
+                  21.2,
+                  109.9
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  111.951,
+                  -90.565,
+                  111.719
+                ],
+                "left": [
+                  75.027,
+                  -23.755,
+                  114.698
+                ],
+                "right": [
+                  67.1,
+                  21.2,
+                  109.9
+                ]
+              }
+            ]
+          },
+          "shoulder_break": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 105.746,
+                "back": 43.182,
+                "left": -90.83,
+                "right": 46.164,
+                "low": 77.135,
+                "high": 180.633,
+                "reach": 130.124
+              },
+              {
+                "front": 105.746,
+                "back": 43.182,
+                "left": -90.83,
+                "right": 46.164,
+                "low": 77.135,
+                "high": 180.633,
+                "reach": 130.124
+              },
+              {
+                "front": 105.746,
+                "back": 43.182,
+                "left": -90.83,
+                "right": 46.164,
+                "low": 77.135,
+                "high": 180.633,
+                "reach": 130.124
+              },
+              {
+                "front": 105.746,
+                "back": 43.182,
+                "left": -90.83,
+                "right": 46.164,
+                "low": 77.135,
+                "high": 180.633,
+                "reach": 130.124
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  100.842,
+                  -59.998,
+                  146.835
+                ],
+                "left": [
+                  60.226,
+                  -7.509,
+                  117.023
+                ],
+                "right": [
+                  48.982,
+                  31.704,
+                  88.459
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  100.845,
+                  -59.981,
+                  146.809
+                ],
+                "left": [
+                  60.23,
+                  -7.493,
+                  116.997
+                ],
+                "right": [
+                  48.985,
+                  31.721,
+                  88.433
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  100.839,
+                  -60.039,
+                  146.914
+                ],
+                "left": [
+                  60.224,
+                  -7.55,
+                  117.103
+                ],
+                "right": [
+                  48.979,
+                  31.663,
+                  88.539
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  100.901,
+                  -60.202,
+                  147.209
+                ],
+                "left": [
+                  60.286,
+                  -7.714,
+                  117.398
+                ],
+                "right": [
+                  49.041,
+                  31.5,
+                  88.834
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  100.95,
+                  -60.422,
+                  147.619
+                ],
+                "left": [
+                  60.334,
+                  -7.934,
+                  117.808
+                ],
+                "right": [
+                  49.09,
+                  31.28,
+                  89.244
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  100.989,
+                  -60.694,
+                  148.142
+                ],
+                "left": [
+                  60.374,
+                  -8.206,
+                  118.33
+                ],
+                "right": [
+                  49.13,
+                  31.008,
+                  89.766
+                ]
+              },
+              {
+                "tick": 6,
+                "point": [
+                  101.024,
+                  -61.013,
+                  148.774
+                ],
+                "left": [
+                  60.408,
+                  -8.524,
+                  118.963
+                ],
+                "right": [
+                  49.164,
+                  30.689,
+                  90.399
+                ]
+              },
+              {
+                "tick": 7,
+                "point": [
+                  101.057,
+                  -61.373,
+                  149.515
+                ],
+                "left": [
+                  60.442,
+                  -8.885,
+                  119.704
+                ],
+                "right": [
+                  49.197,
+                  30.329,
+                  91.14
+                ]
+              },
+              {
+                "tick": 8,
+                "point": [
+                  101.094,
+                  -61.771,
+                  150.363
+                ],
+                "left": [
+                  60.478,
+                  -9.282,
+                  120.551
+                ],
+                "right": [
+                  49.234,
+                  29.931,
+                  91.987
+                ]
+              },
+              {
+                "tick": 9,
+                "point": [
+                  101.137,
+                  -62.2,
+                  151.314
+                ],
+                "left": [
+                  60.521,
+                  -9.711,
+                  121.503
+                ],
+                "right": [
+                  49.277,
+                  29.502,
+                  92.939
+                ]
+              },
+              {
+                "tick": 10,
+                "point": [
+                  101.227,
+                  -63.197,
+                  152.323
+                ],
+                "left": [
+                  60.612,
+                  -10.418,
+                  122.973
+                ],
+                "right": [
+                  49.332,
+                  28.921,
+                  94.638
+                ]
+              },
+              {
+                "tick": 11,
+                "point": [
+                  101.447,
+                  -66.783,
+                  153.126
+                ],
+                "left": [
+                  60.885,
+                  -12.338,
+                  126.537
+                ],
+                "right": [
+                  49.4,
+                  27.715,
+                  99.576
+                ]
+              },
+              {
+                "tick": 12,
+                "point": [
+                  101.57,
+                  -71.7,
+                  153.575
+                ],
+                "left": [
+                  61.245,
+                  -14.909,
+                  131.309
+                ],
+                "right": [
+                  49.472,
+                  26.149,
+                  106.482
+                ]
+              },
+              {
+                "tick": 13,
+                "point": [
+                  101.442,
+                  -76.445,
+                  153.661
+                ],
+                "left": [
+                  61.583,
+                  -17.43,
+                  136.112
+                ],
+                "right": [
+                  49.536,
+                  24.585,
+                  113.596
+                ]
+              },
+              {
+                "tick": 14,
+                "point": [
+                  101.137,
+                  -79.902,
+                  153.523
+                ],
+                "left": [
+                  61.823,
+                  -19.307,
+                  139.81
+                ],
+                "right": [
+                  49.582,
+                  23.381,
+                  119.155
+                ]
+              },
+              {
+                "tick": 15,
+                "point": [
+                  100.909,
+                  -81.276,
+                  153.355
+                ],
+                "left": [
+                  61.913,
+                  -20.042,
+                  141.289
+                ],
+                "right": [
+                  49.6,
+                  22.9,
+                  121.4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "degenerates": 0,
+      "reverseNormals": 1083,
+      "native": {
+        "poses": 3545,
+        "contacts": 12,
+        "triangles": [
+          130210,
+          60128,
+          30675
+        ],
+        "skeletonSha256": "0709126fd256fd5ddab824e3f12f8e48875b7b2650a024b17b7a7c56ef6f13af",
+        "skeletalMeshSha256": "cd5e9dd27053a19a1b6b9e5e4b887b85dbb3b9cd31ce08b83b9e419553c9a8d9",
+        "motionSha256": "c7ac4917f4158cd83acc3a2e0e9f06d5942d4526279bf57f42f5d50c04b2cd21",
+        "impact": {
+          "samples": 688,
+          "contacts": 12,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 1783,
+          "rawMm": 0.237,
+          "correctedMm": 0.01
+        }
+      }
+    },
+    {
+      "id": "melodos",
+      "base": "toxotes",
+      "bones": 115,
+      "vertices": 96295,
+      "triangles": 136578,
+      "materials": 21,
+      "props": 31,
+      "maps": 25,
+      "clips": 79,
+      "contacts": 23,
+      "keys": 210866,
+      "samples": 260,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 169.25,
+      "head": 150.87,
+      "chest": 124.25,
+      "span": 89.8,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "blink": {
+        "weighted": 1568,
+        "views": 6,
+        "maxExposurePct": 0.16
+      },
+      "lods": [
+        {
+          "vertices": 49311,
+          "triangles": 63347,
+          "props": 31,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.289,
+          "peakSilhouetteErrorPct": 0.404
+        },
+        {
+          "vertices": 28167,
+          "triangles": 33011,
+          "props": 31,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.77,
+          "peakSilhouetteErrorPct": 0.944
+        }
+      ],
+      "framing": {
+        "yaw": 0.005,
+        "faceYaw": -0.04,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 100
+      },
+      "robe": {
+        "frame": 15,
+        "pixels": 4608,
+        "bootThroughSkirtBefore": 552,
+        "bootThroughSkirtAfter": 0
+      },
+      "degenerates": 0,
+      "reverseNormals": 54,
+      "native": {
+        "poses": 2230,
+        "contacts": 23,
+        "triangles": [
+          136578,
+          63347,
+          33011
+        ],
+        "skeletonSha256": "8a2de92d8d9e3ff73ff33b56406fe53b75f4b03367c15e09b96fe612a122eb78",
+        "skeletalMeshSha256": "533d469201c7920830287a14bf4113b3f43019f4b9e404bc1256f1ec9d28312d",
+        "motionSha256": "daeb4612ecbb534453d60c023359104f7ec6738d3b62826980b6566b96624f0c",
+        "impact": {
+          "samples": 1116,
+          "contacts": 23,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 0,
+          "rawMm": 0,
+          "correctedMm": 0
+        }
+      }
+    },
+    {
+      "id": "porphyry_empress",
+      "base": "porphyry_empress",
+      "bones": 23,
+      "vertices": 61051,
+      "triangles": 88221,
+      "materials": 7,
+      "props": 0,
+      "maps": 12,
+      "clips": 12,
+      "contacts": 4,
+      "keys": 22277,
+      "samples": 40,
+      "loadouts": 0,
+      "floor": 1.19,
+      "top": 297.75,
+      "head": 260,
+      "chest": 200,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 34746,
+          "triangles": 42203,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.173,
+          "peakSilhouetteErrorPct": 0.24
+        },
+        {
+          "vertices": 23192,
+          "triangles": 22566,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.612,
+          "peakSilhouetteErrorPct": 0.691
+        }
+      ],
+      "degenerates": 0,
+      "reverseNormals": 289,
+      "native": {
+        "poses": 723,
+        "contacts": 4,
+        "triangles": [
+          88221,
+          42203,
+          22566
+        ],
+        "skeletonSha256": "0563f913a8240745ab5d965c32a2cc158a345f2796d53daf6fbc3f747085b7b2",
+        "skeletalMeshSha256": "cd3ee5374358e213e17b22fb0fabb0d129d1fb9bdd6fb738605bc825e0e6b6ea",
+        "motionSha256": "b7aa2f6f013a3ca2cde91e2ae11c8c492d44f06871ddb5c758a389aede77a9a4"
+      }
+    },
+    {
+      "id": "practice_post",
+      "base": "practice_post",
+      "bones": 20,
+      "vertices": 55400,
+      "triangles": 81692,
+      "materials": 11,
+      "props": 0,
+      "maps": 29,
+      "clips": 21,
+      "contacts": 2,
+      "keys": 14878,
+      "samples": 65,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 182.17,
+      "head": 167.5,
+      "chest": 127,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 28510,
+          "triangles": 39651,
+          "props": 0,
+          "views": 21,
+          "meanSilhouetteErrorPct": 0.615,
+          "peakSilhouetteErrorPct": 0.925
+        },
+        {
+          "vertices": 15450,
+          "triangles": 19547,
+          "props": 0,
+          "views": 21,
+          "meanSilhouetteErrorPct": 1.845,
+          "peakSilhouetteErrorPct": 2.27
+        }
+      ],
+      "practice": {
+        "probes": 997,
+        "baseShiftMm": 0,
+        "strikeCm": [
+          28.2,
+          0,
+          127
+        ],
+        "recoilCm": {
+          "hit_light": {
+            "f": 4.74,
+            "b": 3.42,
+            "r": 5.75,
+            "l": 5.75
+          },
+          "hit_heavy": {
+            "f": 11.13,
+            "b": 7.61,
+            "r": 13.03,
+            "l": 13.04
+          },
+          "staggered": {
+            "f": 15.25,
+            "b": 10.36,
+            "r": 17.68,
+            "l": 17.7
+          },
+          "executed": {
+            "f": 17.96,
+            "b": 11.99,
+            "r": 20.58,
+            "l": 20.61
+          }
+        },
+        "drill": {
+          "contacts": 10,
+          "hidden": 54,
+          "maxErrorMm": 0,
+          "maxPivotMm": 0
+        }
+      },
+      "degenerates": 0,
+      "reverseNormals": 10,
+      "native": {
+        "poses": 955,
+        "contacts": 2,
+        "triangles": [
+          81692,
+          39651,
+          19547
+        ],
+        "skeletonSha256": "0273dd19feba77f6aca3aaa771c86696f62fc96620910029d1b8f4972107918b",
+        "skeletalMeshSha256": "8b7393043b5a0314f0cbc663e5b0cf8fa083c87e4469952a54f9292382db61a4",
+        "motionSha256": "fe6598f5cee1b3cf9c3bd2a04ed5b9c54813e4ce48c81ed24d5b94a66aea1f02"
+      }
+    },
+    {
+      "id": "quadriga",
+      "base": "quadriga",
+      "bones": 32,
+      "vertices": 65329,
+      "triangles": 101888,
+      "materials": 8,
+      "props": 0,
+      "maps": 6,
+      "clips": 13,
+      "contacts": 5,
+      "keys": 30071,
+      "samples": 44,
+      "loadouts": 0,
+      "floor": 0.3,
+      "top": 459.5,
+      "head": 385,
+      "chest": 224,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 46622,
+          "triangles": 70647,
+          "props": 0,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.113,
+          "peakSilhouetteErrorPct": 0.163
+        }
+      ],
+      "degenerates": 0,
+      "reverseNormals": 22,
+      "native": {
+        "poses": 796,
+        "contacts": 5,
+        "triangles": [
+          101888,
+          70647
+        ],
+        "skeletonSha256": "19ab9db11f85959d362aa345266f4cd2e96853bbfc15a76213cb99949f9b7bf1",
+        "skeletalMeshSha256": "c37b4f31703d0ba60bc6255946552ec6c825eb32c4fa005d97926437b33d0448",
+        "motionSha256": "53b777f101b117ba901f5c24c90fc69fbee9043221266b435509dc0ad2ef288f"
+      }
+    },
+    {
+      "id": "sounder",
+      "base": "sounder",
+      "bones": 26,
+      "vertices": 71433,
+      "triangles": 108035,
+      "materials": 11,
+      "props": 0,
+      "maps": 21,
+      "clips": 14,
+      "contacts": 6,
+      "keys": 40509,
+      "samples": 48,
+      "loadouts": 0,
+      "floor": 0,
+      "top": 309.28,
+      "head": 258.81,
+      "chest": 182.85,
+      "span": 0,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "lods": [
+        {
+          "vertices": 54308,
+          "triangles": 79190,
+          "props": 0,
+          "views": 18,
+          "meanSilhouetteErrorPct": 0.037,
+          "peakSilhouetteErrorPct": 0.081
+        },
+        {
+          "vertices": 35273,
+          "triangles": 48803,
+          "props": 0,
+          "views": 18,
+          "meanSilhouetteErrorPct": 0.392,
+          "peakSilhouetteErrorPct": 0.553
+        }
+      ],
+      "sounder": {
+        "probes": 3248,
+        "keyGripMm": 0,
+        "maxGripMm": 1.251,
+        "worst": "sounder_breaker@161",
+        "outboardMm": 0,
+        "gripToBladeMm": 0,
+        "cornerMm": 0,
+        "bladeMm": 0,
+        "scullMm": 0.001,
+        "seamMm": 0,
+        "gateSignalCm": 100.49,
+        "raisedBladeCm": 170.744,
+        "driveDriftMm": 0
+      },
+      "degenerates": 0,
+      "reverseNormals": 8,
+      "native": {
+        "poses": 3248,
+        "contacts": 6,
+        "triangles": [
+          108035,
+          79190,
+          48803
+        ],
+        "skeletonSha256": "3a7aaa45f9e76f05459854ce2987de6b7258fc7a3e3fac5eb4e74151a089e866",
+        "skeletalMeshSha256": "38c6f0a9bba34ff9308faeec6f59ff694b3a38e12436ecee2b72e18606be86f5",
+        "motionSha256": "63dac8989c5b02d8d5e1c0d191f0744809242a4affba89fa99c1b0102245a5b7",
+        "oars": {
+          "samples": 3248,
+          "rawMm": 1.251,
+          "correctedMm": 0.01
+        }
+      }
+    },
+    {
+      "id": "spatharios",
+      "base": "martim",
+      "bones": 99,
+      "vertices": 114570,
+      "triangles": 151653,
+      "materials": 22,
+      "props": 31,
+      "maps": 23,
+      "clips": 93,
+      "contacts": 22,
+      "keys": 196612,
+      "samples": 301,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 171.88,
+      "head": 150.27,
+      "chest": 120,
+      "span": 104.68,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "blink": {
+        "weighted": 1579,
+        "views": 6,
+        "maxExposurePct": 0.03
+      },
+      "lods": [
+        {
+          "vertices": 62130,
+          "triangles": 70027,
+          "props": 31,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.392,
+          "peakSilhouetteErrorPct": 0.538
+        },
+        {
+          "vertices": 39429,
+          "triangles": 36968,
+          "props": 31,
+          "views": 6,
+          "meanSilhouetteErrorPct": 1.394,
+          "peakSilhouetteErrorPct": 1.703
+        }
+      ],
+      "framing": {
+        "yaw": 0.075,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 76
+      },
+      "degenerates": 0,
+      "reverseNormals": 362,
+      "native": {
+        "poses": 2384,
+        "contacts": 22,
+        "triangles": [
+          151653,
+          70027,
+          36968
+        ],
+        "skeletonSha256": "4b1d8da7d62876fc763e7c9aeca7d97fe87d6344233991b501ee816075bfd9ef",
+        "skeletalMeshSha256": "66195c0a0a5efc0191da36216fe40ac1d9e45924a6dcf5460577258a68a03d5b",
+        "motionSha256": "a4cde7601af06be205b42c66f9c138e749b708b47ec6cd323d1bd1b601e8603b",
+        "impact": {
+          "samples": 1224,
+          "contacts": 22,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0.0154
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 0,
+          "rawMm": 0,
+          "correctedMm": 0
+        }
+      }
+    },
+    {
+      "id": "toxotes",
+      "base": "toxotes",
+      "bones": 149,
+      "vertices": 77260,
+      "triangles": 115374,
+      "materials": 24,
+      "props": 30,
+      "maps": 26,
+      "clips": 70,
+      "contacts": 12,
+      "keys": 172055,
+      "samples": 222,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 172.84,
+      "head": 154.64,
+      "chest": 127.24,
+      "span": 135,
+      "grip": {
+        "primaryErrorMm": 0
+      },
+      "blink": {
+        "weighted": 1242,
+        "views": 6,
+        "maxExposurePct": 0.1,
+        "lashCards": {
+          "upper": 101,
+          "lower": 39,
+          "corner": 0
+        }
+      },
+      "lods": [
+        {
+          "vertices": 38831,
+          "triangles": 53638,
+          "props": 30,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.365,
+          "peakSilhouetteErrorPct": 0.59
+        },
+        {
+          "vertices": 22238,
+          "triangles": 28154,
+          "props": 30,
+          "views": 6,
+          "meanSilhouetteErrorPct": 1.039,
+          "peakSilhouetteErrorPct": 1.434
+        }
+      ],
+      "framing": {
+        "yaw": -0.12,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 100
+      },
+      "degenerates": 0,
+      "reverseNormals": 197,
+      "native": {
+        "poses": 2043,
+        "contacts": 12,
+        "triangles": [
+          115374,
+          53638,
+          28154
+        ],
+        "skeletonSha256": "6c4d805f6c1e906e72728a218d84aad052e0198f8213abc5b16014e9ca699118",
+        "skeletalMeshSha256": "e9f0937d9e0e7102f66882928571c7884e64c5f715f995b2744be734777907ec",
+        "motionSha256": "d4b4e5fdf459333702460e08dd6d324c8f7c68bf8d62b6352a2faff5207a77f8",
+        "impact": {
+          "samples": 594,
+          "contacts": 12,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 0,
+          "rawMm": 0,
+          "correctedMm": 0
+        }
+      }
+    },
+    {
+      "id": "toxotes_crossbow",
+      "base": "toxotes",
+      "bones": 122,
+      "vertices": 89427,
+      "triangles": 131232,
+      "materials": 21,
+      "props": 38,
+      "maps": 33,
+      "clips": 71,
+      "contacts": 13,
+      "keys": 238167,
+      "samples": 4192,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 167.11,
+      "head": 154.64,
+      "chest": 127.24,
+      "span": 82.07,
+      "grip": {
+        "primaryErrorMm": 0,
+        "supportSamples": 4189,
+        "worstDriftClip": "rise",
+        "supportErrorMaxMm": 0.58,
+        "supportErrorP95Mm": 0.01
+      },
+      "blink": {
+        "weighted": 1242,
+        "views": 6,
+        "maxExposurePct": 0.1,
+        "lashCards": {
+          "upper": 101,
+          "lower": 39,
+          "corner": 0
+        }
+      },
+      "lods": [
+        {
+          "vertices": 45797,
+          "triangles": 60851,
+          "props": 38,
+          "views": 15,
+          "meanSilhouetteErrorPct": 0.323,
+          "peakSilhouetteErrorPct": 0.4
+        },
+        {
+          "vertices": 27572,
+          "triangles": 33626,
+          "props": 38,
+          "views": 15,
+          "meanSilhouetteErrorPct": 1.057,
+          "peakSilhouetteErrorPct": 1.405
+        }
+      ],
+      "framing": {
+        "yaw": -0.12,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 100
+      },
+      "armament": {
+        "set": "crossbow",
+        "contacts": {
+          "bolt_1": [
+            90,
+            8.3,
+            137
+          ],
+          "bolt_2": [
+            90,
+            8.3,
+            137
+          ],
+          "bolt_3": [
+            90,
+            8.3,
+            137
+          ],
+          "quarrel": [
+            90,
+            8.3,
+            137
+          ],
+          "stock_strike": [
+            49.277,
+            -28.583,
+            142.643
+          ],
+          "pinning_roll": [
+            90,
+            8.3,
+            137
+          ]
+        },
+        "samples": 632,
+        "stringGapMm": 0,
+        "releaseDriftMm": 0,
+        "keyErrorMm": 0,
+        "midpointErrorMm": 0,
+        "spanCm": [
+          18.648,
+          25.126
+        ],
+        "active": {
+          "bolt_1": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 144.528,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 144.528,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 144.528,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 146.512,
+                "reach": 97.436
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  90,
+                  8.3,
+                  137
+                ],
+                "left": [
+                  58.4,
+                  5.8,
+                  125.2
+                ],
+                "right": [
+                  33.4,
+                  8.3,
+                  125.5
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  88.263,
+                  9.493,
+                  139.618
+                ],
+                "left": [
+                  57.108,
+                  6.681,
+                  126.751
+                ],
+                "right": [
+                  32.1,
+                  9.044,
+                  126.15
+                ]
+              }
+            ]
+          },
+          "bolt_2": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 97.081,
+                "back": 5.816,
+                "left": -27.27,
+                "right": 44.938,
+                "low": 118.55,
+                "high": 144.631,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 5.816,
+                "left": -27.27,
+                "right": 44.938,
+                "low": 118.55,
+                "high": 144.631,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 5.816,
+                "left": -27.27,
+                "right": 44.938,
+                "low": 118.55,
+                "high": 144.631,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 5.816,
+                "left": -27.27,
+                "right": 44.938,
+                "low": 118.55,
+                "high": 146.573,
+                "reach": 97.436
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  90,
+                  8.3,
+                  137
+                ],
+                "left": [
+                  58.4,
+                  5.8,
+                  125.2
+                ],
+                "right": [
+                  33.4,
+                  8.3,
+                  125.5
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  87.693,
+                  9.488,
+                  140.107
+                ],
+                "left": [
+                  56.652,
+                  6.678,
+                  126.969
+                ],
+                "right": [
+                  31.65,
+                  9.041,
+                  126.15
+                ]
+              }
+            ]
+          },
+          "bolt_3": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 97.081,
+                "back": 5.323,
+                "left": -27.27,
+                "right": 44.948,
+                "low": 118.55,
+                "high": 144.732,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 5.323,
+                "left": -27.27,
+                "right": 44.948,
+                "low": 118.55,
+                "high": 144.732,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 5.323,
+                "left": -27.27,
+                "right": 44.948,
+                "low": 118.55,
+                "high": 144.732,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 5.323,
+                "left": -27.27,
+                "right": 44.948,
+                "low": 118.55,
+                "high": 146.634,
+                "reach": 97.436
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  90,
+                  8.3,
+                  137
+                ],
+                "left": [
+                  58.4,
+                  5.8,
+                  125.2
+                ],
+                "right": [
+                  33.4,
+                  8.3,
+                  125.5
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  87.119,
+                  9.5,
+                  140.596
+                ],
+                "left": [
+                  56.194,
+                  6.687,
+                  127.188
+                ],
+                "right": [
+                  31.2,
+                  9.049,
+                  126.15
+                ]
+              }
+            ]
+          },
+          "quarrel": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 97.081,
+                "back": 3.431,
+                "left": -27.27,
+                "right": 45.577,
+                "low": 118.55,
+                "high": 145.47,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 3.431,
+                "left": -27.27,
+                "right": 45.577,
+                "low": 118.55,
+                "high": 145.47,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 3.431,
+                "left": -27.27,
+                "right": 45.577,
+                "low": 118.55,
+                "high": 145.47,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 3.431,
+                "left": -27.27,
+                "right": 45.577,
+                "low": 118.55,
+                "high": 147.198,
+                "reach": 97.436
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  90,
+                  8.3,
+                  137
+                ],
+                "left": [
+                  58.4,
+                  5.8,
+                  125.2
+                ],
+                "right": [
+                  33.4,
+                  8.3,
+                  125.5
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  88.233,
+                  8.858,
+                  139.124
+                ],
+                "left": [
+                  57.029,
+                  6.213,
+                  126.342
+                ],
+                "right": [
+                  32.026,
+                  8.649,
+                  125.837
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  84.799,
+                  10.204,
+                  143.029
+                ],
+                "left": [
+                  54.417,
+                  7.208,
+                  128.47
+                ],
+                "right": [
+                  29.474,
+                  9.486,
+                  126.463
+                ]
+              }
+            ],
+            "early": 7
+          },
+          "stock_strike": {
+            "probe": "weaponTip",
+            "dimensions": [
+              {
+                "front": 101.857,
+                "back": 38.742,
+                "left": -48.745,
+                "right": 28.098,
+                "low": 100.636,
+                "high": 145.5,
+                "reach": 104.265
+              },
+              {
+                "front": 101.857,
+                "back": 38.742,
+                "left": -48.745,
+                "right": 28.098,
+                "low": 100.636,
+                "high": 145.5,
+                "reach": 104.265
+              },
+              {
+                "front": 101.857,
+                "back": 38.742,
+                "left": -48.745,
+                "right": 28.098,
+                "low": 100.636,
+                "high": 145.5,
+                "reach": 104.265
+              },
+              {
+                "front": 101.857,
+                "back": 38.742,
+                "left": -48.745,
+                "right": 28.098,
+                "low": 100.636,
+                "high": 145.5,
+                "reach": 104.265
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  49.277,
+                  -28.583,
+                  142.643
+                ],
+                "left": [
+                  66.508,
+                  -10.694,
+                  119.684
+                ],
+                "right": [
+                  83.7,
+                  5.6,
+                  111.3
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  48.467,
+                  -30.699,
+                  143.126
+                ],
+                "left": [
+                  66.097,
+                  -13.441,
+                  119.988
+                ],
+                "right": [
+                  83.66,
+                  2.364,
+                  111.439
+                ]
+              },
+              {
+                "tick": 2,
+                "point": [
+                  47.679,
+                  -33.084,
+                  143.545
+                ],
+                "left": [
+                  65.698,
+                  -16.47,
+                  120.234
+                ],
+                "right": [
+                  83.548,
+                  -1.075,
+                  111.534
+                ]
+              },
+              {
+                "tick": 3,
+                "point": [
+                  46.946,
+                  -35.447,
+                  143.896
+                ],
+                "left": [
+                  65.313,
+                  -19.434,
+                  120.438
+                ],
+                "right": [
+                  83.375,
+                  -4.363,
+                  111.608
+                ]
+              },
+              {
+                "tick": 4,
+                "point": [
+                  46.299,
+                  -37.499,
+                  144.184
+                ],
+                "left": [
+                  64.947,
+                  -21.985,
+                  120.612
+                ],
+                "right": [
+                  83.152,
+                  -7.149,
+                  111.679
+                ]
+              },
+              {
+                "tick": 5,
+                "point": [
+                  45.767,
+                  -38.947,
+                  144.413
+                ],
+                "left": [
+                  64.603,
+                  -23.774,
+                  120.77
+                ],
+                "right": [
+                  82.89,
+                  -9.078,
+                  111.77
+                ]
+              }
+            ]
+          },
+          "pinning_roll": {
+            "probe": "muzzle",
+            "dimensions": [
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 144.528,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 144.528,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 144.528,
+                "reach": 97.436
+              },
+              {
+                "front": 97.081,
+                "back": 6.311,
+                "left": -27.27,
+                "right": 44.942,
+                "low": 118.55,
+                "high": 146.512,
+                "reach": 97.436
+              }
+            ],
+            "ticks": [
+              {
+                "tick": 0,
+                "point": [
+                  90,
+                  8.3,
+                  137
+                ],
+                "left": [
+                  58.4,
+                  5.8,
+                  125.2
+                ],
+                "right": [
+                  33.4,
+                  8.3,
+                  125.5
+                ]
+              },
+              {
+                "tick": 1,
+                "point": [
+                  88.263,
+                  9.493,
+                  139.618
+                ],
+                "left": [
+                  57.108,
+                  6.681,
+                  126.751
+                ],
+                "right": [
+                  32.1,
+                  9.044,
+                  126.15
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "degenerates": 0,
+      "reverseNormals": 197,
+      "native": {
+        "poses": 3776,
+        "contacts": 13,
+        "triangles": [
+          131232,
+          60851,
+          33626
+        ],
+        "skeletonSha256": "70f3e0a08150a889e9b67f74a8d06abc35a835594c99f7a1462237a0942083e9",
+        "skeletalMeshSha256": "5e6e8f014ca259976e3a0d36e7d04699ec27f1e45153ac14fd020275dfb07f17",
+        "motionSha256": "c87eaf95e53857946aae059caa930e6a63d76d85ac108bc7607396442863b914",
+        "impact": {
+          "samples": 628,
+          "contacts": 13,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 2255,
+          "rawMm": 0.561,
+          "correctedMm": 0.01
+        }
+      }
+    },
+    {
+      "id": "varangian",
+      "base": "kandelaptes",
+      "bones": 119,
+      "vertices": 122829,
+      "triangles": 160812,
+      "materials": 20,
+      "props": 30,
+      "maps": 20,
+      "clips": 76,
+      "contacts": 20,
+      "keys": 232620,
+      "samples": 3046,
+      "loadouts": 4096,
+      "floor": 0,
+      "top": 168.82,
+      "head": 155.35,
+      "chest": 123.5,
+      "span": 134.06,
+      "grip": {
+        "primaryErrorMm": 0,
+        "supportSamples": 2981,
+        "worstDriftClip": "pivot_l",
+        "supportErrorMaxMm": 2.45,
+        "supportErrorP95Mm": 0.22
+      },
+      "blink": {
+        "weighted": 1430,
+        "views": 6,
+        "maxExposurePct": 0.12
+      },
+      "lods": [
+        {
+          "vertices": 56425,
+          "triangles": 73714,
+          "props": 30,
+          "views": 6,
+          "meanSilhouetteErrorPct": 0.473,
+          "peakSilhouetteErrorPct": 0.68
+        },
+        {
+          "vertices": 30050,
+          "triangles": 37563,
+          "props": 30,
+          "views": 6,
+          "meanSilhouetteErrorPct": 1.126,
+          "peakSilhouetteErrorPct": 1.357
+        }
+      ],
+      "framing": {
+        "yaw": -0.29,
+        "faceYaw": 0,
+        "idleSamples": 24,
+        "pupilRays": 2880,
+        "obstructed": 0,
+        "peakPct": 0,
+        "blockers": {},
+        "greetingTicks": 107
+      },
+      "degenerates": 0,
+      "reverseNormals": 166,
+      "native": {
+        "poses": 2163,
+        "contacts": 20,
+        "triangles": [
+          160812,
+          73714,
+          37563
+        ],
+        "skeletonSha256": "06be5ff677d136056f85f7ec3d9bfb5a23e00eab51ca8a51acae36e080e62d7c",
+        "skeletalMeshSha256": "31ad6ca75a6d3f4c823d7cfc1813c88ef328b859e54e266fae0401d53a5c471d",
+        "motionSha256": "f8806acb34eedb1c38915daaa25ab9ac3189c9694d4eb4b240767545b6aa4e4e",
+        "impact": {
+          "samples": 1052,
+          "contacts": 20,
+          "gripMm": 0,
+          "markMm": 0,
+          "ankleMm": 0
+        },
+        "grip": {
+          "primaryMm": 0,
+          "samples": 394,
+          "rawMm": 2.414,
+          "correctedMm": 0.01
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "lamp_moth": {
+    "sha256": "45b899dc57d91355c66e1ae40cce299634608a3dea489fa28a71f79770d0d2e2",
+    "triangles": 33130,
+    "joints": 18,
+    "clips": 11,
+    "actions": [
+      "singe",
+      "drink"
+    ],
+    "size_xyz_m": [
+      2.415,
+      1.624,
+      0.409
+    ],
+    "floor_cm": 24.52,
+    "motion_samples": 455
+  },
+  "marble_mourner": {
+    "sha256": "a9787e7c78b3c2fd28a2cc754134125fbc3c609ac5a0502b8343773ab6311686",
+    "triangles": 53627,
+    "joints": 13,
+    "clips": 10,
+    "actions": [
+      "lament"
+    ],
+    "size_xyz_m": [
+      1.118,
+      2.071,
+      0.594
+    ],
+    "floor_cm": 10.05,
+    "motion_samples": 580
+  },
+  "porphyry_empress": {
+    "sha256": "e2aea6ccb0307f4846f8cd0030bb43c8f868a67bb04dfe11d1a24bd64c3f9021",
+    "triangles": 88221,
+    "joints": 22,
+    "clips": 12,
+    "actions": [
+      "column",
+      "vein",
+      "diadem",
+      "sunder"
+    ],
+    "size_xyz_m": [
+      1.514,
+      2.922,
+      1.15
+    ],
+    "floor_cm": 5.6,
+    "motion_samples": 716,
+    "stone_surfaces": {
+      "stone": {
+        "mean_roughness": 0.321,
+        "pale_texels_percent": 3.803
+      },
+      "split": {
+        "mean_roughness": 0.851,
+        "pale_texels_percent": 4.081
+      },
+      "portrait": {
+        "mean_roughness": 0.363,
+        "pale_texels_percent": 0.011
+      }
+    }
+  },
+  "quadriga": {
+    "sha256": "142ce11008634369624dd3344d339c388bdb179cd9bde9d314c2ceee5438f047",
+    "triangles": 101888,
+    "joints": 31,
+    "clips": 13,
+    "actions": [
+      "chariot_charge",
+      "bite",
+      "furnace",
+      "scream",
+      "kick"
+    ],
+    "size_xyz_m": [
+      4.218,
+      4.617,
+      7.102
+    ],
+    "floor_cm": 0.3,
+    "motion_samples": 899,
+    "jaw_peak_degrees": {
+      "idle": [
+        0.88,
+        0.88,
+        0.88,
+        0.88
+      ],
+      "bite": [
+        5.73,
+        6.06,
+        6.28,
+        9.09
+      ],
+      "furnace": [
+        8.16,
+        5.58,
+        5.66,
+        5.35
+      ],
+      "scream": [
+        6.05,
+        9.37,
+        6.56,
+        6.25
+      ]
+    },
+    "walk": {
+      "support_intervals": 12,
+      "max_slip_mm": 0.0007,
+      "sole_min_mm": 9.0,
+      "swing_clearance_mm": 272.77
+    },
+    "chariot_charge": {
+      "support_intervals": 12,
+      "max_slip_mm": 0.0017,
+      "sole_min_mm": 9.0,
+      "swing_clearance_mm": 568.78
+    },
+    "clearance": {
+      "furthest_muzzle_m": 3.367,
+      "outward_radius_m": {
+        "outer": 0.689,
+        "inner": 0.68,
+        "single": 0.914
+      }
+    }
+  }
+}
