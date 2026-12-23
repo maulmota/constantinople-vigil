@@ -4,6 +4,18 @@
 
 The first edition is the [Three.js game](../Threejs/README.md). This edition runs a native Unreal C++ module. The standalone player uses cooked local content, a fixed-step simulation, native rendering, audio mixing and input, local profiles and optional multiplayer. A browser and Node are unnecessary to play a solo night or directly connect two game clients.
 
+## Screenshots
+
+<p align="center">
+  <a href="Docs/Screenshots/chain-warden.jpeg"><img src="Docs/Screenshots/chain-warden.jpeg" width="49%" alt="Martim raises his shield against the Chain-Warden in the flooded nave on Watch IX"></a>
+  <a href="Docs/Screenshots/gilded-watch.jpeg"><img src="Docs/Screenshots/gilded-watch.jpeg" width="49%" alt="Eudokia draws her bow to cover her party during Watch IV in Gilded"></a>
+  <br>
+  <a href="Docs/Screenshots/burning-nave.jpeg"><img src="Docs/Screenshots/burning-nave.jpeg" width="49%" alt="A river of fire crosses the marble floor of Hagia Sophia in the Burning nave"></a>
+  <a href="Docs/Screenshots/choose-eudokia.jpeg"><img src="Docs/Screenshots/choose-eudokia.jpeg" width="49%" alt="The fighter selection screen shows Eudokia with her composite bow and three archer skills"></a>
+</p>
+
+*Captured in [V18 for Windows](https://github.com/maulmota/constantinople-vigil/releases/tag/v18). Select any screenshot to open it at full size.*
+
 ## Play
 
 Use the launcher above, or run `Playtest/Windows/Vigil.exe` with its supporting directories intact. The launcher accepts a JSON save from the original game. Open `/to-unreal.html` at the exact address where you played the local browser game, download the save and drop it on the Windows launcher. It imports a copy into a new slot. The two games do not share a live roster, a server or an ongoing night.
@@ -20,7 +32,7 @@ On a LAN, have a Windows host open a company and give the displayed address to i
 
 ## Share
 
-`.\Release\Installer.ps1` turns the installed game into one file that friends can run. `.\Release\Save.ps1` saves this folder to the private GitHub repository. [Release](Release/README.md) explains both.
+`.\Release\Installer.ps1` turns the installed game into one file that friends can run. `.\Release\Save.ps1` saves this folder to the public GitHub repository. [Release](Release/README.md) explains both.
 
 ## Source and assets
 
